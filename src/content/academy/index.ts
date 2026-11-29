@@ -1,5 +1,6 @@
 import type { Course } from "./types";
 import { nenTangBoiTron } from "./nen-tang-boi-tron";
+import { nhiemBanVaPhanTichDau } from "./nhiem-ban-va-phan-tich-dau";
 
 export type { Course, Lesson, QuizQuestion } from "./types";
 
@@ -23,14 +24,6 @@ const planned: Course[] = [
     lessons: [],
   },
   {
-    slug: "nhiem-ban-va-phan-tich-dau",
-    title: "Kiểm soát nhiễm bẩn và phân tích dầu",
-    summary: "Mã sạch ISO 4406, nước trong dầu, lọc và thông hơi, đọc báo cáo phân tích dầu để quyết định thay dầu.",
-    audience: "Kỹ sư bảo trì, quản lý thiết bị",
-    status: "planned",
-    lessons: [],
-  },
-  {
     slug: "boi-tron-theo-thiet-bi",
     title: "Bôi trơn theo thiết bị",
     summary: "Hệ thủy lực, hộp số công nghiệp, máy nén khí và động cơ diesel: chọn dầu, theo dõi và các lỗi thường gặp.",
@@ -40,7 +33,7 @@ const planned: Course[] = [
   },
 ];
 
-export const COURSES: Course[] = [nenTangBoiTron, ...planned];
+export const COURSES: Course[] = [nenTangBoiTron, nhiemBanVaPhanTichDau, ...planned];
 
 export function findCourse(slug: string) {
   return COURSES.find((c) => c.slug === slug) ?? null;

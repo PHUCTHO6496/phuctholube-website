@@ -7,6 +7,29 @@ import { cn } from "@/lib/utils";
 import { completeLesson } from "@/lib/actions/academy";
 import type { QuizQuestion } from "@/content/academy";
 
+/**
+ * Display order of a question's options. Content is written with the right
+ * answer wherever it fell (often second), so shuffle — seeded by the question
+ * text, so server and client render the same order and it never changes
+ * between visits.
+ */
+function optionOrder(question: string, count: number) {
+  let seed = 2166136261;
+  for (let i = 0; i < question.length; i++) seed = Math.imul(seed ^ question.charCodeAt(i), 16777619);
+  const random = () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const order = Array.from({ length: count }, (_, i) => i);
+  for (let i = count - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return order;
+}
+
 /** Quiz at the end of a lesson; finishing it (or "mark as done") records progress. */
 export function LessonQuiz({
   courseSlug,
@@ -59,7 +82,8 @@ export function LessonQuiz({
               {i + 1}. {q.question}
             </p>
             <div role="radiogroup" aria-labelledby={`${lessonSlug}-q${i}`} className="mt-2 space-y-1.5">
-              {q.options.map((option, j) => {
+              {optionOrder(q.question, q.options.length).map((j) => {
+                const option = q.options[j];
                 const chosen = answers[i] === j;
                 const right = submitted && j === q.answer;
                 const wrongChoice = submitted && chosen && j !== q.answer;
