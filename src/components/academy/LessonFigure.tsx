@@ -1,3 +1,5 @@
+import { NEN_TANG_FIGURES } from "./figures/nen-tang";
+
 // Worked penetration ranges of the NLGI consistency grades (ASTM D217).
 const NLGI_GRADES = [
   { grade: "000", penetration: "445–475" },
@@ -184,7 +186,9 @@ export function LessonFigure({ name }: { name: string }) {
         </figure>
       );
     }
-    default:
-      return null;
+    default: {
+      const Figure = NEN_TANG_FIGURES[name];
+      return Figure ? <Figure /> : null;
+    }
   }
 }

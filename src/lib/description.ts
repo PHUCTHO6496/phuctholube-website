@@ -11,7 +11,9 @@ export type DescriptionBlock =
   | { kind: "h3" | "h4" | "p"; text: string }
   | { kind: "ul"; items: string[] }
   /** "[[hinh:name]]" on its own line — academy lessons only. */
-  | { kind: "figure"; name: string };
+  | { kind: "figure"; name: string }
+  /** "[[ghi-nho]] text" on its own line — a highlighted takeaway, academy lessons only. */
+  | { kind: "note"; text: string };
 
 export function parseDescription(text: string): DescriptionBlock[] {
   const blocks: DescriptionBlock[] = [];
@@ -24,9 +26,13 @@ export function parseDescription(text: string): DescriptionBlock[] {
     };
     for (const line of lines) {
       const figure = line.match(/^\[\[hinh:([a-z0-9-]+)\]\]$/);
+      const note = line.match(/^\[\[ghi-nho\]\]\s*(.+)$/);
       if (figure) {
         flush();
         blocks.push({ kind: "figure", name: figure[1] });
+      } else if (note) {
+        flush();
+        blocks.push({ kind: "note", text: note[1] });
       } else if (line.startsWith("### ")) {
         flush();
         blocks.push({ kind: "h4", text: line.slice(4) });

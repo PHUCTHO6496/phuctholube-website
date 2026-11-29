@@ -19,6 +19,8 @@ export const nenTangBoiTron: Course = {
 ## Vì sao bề mặt "nhẵn" vẫn ma sát?
 Dưới kính hiển vi, bề mặt kim loại gia công tinh vẫn là những đỉnh nhấp nhô. Khi hai bề mặt ép vào nhau, chúng chỉ chạm nhau ở đỉnh các nhấp nhô này. Diện tích tiếp xúc thực nhỏ hơn rất nhiều so với diện tích nhìn thấy, nên áp suất tại từng điểm tiếp xúc rất lớn.
 
+[[hinh:nhap-nho]]
+
 - Hệ số ma sát μ là tỷ số giữa lực ma sát và tải trọng ép hai bề mặt.
 - Ma sát tĩnh (lúc bắt đầu chuyển động) thường lớn hơn ma sát động (khi đã chuyển động).
 - Ma sát lăn (ổ bi, ổ đũa) nhỏ hơn nhiều so với ma sát trượt (ổ trượt, sống trượt, bánh răng trục vít).
@@ -31,6 +33,8 @@ Hệ số ma sát không phải là thuộc tính của riêng một vật liệ
 
 ## Các cơ chế mài mòn chính
 Mài mòn là sự mất vật liệu khỏi bề mặt khi các chi tiết chuyển động tương đối với nhau. Nhận ra đúng cơ chế qua hình dạng bề mặt hỏng giúp tìm đúng nguyên nhân thay vì chỉ thay chi tiết mới.
+
+[[hinh:co-che-mai-mon]]
 
 ### Mài mòn dính
 Khi màng bôi trơn bị phá vỡ, các đỉnh nhấp nhô kim loại chạm trực tiếp, nóng lên và "hàn" vi mô vào nhau rồi bị xé ra. Hậu quả nặng là cào xước, bó kẹt (scuffing, seizure) — thường gặp khi thiếu dầu, dầu quá loãng hoặc tải quá cao.
@@ -70,7 +74,9 @@ Dòng chất lỏng tốc độ cao mang theo hạt rắn liên tục đập và
 ## Bôi trơn làm gì với ma sát?
 Mục tiêu của bôi trơn là đặt một lớp màng giữa hai bề mặt để chúng chạm nhau càng ít càng tốt. Khi màng đủ dày, ma sát chỉ còn là lực cản bên trong của chính lớp dầu. Khi màng mỏng đi, vai trò chuyển sang các phụ gia tạo lớp bảo vệ trên bề mặt — nội dung của bài tiếp theo.
 
-Trong thực tế bảo trì, bôi trơn sai (sai loại, sai lượng, sai chu kỳ) và dầu bị nhiễm bẩn là những nguyên nhân phổ biến gây hư hỏng ổ đỡ và bánh răng.`,
+Trong thực tế bảo trì, bôi trơn sai (sai loại, sai lượng, sai chu kỳ) và dầu bị nhiễm bẩn là những nguyên nhân phổ biến gây hư hỏng ổ đỡ và bánh răng.
+
+[[ghi-nho]] Nhìn hình dạng bề mặt hỏng để đoán cơ chế mài mòn rồi sửa nguyên nhân — chỉ thay chi tiết mới mà không sửa nguyên nhân thì chi tiết mới cũng sẽ hỏng như cũ.`,
       quiz: [
         {
           question: "Vì sao hai bề mặt kim loại trông rất nhẵn vẫn có ma sát và mài mòn?",
@@ -134,6 +140,8 @@ Tỷ số λ (lambda) bằng độ dày màng dầu nhỏ nhất chia cho độ 
 - λ từ 1 đến 3: bôi trơn hỗn hợp — một phần tải đi qua các điểm tiếp xúc.
 - λ lớn hơn khoảng 3: màng dầu tách hẳn hai bề mặt.
 
+[[hinh:che-do-mang-dau]]
+
 Từ đó có hai cách bảo vệ chi tiết: làm màng dầu dày hơn (đúng độ nhớt, đủ tốc độ, không quá tải) hoặc làm bề mặt nhẵn hơn (gia công tinh, chạy rà đúng cách). Hạt bẩn có kích thước gần bằng độ dày màng dầu là loại gây hại nhiều nhất, vì chúng lọt vào khe và cày lên cả hai bề mặt.
 
 ## Bôi trơn thủy động (màng dầu hoàn toàn)
@@ -163,7 +171,9 @@ Màng dầu gần như không còn, tải đi qua các điểm tiếp xúc kim l
 ## Ý nghĩa khi chọn dầu
 - Dầu quá loãng đẩy thiết bị về phía chế độ hỗn hợp và biên: mài mòn tăng, nhất là ở tải nặng, tốc độ chậm.
 - Dầu quá đặc tăng ma sát trong lớp dầu: tốn năng lượng hơn, dầu nóng hơn, khó khởi động khi lạnh.
-- Cấp độ nhớt do nhà sản xuất thiết bị chỉ định là điểm cân bằng giữa hai đầu này cho điều kiện làm việc dự kiến.`,
+- Cấp độ nhớt do nhà sản xuất thiết bị chỉ định là điểm cân bằng giữa hai đầu này cho điều kiện làm việc dự kiến.
+
+[[ghi-nho]] Dầu quá loãng đẩy máy về phía bôi trơn biên và mòn nhanh; dầu quá đặc làm tốn năng lượng và nóng máy. Cấp độ nhớt của nhà sản xuất thiết bị là điểm cân bằng.`,
       quiz: [
         {
           question: "Chế độ bôi trơn nào xảy ra nhiều nhất khi máy khởi động và dừng?",
@@ -214,13 +224,7 @@ Màng dầu gần như không còn, tải đi qua các điểm tiếp xúc kim l
       body: `Giảm ma sát chỉ là một trong nhiều việc chất bôi trơn phải làm. Hiểu đủ các chức năng giúp giải thích vì sao mỗi thiết bị cần một loại dầu riêng.
 
 ## Các chức năng chính
-- Giảm ma sát và mài mòn: tạo màng ngăn cách bề mặt, hoặc lớp bảo vệ hóa học khi màng mỏng.
-- Làm mát: dầu tuần hoàn mang nhiệt từ ổ đỡ, bánh răng, xi-lanh ra két làm mát hoặc thành vỏ.
-- Làm sạch: cuốn mạt kim loại, cặn bẩn về bộ lọc; dầu động cơ còn giữ muội than lơ lửng để thải ra khi thay dầu.
-- Làm kín: điền khe hở giữa xéc-măng và xi-lanh, giữa các chi tiết bơm thủy lực.
-- Chống gỉ và ăn mòn: phủ bề mặt, trung hòa axit (dầu động cơ).
-- Truyền công suất: dầu thủy lực truyền lực và chuyển động; dầu hộp số tự động truyền mô-men.
-- Cách điện: dầu máy biến áp vừa cách điện vừa tản nhiệt.
+[[hinh:chuc-nang-dau]]
 
 ## Khi nào dùng dầu, khi nào dùng mỡ?
 Mỡ là dầu gốc được giữ trong một "bộ khung" chất làm đặc (như xà phòng lithium, canxi, polyurea). Chất làm đặc giữ dầu lại tại chỗ, còn dầu trong mỡ vẫn là thứ bôi trơn.
@@ -238,15 +242,13 @@ Mỡ là dầu gốc được giữ trong một "bộ khung" chất làm đặc 
 Một dầu tốt cho việc này có thể không hợp việc khác: dầu động cơ có nhiều phụ gia tẩy rửa giữ cặn lơ lửng, nhưng đổ vào hệ thủy lực lại dễ gây nhũ hóa với nước và tạo bọt. Vì thế cần dùng đúng loại dầu cho từng thiết bị.
 
 ## Sáu điều đúng trong bôi trơn
-Dầu tốt chỉ phát huy tác dụng khi được dùng đúng cách. Một sai sót ở bất kỳ khâu nào dưới đây cũng đủ làm hỏng thiết bị:
-- Đúng sản phẩm: đúng loại, cấp độ nhớt và tiêu chuẩn mà nhà sản xuất thiết bị yêu cầu.
-- Đúng vị trí: đúng điểm bôi trơn — nhầm vú mỡ, nhầm bể dầu giữa hai thiết bị cạnh nhau là lỗi rất hay gặp.
-- Đúng lượng: thiếu dầu gây mài mòn; thừa cũng hại — mỡ quá đầy làm ổ lăn nóng, dầu quá mức làm bánh răng khuấy dầu, sinh nhiệt và tạo bọt.
-- Đúng thời điểm: châm, thay dầu, tra mỡ theo lịch hoặc theo kết quả theo dõi tình trạng, không để quá hạn.
-- Đúng phương pháp: dụng cụ sạch, dán nhãn riêng cho từng loại dầu, lọc khi châm, lau sạch vú mỡ trước khi bơm.
-- Đúng người: người làm được đào tạo và hiểu vì sao phải làm như vậy.
+Dầu tốt chỉ phát huy tác dụng khi được dùng đúng cách. Một sai sót ở bất kỳ khâu nào dưới đây cũng đủ làm hỏng thiết bị.
 
-Ngoài ra, dầu trong máy cần được giữ sạch, mát và khô: hạt bẩn, nhiệt độ cao và nước là ba tác nhân rút ngắn tuổi thọ của cả dầu lẫn máy.`,
+[[hinh:sau-dieu-dung]]
+
+Hạt bẩn, nhiệt độ cao và nước là ba tác nhân rút ngắn tuổi thọ của cả dầu lẫn máy — vì vậy dầu trong máy cần được giữ sạch, mát và khô.
+
+[[ghi-nho]] Mỗi thiết bị cần đúng loại dầu của nó: dầu tốt cho máy này có thể gây hại cho máy khác.`,
       quiz: [
         {
           question: "Chức năng nào KHÔNG phải của dầu thủy lực?",
@@ -303,6 +305,8 @@ Dầu công nghiệp (thủy lực, bánh răng, máy nén, tuabin) phân cấp 
 ## Cấp độ nhớt SAE
 Dầu động cơ và dầu hộp số xe dùng cấp SAE. Ví dụ 15W-40: số trước chữ W (winter) cho biết khả năng làm việc khi lạnh, số sau cho biết độ nhớt ở nhiệt độ vận hành. Thang SAE của dầu hộp số (75W-90, 85W-140…) khác thang của dầu động cơ, nên không so sánh trực tiếp các con số với nhau.
 
+[[hinh:sae-15w40]]
+
 Với dầu động cơ, độ nhớt ở 40°C và 100°C chưa nói hết. Tiêu chuẩn SAE còn dùng hai phép đo ở điều kiện khắc nghiệt:
 - Độ nhớt khởi động lạnh (CCS): đo ở nhiệt độ âm, từ -35°C đến -10°C tùy cấp W. Dầu quá đặc khi lạnh làm máy khó quay khởi động và dầu chậm tới các ổ trục.
 - Độ nhớt ở nhiệt độ cao, tốc độ cắt cao (HTHS): đo ở 150°C với tốc độ cắt rất lớn, mô phỏng màng dầu trong ổ trục chính và xéc-măng khi động cơ chạy nóng, tải nặng. HTHS quá thấp thì màng dầu mỏng, mài mòn tăng.
@@ -318,7 +322,9 @@ Dầu loãng ra khi nóng và đặc lại khi lạnh. Chỉ số độ nhớt c
 ## Chọn và theo dõi độ nhớt
 - Luôn bắt đầu từ cấp độ nhớt nhà sản xuất thiết bị chỉ định, rồi điều chỉnh theo nhiệt độ làm việc thực tế.
 - Không tự ý pha trộn hai cấp độ nhớt để "ra" cấp ở giữa.
-- Trong vận hành, độ nhớt tăng khi dầu bị oxy hóa hoặc lẫn dầu đặc hơn; giảm khi lẫn nhiên liệu, dầu loãng hơn hoặc phụ gia cải thiện VI bị cắt mạch. Phân tích dầu thường cảnh báo khi độ nhớt lệch khoảng ±10% so với dầu mới.`,
+- Trong vận hành, độ nhớt tăng khi dầu bị oxy hóa hoặc lẫn dầu đặc hơn; giảm khi lẫn nhiên liệu, dầu loãng hơn hoặc phụ gia cải thiện VI bị cắt mạch. Phân tích dầu thường cảnh báo khi độ nhớt lệch khoảng ±10% so với dầu mới.
+
+[[ghi-nho]] Luôn bắt đầu từ cấp độ nhớt nhà sản xuất thiết bị chỉ định. Không tự pha hai cấp độ nhớt với nhau để "ra" cấp ở giữa.`,
       quiz: [
         {
           question: "ISO VG 46 có nghĩa là gì?",
@@ -369,11 +375,8 @@ Dầu loãng ra khi nóng và đặc lại khi lạnh. Chỉ số độ nhớt c
 
 ## Các nhóm dầu gốc (theo API)
 Viện Dầu khí Hoa Kỳ (API) chia dầu gốc thành năm nhóm dựa trên ba chỉ tiêu: hàm lượng hydrocarbon no (bão hòa — càng cao càng bền oxy hóa), hàm lượng lưu huỳnh (càng thấp càng sạch) và chỉ số độ nhớt.
-- Nhóm I: tinh chế bằng dung môi; hydrocarbon no dưới 90% hoặc lưu huỳnh trên 0,03%; VI từ 80 đến dưới 120.
-- Nhóm II: xử lý bằng hydro; hydrocarbon no từ 90% trở lên, lưu huỳnh không quá 0,03%; VI từ 80 đến dưới 120. Sạch hơn, bền oxy hóa hơn nhóm I.
-- Nhóm III: xử lý bằng hydro ở mức sâu hơn (hydrocracking); cùng ngưỡng như nhóm II nhưng VI từ 120 trở lên. Thường được bán dưới tên "công nghệ tổng hợp".
-- Nhóm IV: PAO (polyalphaolefin) — dầu tổng hợp.
-- Nhóm V: tất cả các loại còn lại như ester, PAG (polyalkylene glycol), dầu naphthenic, dầu gốc thực vật.
+
+[[hinh:nhom-dau-goc]]
 
 ## Vì sao dầu gốc cần phụ gia?
 Dầu gốc đơn thuần có hai hạn chế:
@@ -381,6 +384,8 @@ Dầu gốc đơn thuần có hai hạn chế:
 - Bị biến chất khi làm việc: nhiệt độ cao làm phân tử bị bẻ gãy (kém bền nhiệt); oxy trong không khí phản ứng với dầu tạo axit, cặn bùn và làm dầu đặc lên (kém bền oxy hóa).
 
 Lượng phụ gia rất khác nhau tùy ứng dụng: dưới 1% ở dầu tuabin, đến khoảng 20 – 30% ở một số dầu động cơ diesel. Hai loại dầu có cùng dầu gốc và cùng độ nhớt — ví dụ dầu tuabin và dầu thủy lực — khác nhau chủ yếu ở gói phụ gia.
+
+[[hinh:thanh-phan-dau]]
 
 ## Dầu tổng hợp thường gặp
 ### PAO
@@ -421,7 +426,9 @@ Phụ gia làm ba việc: tăng cường tính chất tốt sẵn có của dầ
 ## Điều cần nhớ khi vận hành
 - Phụ gia bị tiêu hao dần trong quá trình sử dụng — dầu có thể vẫn trong nhưng đã hết khả năng bảo vệ. Đó là lý do cần thay dầu theo chu kỳ hoặc theo kết quả phân tích dầu.
 - Không tự ý thêm phụ gia mua ngoài vào dầu: có thể phá vỡ sự cân bằng của gói phụ gia sẵn có.
-- Trộn hai loại dầu có hệ phụ gia khác nhau (ví dụ dầu động cơ vào hệ thủy lực) có thể gây tạo bọt, nhũ hóa hoặc cặn.`,
+- Trộn hai loại dầu có hệ phụ gia khác nhau (ví dụ dầu động cơ vào hệ thủy lực) có thể gây tạo bọt, nhũ hóa hoặc cặn.
+
+[[ghi-nho]] Dầu vẫn trong không có nghĩa là còn tốt: phụ gia bị tiêu hao dần. Thay dầu theo chu kỳ hoặc theo kết quả phân tích, và không tự pha thêm phụ gia.`,
       quiz: [
         {
           question: "Loại dầu gốc nào KHÔNG được trộn với dầu khoáng khi chuyển đổi?",
@@ -483,6 +490,8 @@ Phụ gia làm ba việc: tăng cường tính chất tốt sẵn có của dầ
       minutes: 12,
       body: `Mỗi sản phẩm dầu nhớt có một bảng thông số kỹ thuật (TDS) của nhà sản xuất. Đọc đúng bảng này giúp so sánh sản phẩm, kiểm tra hàng nhận về và có số liệu gốc để đối chiếu khi phân tích dầu đã qua sử dụng.
 
+[[hinh:doc-tds]]
+
 ## Ba điều cần biết trước khi đọc
 - Số liệu trên TDS là giá trị điển hình, không phải cam kết cho từng lô. Số liệu thực của lô hàng nằm trên phiếu kiểm nghiệm chất lượng (COA) đi kèm lô.
 - Chỉ so sánh hai sản phẩm khi cùng phương pháp thử và cùng đơn vị — ví dụ điểm chớp cháy cốc hở và cốc kín của cùng một dầu có thể chênh nhau vài chục độ.
@@ -506,6 +515,8 @@ Phụ gia làm ba việc: tăng cường tính chất tốt sẵn có của dầ
 - FZG: chạy cặp bánh răng thử với tải tăng dần theo cấp; con số là cấp tải mà mặt răng bắt đầu hỏng. Dầu bánh răng công nghiệp thường đạt từ cấp 12 trở lên.
 - Thử bốn bi: đường kính vết mòn (mm, càng nhỏ càng tốt) và tải hàn dính (kg, càng lớn càng tốt) — đánh giá khả năng chống mài mòn và cực áp.
 
+[[hinh:tach-nuoc]]
+
 ## Chỉ tiêu riêng của dầu động cơ
 - Trị số kiềm tổng (TBN, mg KOH/g): khả năng trung hòa axit sinh ra khi đốt nhiên liệu; giảm dần trong quá trình sử dụng.
 - Tro sulphat (%): lượng tro kim loại từ phụ gia; động cơ có bộ lọc muội than (DPF) yêu cầu dầu tro thấp.
@@ -514,7 +525,9 @@ Phụ gia làm ba việc: tăng cường tính chất tốt sẵn có của dầ
 ## Áp dụng
 - Khi nhận hàng: đối chiếu tên sản phẩm, cấp độ nhớt, số lô trên bao bì với COA; có thể yêu cầu COA khi đặt hàng.
 - Khi bắt đầu theo dõi dầu bằng phân tích: lưu số liệu dầu mới (độ nhớt, trị số axit hoặc TBN) làm mốc so sánh.
-- Trên trang sản phẩm của website Phúc Thọ, mục thông số kỹ thuật ghi rõ nguồn số liệu từ tài liệu của nhà sản xuất.`,
+- Trên trang sản phẩm của website Phúc Thọ, mục thông số kỹ thuật ghi rõ nguồn số liệu từ tài liệu của nhà sản xuất.
+
+[[ghi-nho]] TDS là giá trị điển hình của sản phẩm; chất lượng thực của lô hàng bạn nhận nằm trên phiếu kiểm nghiệm (COA) của lô đó.`,
       quiz: [
         {
           question: "Điểm chớp cháy 230°C trên TDS có nghĩa là?",
