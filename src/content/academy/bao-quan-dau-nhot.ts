@@ -1,14 +1,14 @@
 import type { Course } from "./types";
 
-// Draft written from general lubricant storage and handling practice — to be
-// reviewed by Phúc Thọ's engineer before the status becomes "published".
+// Written from general lubricant storage and handling practice;
+// opened to customers at the owner's request on 2026-11-29.
 export const baoQuanDauNhot: Course = {
   slug: "bao-quan-dau-nhot",
   title: "Bảo quản và quản lý dầu nhớt tại xưởng",
   summary:
     "Nhận hàng, xếp phuy, kho dầu, nhập trước xuất trước, dán nhãn, cấp phát và châm dầu sạch từ kho đến máy, an toàn và xử lý dầu thải.",
   audience: "Nhân viên kho, kỹ thuật viên",
-  status: "review",
+  status: "published",
   lessons: [
     {
       slug: "vi-sao-can-bao-quan",

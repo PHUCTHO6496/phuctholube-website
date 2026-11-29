@@ -1,16 +1,16 @@
 import type { Course } from "./types";
 
-// Draft for trading customers (dealers, shops reselling lubricants), written
-// from public classification systems (SAE, API, ACEA, JASO, ISO, DIN, NLGI)
-// and general trading practice; brand-neutral, no legal citations — to be
-// reviewed by Phúc Thọ's engineer before the status becomes "published".
+// Written for trading customers (dealers, shops reselling lubricants) from
+// public classification systems (SAE, API, ACEA, JASO, ISO, DIN, NLGI) and
+// general trading practice; brand-neutral, no legal citations;
+// opened to customers at the owner's request on 2026-11-29.
 export const kinhDoanhDauNhon: Course = {
   slug: "kinh-doanh-dau-nhon",
   title: "Kiến thức kinh doanh dầu nhờn cho đại lý và cửa hàng",
   summary:
     "Đọc tiêu chuẩn và phân loại trên nhãn, tư vấn chọn dầu cho khách, sản phẩm tương đương và câu hỏi khách hay hỏi, nhận biết hàng giả, quy định và chứng từ khi mua bán dầu nhờn.",
   audience: "Đại lý, cửa hàng, nhân viên kinh doanh dầu nhờn",
-  status: "review",
+  status: "published",
   lessons: [
     {
       slug: "phan-loai-dau-dong-co",

@@ -1,15 +1,15 @@
 import type { Course } from "./types";
 
-// Draft written from general maintenance practice and equipment makers'
-// published guidance — to be reviewed by Phúc Thọ's engineer before the
-// status becomes "published".
+// Written from general maintenance practice and equipment makers'
+// published guidance;
+// opened to customers at the owner's request on 2026-11-29.
 export const boiTronTheoThietBi: Course = {
   slug: "boi-tron-theo-thiet-bi",
   title: "Bôi trơn theo thiết bị",
   summary:
     "Hệ thủy lực, hộp số công nghiệp, máy nén khí, động cơ diesel và máy phát, bơm – quạt – động cơ điện: chọn dầu, theo dõi và các lỗi thường gặp; cách lập chương trình bôi trơn cho nhà máy.",
   audience: "Kỹ sư bảo trì, kỹ thuật viên",
-  status: "review",
+  status: "published",
   lessons: [
     {
       slug: "he-thong-thuy-luc",

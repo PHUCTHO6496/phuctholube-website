@@ -1,15 +1,15 @@
 import type { Course } from "./types";
 
-// Draft written from general grease and rolling-bearing lubrication practice
-// (NLGI grades, ASTM test methods, bearing makers' relubrication rules) — to
-// be reviewed by Phúc Thọ's engineer before the status becomes "published".
+// Written from general grease and rolling-bearing lubrication practice
+// (NLGI grades, ASTM test methods, bearing makers' relubrication rules);
+// opened to customers at the owner's request on 2026-11-29.
 export const moBoiTron: Course = {
   slug: "mo-boi-tron",
   title: "Mỡ bôi trơn và kỹ thuật tra mỡ",
   summary:
     "Mỡ được cấu tạo và làm việc ra sao, các loại chất làm đặc, cấp NLGI và thông số kỹ thuật, tính tương thích khi đổi mỡ, tính lượng và chu kỳ tra mỡ cho ổ lăn, kỹ thuật tra mỡ và bảo quản.",
   audience: "Kỹ thuật viên bảo trì",
-  status: "review",
+  status: "published",
   lessons: [
     {
       slug: "mo-boi-tron-la-gi",

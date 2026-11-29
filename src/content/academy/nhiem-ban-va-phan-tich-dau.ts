@@ -1,15 +1,15 @@
 import type { Course } from "./types";
 
-// Draft written from general condition-monitoring practice (ASTM/ISO test
-// methods, ISO 4406) — to be reviewed by Phúc Thọ's engineer before the
-// status becomes "published".
+// Written from general condition-monitoring practice (ASTM/ISO test
+// methods, ISO 4406);
+// opened to customers at the owner's request on 2026-11-29.
 export const nhiemBanVaPhanTichDau: Course = {
   slug: "nhiem-ban-va-phan-tich-dau",
   title: "Kiểm soát nhiễm bẩn và phân tích dầu",
   summary:
     "Lấy mẫu đúng cách, ý nghĩa các chỉ tiêu phân tích, kim loại trong dầu nói lên điều gì, mã sạch ISO 4406, kiểm soát hạt bẩn và nước, đọc báo cáo để quyết định thay dầu hay xử lý máy.",
   audience: "Kỹ sư bảo trì, quản lý thiết bị",
-  status: "review",
+  status: "published",
   lessons: [
     {
       slug: "vi-sao-phan-tich-dau",
