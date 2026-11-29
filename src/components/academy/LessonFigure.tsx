@@ -101,6 +101,51 @@ export function LessonFigure({ name }: { name: string }) {
           </figcaption>
         </figure>
       );
+    case "phuy":
+      return (
+        <figure className="my-4 rounded-lg border border-slate-200 bg-white p-4">
+          <div className="overflow-x-auto">
+            <svg viewBox="0 0 560 270" className="h-auto w-full min-w-[480px]" role="img" aria-label="Cách đặt phuy dầu ngoài trời">
+              <defs>
+                <clipPath id="phuy-dau-mat-cat">
+                  <circle cx="420" cy="140" r="72" />
+                </clipPath>
+              </defs>
+              {/* Wrong: upright drum, rain pools on the head and is drawn in through the bung. */}
+              <text x="135" y="22" fontSize="15" textAnchor="middle" fill="#b91c1c" fontWeight="bold">Sai</text>
+              {[70, 95, 120, 145, 170].map((x) => (
+                <line key={x} x1={x + 8} y1="36" x2={x} y2="52" stroke="#60a5fa" strokeWidth="2" />
+              ))}
+              <rect x="70" y="72" width="130" height="150" rx="6" fill="#cbd5e1" stroke="#475569" strokeWidth="2" />
+              <line x1="70" y1="122" x2="200" y2="122" stroke="#475569" />
+              <line x1="70" y1="172" x2="200" y2="172" stroke="#475569" />
+              <rect x="150" y="66" width="18" height="8" fill="#334155" />
+              <ellipse cx="148" cy="69" rx="38" ry="5" fill="#3b82f6" fillOpacity="0.7" />
+              <path d="M160 76 C 165 95, 150 105, 140 118" fill="none" stroke="#2563eb" strokeWidth="2" strokeDasharray="4 3" />
+              <text x="135" y="242" fontSize="13" textAnchor="middle" fill="#334155">Phuy đứng ngoài trời:</text>
+              <text x="135" y="260" fontSize="13" textAnchor="middle" fill="#334155">nước đọng trên nắp bị hút vào</text>
+              <line x1="280" y1="20" x2="280" y2="255" stroke="#e2e8f0" strokeWidth="2" />
+              {/* Right: horizontal drum seen from its end, both bungs at 3 and 9 o'clock under the oil. */}
+              <text x="420" y="22" fontSize="15" textAnchor="middle" fill="#15803d" fontWeight="bold">Đúng</text>
+              <circle cx="420" cy="140" r="72" fill="#f1f5f9" />
+              <rect x="340" y="84" width="160" height="140" fill="#f59e0b" fillOpacity="0.45" clipPath="url(#phuy-dau-mat-cat)" />
+              <circle cx="420" cy="140" r="72" fill="none" stroke="#475569" strokeWidth="2" />
+              <line x1="375" y1="84" x2="510" y2="84" stroke="#b45309" strokeDasharray="5 3" />
+              <circle cx="364" cy="140" r="8" fill="#334155" />
+              <circle cx="476" cy="140" r="8" fill="#334155" />
+              <text x="512" y="88" fontSize="12" fill="#92400e">mặt dầu</text>
+              <path d="M360 214 L380 196 L392 214 Z" fill="#64748b" />
+              <path d="M448 214 L460 196 L480 214 Z" fill="#64748b" />
+              <line x1="340" y1="214" x2="500" y2="214" stroke="#475569" strokeWidth="2" />
+              <text x="420" y="242" fontSize="13" textAnchor="middle" fill="#334155">Phuy nằm ngang trên giá, nhìn từ mặt có nắp:</text>
+              <text x="420" y="260" fontSize="13" textAnchor="middle" fill="#334155">hai nắp ở vị trí 3 giờ – 9 giờ, ngập dầu</text>
+            </svg>
+          </div>
+          <figcaption className="mt-2 text-xs text-slate-500">
+            Ngày nóng không khí trong phuy nở ra, đêm nguội co lại và hút vào những gì đang phủ trên nắp — nước mưa, bụi. Nắp nằm dưới mặt dầu thì phuy không &quot;thở&quot; qua nắp được (sơ đồ minh họa).
+          </figcaption>
+        </figure>
+      );
     default:
       return null;
   }
