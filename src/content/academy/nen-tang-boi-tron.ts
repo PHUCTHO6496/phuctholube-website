@@ -1,14 +1,14 @@
 import type { Course } from "./types";
 
-// Draft written from general lubrication engineering knowledge — to be
-// reviewed by Phúc Thọ's engineer before the status becomes "published".
+// Written from general lubrication engineering knowledge; opened to customers
+// at the owner's request on 2026-11-29.
 export const nenTangBoiTron: Course = {
   slug: "nen-tang-boi-tron",
   title: "Nền tảng ma sát học và bôi trơn",
   summary:
     "Ma sát và mài mòn xảy ra thế nào, các chế độ bôi trơn, chức năng của dầu mỡ, độ nhớt, dầu gốc và phụ gia, cách đọc bảng thông số kỹ thuật — nền móng để chọn và dùng dầu nhớt đúng.",
   audience: "Kỹ thuật viên bảo trì, kỹ sư cơ khí, nhân viên kho và mua hàng",
-  status: "review",
+  status: "published",
   lessons: [
     {
       slug: "ma-sat-va-mai-mon",
