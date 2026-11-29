@@ -13,6 +13,7 @@
     "blog": "Tin tức",
     "contact": "Liên hệ",
     "openMenu": "Mở menu",
+    "openSubmenu": "Mở danh sách {name}",
     "callNow": "Gọi ngay: {phone}",
     "quoteCart": "Giỏ báo giá",
     "since": "Từ {year}",

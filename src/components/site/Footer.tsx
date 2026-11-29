@@ -17,7 +17,10 @@ export async function Footer({ settings }: { settings: SiteSettingsData }) {
   ]);
   const brand = siteNames(locale);
 
-  const navItems = NAV_ITEMS.filter((item) => !item.viOnly || locale === "vi");
+  // Quick links list every page, including the header's dropdown sub-items.
+  const navItems = NAV_ITEMS.flatMap((item) => [item, ...(item.children ?? [])]).filter(
+    (item) => !item.viOnly || locale === "vi"
+  );
 
   const hours = [
     { days: t("days.monFri"), time: localizedHours(locale, settings.hoursMonFri) },

@@ -13,6 +13,7 @@
     "blog": "新闻",
     "contact": "联系我们",
     "openMenu": "打开菜单",
+    "openSubmenu": "展开{name}菜单",
     "callNow": "立即致电：{phone}",
     "quoteCart": "询价车",
     "since": "Phuc Tho · 始于{year}年",

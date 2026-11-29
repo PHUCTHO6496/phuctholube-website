@@ -63,16 +63,32 @@ export function localizedAddress(address: string, locale: string) {
     .join(", ");
 }
 
-export const NAV_ITEMS = [
+export type NavItem = {
+  /** Key under "nav" in messages/*.json. */
+  id: string;
+  href: string;
+  /** Only shown on the Vietnamese site (no translated content yet). */
+  viOnly: boolean;
+  /** Sub-items shown in a dropdown under this item in the header. */
+  children?: NavItem[];
+};
+
+export const NAV_ITEMS: NavItem[] = [
   { id: "home", href: "/", viOnly: false },
-  { id: "products", href: "/san-pham", viOnly: false },
-  { id: "equivalentFinder", href: "/tra-cuu-tuong-duong", viOnly: false },
-  { id: "industries", href: "/linh-vuc-hoat-dong", viOnly: false },
+  {
+    id: "products",
+    href: "/san-pham",
+    viOnly: false,
+    children: [
+      { id: "equivalentFinder", href: "/tra-cuu-tuong-duong", viOnly: false },
+      { id: "industries", href: "/linh-vuc-hoat-dong", viOnly: false },
+    ],
+  },
   { id: "about", href: "/ve-chung-toi", viOnly: false },
   { id: "services", href: "/dich-vu", viOnly: false },
   { id: "blog", href: "/tin-tuc", viOnly: true },
   { id: "contact", href: "/lien-he", viOnly: false },
-] as const;
+];
 
 export const HOME_STATS = [
   {

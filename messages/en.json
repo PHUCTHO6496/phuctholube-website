@@ -13,6 +13,7 @@
     "blog": "News",
     "contact": "Contact",
     "openMenu": "Open menu",
+    "openSubmenu": "Open the {name} menu",
     "callNow": "Call now: {phone}",
     "quoteCart": "Quote cart",
     "since": "Since {year}",
