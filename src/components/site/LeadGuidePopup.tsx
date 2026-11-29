@@ -11,9 +11,10 @@ const SHOW_AFTER_MS = 20_000;
 const SHOW_AFTER_SCROLL = 0.5;
 const SNOOZE_MS = 14 * 24 * 60 * 60 * 1000;
 
-// Pages where a popup would get in the way of a visitor who is already
-// converting (filling in a quote request).
-const HIDDEN_PATH_PREFIXES = ["/bao-gia"];
+// Pages where a popup would get in the way: a visitor already converting
+// (filling in a quote request), and the members area and calculator, whose
+// users are already customers and are reading lessons or entering figures.
+const HIDDEN_PATH_PREFIXES = ["/bao-gia", "/hoc-vien", "/tinh-chi-phi-dau-nhot"];
 
 type Stored = { dismissedAt?: number; submittedAt?: number };
 

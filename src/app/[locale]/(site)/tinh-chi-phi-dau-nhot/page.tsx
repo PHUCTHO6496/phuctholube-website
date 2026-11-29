@@ -1,9 +1,16 @@
 import type { Metadata } from "next";
 import { unstable_cache } from "next/cache";
 import { getLocale, getTranslations } from "next-intl/server";
+import { CheckCircle2 } from "lucide-react";
+import { Link } from "@/i18n/navigation";
 import { prisma } from "@/lib/db";
-import { CostCalculator, type CalculatorProduct } from "@/components/site/CostCalculator";
+import {
+  CostCalculator,
+  type CalculatorProduct,
+  type SavedCalculation,
+} from "@/components/site/CostCalculator";
 import { isEquipmentKind, KIND_CATEGORY, kindForCategory, type EquipmentKind } from "@/lib/cost-calculator";
+import { getAcademyViewer, hasMemberAccess } from "@/lib/academy-access";
 import { localeAlternates } from "@/lib/seo";
 import { localizeSpecValue } from "@/lib/spec-text";
 
@@ -36,15 +43,76 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function CostCalculatorPage({
   searchParams,
 }: {
-  searchParams: Promise<{ loai?: string; sp?: string }>;
+  searchParams: Promise<{ loai?: string; sp?: string; "ket-qua"?: string }>;
 }) {
-  const [t, locale, params, rows] = await Promise.all([
+  const [t, tAcademy, locale, params, viewer] = await Promise.all([
     getTranslations("costCalculator"),
+    getTranslations("academy.gate"),
     getLocale(),
     searchParams,
-    getCalculatorProducts(),
+    getAcademyViewer(),
   ]);
 
+  const hero = (
+    <section className="bg-gradient-to-br from-blue-950 via-blue-900 to-slate-900 text-white">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <h1 className="text-3xl font-extrabold sm:text-4xl">{t("title")}</h1>
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-300">{t("intro")}</p>
+      </div>
+    </section>
+  );
+  const how = (
+    <section className="mt-12 max-w-3xl border-t border-slate-200 pt-8">
+      <h2 className="text-lg font-bold text-slate-900">{t("howTitle")}</h2>
+      <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-slate-600">
+        {(t.raw("how") as string[]).map((line) => (
+          <li key={line}>{line}</li>
+        ))}
+      </ul>
+    </section>
+  );
+
+  // Public visitors get the introduction and a way in; the tool itself is
+  // for academy members (signed-in customers, and admins).
+  if (!hasMemberAccess(viewer)) {
+    const query = new URLSearchParams(
+      Object.entries(params).filter((entry): entry is [string, string] => typeof entry[1] === "string")
+    ).toString();
+    const back = `/tinh-chi-phi-dau-nhot${query ? `?${query}` : ""}`;
+    return (
+      <div>
+        {hero}
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+          <div className="max-w-3xl rounded-xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
+            <h2 className="text-xl font-bold text-slate-900">{tAcademy("title")}</h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">{tAcademy("text")}</p>
+            <ul className="mt-4 space-y-2">
+              {(tAcademy.raw("points") as string[]).map((point) => (
+                <li key={point} className="flex items-start gap-2 text-sm text-slate-700">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                  {point}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6 flex flex-wrap items-center gap-4">
+              <Link
+                href={`/hoc-vien/dang-nhap?next=${encodeURIComponent(back)}`}
+                className="rounded-md bg-amber-500 px-6 py-3 text-sm font-semibold text-white hover:bg-amber-600"
+              >
+                {tAcademy("login")}
+              </Link>
+              <Link href="/hoc-vien" className="text-sm font-semibold text-blue-900 hover:text-amber-600">
+                {tAcademy("request")}
+              </Link>
+            </div>
+          </div>
+          {how}
+        </div>
+      </div>
+    );
+  }
+
+  const rows = await getCalculatorProducts();
   const products: CalculatorProduct[] = rows.flatMap((p) => {
     const kind = kindForCategory(p.category?.slug);
     if (!kind) return [];
@@ -52,31 +120,37 @@ export default async function CostCalculatorPage({
     return [{ slug: p.slug, name: p.name, kind, tdsInterval: tds ? localizeSpecValue(tds, locale) : null }];
   });
 
-  // Linked from product pages as ?loai=compressor&sp=<slug>: open that tab with
-  // the product preselected as the alternative.
+  // Opened from the academy's saved results (only the owner's own).
+  const savedRow =
+    viewer.customer && params["ket-qua"]
+      ? await prisma.savedEstimate.findFirst({
+          where: { id: params["ket-qua"], customerId: viewer.customer.id },
+          select: { id: true, title: true, kind: true, inputs: true },
+        })
+      : null;
+  const saved: SavedCalculation | undefined =
+    savedRow && isEquipmentKind(savedRow.kind)
+      ? { ...savedRow, kind: savedRow.kind, inputs: savedRow.inputs as SavedCalculation["inputs"] }
+      : undefined;
+
+  // Linked from product pages as ?sp=<slug>: open that tab with the product
+  // preselected as the alternative.
   const linked = products.find((p) => p.slug === params.sp);
   const initialKind: EquipmentKind = linked?.kind ?? (isEquipmentKind(params.loai) ? params.loai : "compressor");
 
   return (
     <div>
-      <section className="bg-gradient-to-br from-blue-950 via-blue-900 to-slate-900 text-white">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-          <h1 className="text-3xl font-extrabold sm:text-4xl">{t("title")}</h1>
-          <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-300">{t("intro")}</p>
-        </div>
-      </section>
-
+      {hero}
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <CostCalculator products={products} initialKind={initialKind} initialProposed={linked?.slug} />
-
-        <section className="mt-12 max-w-3xl border-t border-slate-200 pt-8">
-          <h2 className="text-lg font-bold text-slate-900">{t("howTitle")}</h2>
-          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-slate-600">
-            {(t.raw("how") as string[]).map((line) => (
-              <li key={line}>{line}</li>
-            ))}
-          </ul>
-        </section>
+        <CostCalculator
+          products={products}
+          initialKind={initialKind}
+          initialProposed={linked?.slug}
+          saved={saved}
+          member={viewer.customer}
+          canSave={!!viewer.customer}
+        />
+        {how}
       </div>
     </div>
   );

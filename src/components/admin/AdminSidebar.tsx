@@ -11,6 +11,7 @@ import {
   MessageSquareText,
   Mail,
   BookOpen,
+  GraduationCap,
   Settings,
   LogOut,
 } from "lucide-react";
@@ -26,6 +27,7 @@ const NAV_ITEMS = [
   { href: "/admin/yeu-cau-bao-gia", label: "Yêu cầu báo giá", icon: MessageSquareText },
   { href: "/admin/lien-he", label: "Liên hệ", icon: Mail },
   { href: "/admin/cam-nang", label: "Khách nhận cẩm nang", icon: BookOpen },
+  { href: "/admin/khach-hang", label: "Khách hàng học viện", icon: GraduationCap },
   { href: "/admin/cai-dat", label: "Cài đặt", icon: Settings },
 ];
 

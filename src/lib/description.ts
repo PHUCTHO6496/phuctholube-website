@@ -9,7 +9,9 @@
  */
 export type DescriptionBlock =
   | { kind: "h3" | "h4" | "p"; text: string }
-  | { kind: "ul"; items: string[] };
+  | { kind: "ul"; items: string[] }
+  /** "[[hinh:name]]" on its own line — academy lessons only. */
+  | { kind: "figure"; name: string };
 
 export function parseDescription(text: string): DescriptionBlock[] {
   const blocks: DescriptionBlock[] = [];
@@ -21,7 +23,11 @@ export function parseDescription(text: string): DescriptionBlock[] {
       para = [];
     };
     for (const line of lines) {
-      if (line.startsWith("### ")) {
+      const figure = line.match(/^\[\[hinh:([a-z0-9-]+)\]\]$/);
+      if (figure) {
+        flush();
+        blocks.push({ kind: "figure", name: figure[1] });
+      } else if (line.startsWith("### ")) {
         flush();
         blocks.push({ kind: "h4", text: line.slice(4) });
       } else if (line.startsWith("## ")) {

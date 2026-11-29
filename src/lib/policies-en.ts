@@ -21,10 +21,11 @@ export const POLICIES_EN: Record<string, PolicyTranslation> = {
               "Quote request: company name, contact person, phone number, email and address (optional), notes, and the products and quantities you want quoted.",
               "Contact form: full name, phone number or email, and your message.",
               "Handbook sign-up: full name, email, phone number, company name (optional) and your consent.",
+              "Lubrication Academy account: full name, email, company and phone number (created by Phuc Tho when inviting you, or sent by you when requesting an account); sign-in times; lessons completed and quiz scores; cost calculations you save or send to Phuc Tho.",
             ],
           },
           "To stop automated (spam) submissions, when you sign up for the handbook we store a one-way hash of your IP address; it cannot be used to recover the original address.",
-          "This website does not use advertising cookies or third-party tracking or analytics tools. Your browser keeps your quote cart and whether you closed the handbook invitation on your own device (localStorage); this data is not sent to our servers, and you can delete it by clearing this site's data in your browser.",
+          "This website does not use advertising cookies or third-party tracking or analytics tools. When you sign in to the Lubrication Academy, the website sets a sign-in cookie valid for 30 days, used only to keep you signed in. Your browser keeps your quote cart and whether you closed the handbook invitation on your own device (localStorage); this data is not sent to our servers, and you can delete it by clearing this site's data in your browser.",
         ],
       },
       {
@@ -34,6 +35,7 @@ export const POLICIES_EN: Record<string, PolicyTranslation> = {
             list: [
               "To contact you, send quotations and give the technical advice you asked for.",
               "To send the handbook and technical documents you signed up for.",
+              "To provide the Lubrication Academy and the cost calculator, and to follow learning progress so we can support training and technical advice for your company.",
               "To process orders, deliver, invoice and provide after-sales support.",
               "To contact you with suitable product advice where you have agreed to this.",
             ],
@@ -75,7 +77,7 @@ export const POLICIES_EN: Record<string, PolicyTranslation> = {
       {
         heading: "7. Your rights",
         blocks: [
-          "You may ask to see, correct or delete your personal information, withdraw your consent or stop receiving product advice, in accordance with Vietnamese personal data protection law. Send your request by email or phone using the contact details below; we reply within 5 working days.",
+          "You may ask to see, correct or delete your personal information, withdraw your consent, ask us to delete your Lubrication Academy account with its learning data and saved calculations, or stop receiving product advice, in accordance with Vietnamese personal data protection law. Send your request by email or phone using the contact details below; we reply within 5 working days.",
         ],
       },
       {

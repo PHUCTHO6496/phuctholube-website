@@ -51,7 +51,9 @@ export async function getSession(): Promise<{ email: string } | null> {
   if (!token) return null;
   try {
     const { payload } = await jwtVerify(token, getSecretKey());
-    if (typeof payload.email !== "string") return null;
+    // Customer sessions are signed with the same secret; they carry an
+    // audience and no email, but refuse any audience-bound token outright.
+    if (payload.aud !== undefined || typeof payload.email !== "string") return null;
     return { email: payload.email };
   } catch {
     return null;

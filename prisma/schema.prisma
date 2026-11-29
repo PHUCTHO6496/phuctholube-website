@@ -224,3 +224,66 @@ model SiteSettings {
   leadGuidePdfUrl  String?
   updatedAt        DateTime @updatedAt
 }
+
+/// A business customer invited into the members area (academy and cost
+/// calculator). Accounts are created by Phúc Thọ from the admin; customers
+/// sign in with a one-time code sent to this email — there is no password.
+model Customer {
+  id          String              @id @default(cuid())
+  email       String              @unique
+  name        String
+  company     String?
+  phone       String?
+  /// "active" or "disabled" (disabled customers can't sign in).
+  status      String              @default("active")
+  invitedAt   DateTime?
+  lastLoginAt DateTime?
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+  loginCodes  CustomerLoginCode[]
+  progress    LessonProgress[]
+  estimates   SavedEstimate[]
+}
+
+/// One-time sign-in code, stored hashed. Valid for a few minutes and a few attempts.
+model CustomerLoginCode {
+  id         String    @id @default(cuid())
+  customerId String
+  customer   Customer  @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  codeHash   String
+  expiresAt  DateTime
+  attempts   Int       @default(0)
+  usedAt     DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([customerId, createdAt])
+}
+
+/// A lesson a customer finished (course content lives in src/content/academy).
+model LessonProgress {
+  id          String   @id @default(cuid())
+  customerId  String
+  customer    Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  courseSlug  String
+  lessonSlug  String
+  /// Quiz result in percent, when the lesson has a quiz.
+  quizScore   Int?
+  completedAt DateTime @default(now())
+
+  @@unique([customerId, courseSlug, lessonSlug])
+}
+
+/// A cost calculation a customer saved from the calculator.
+model SavedEstimate {
+  id         String   @id @default(cuid())
+  customerId String
+  customer   Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  title      String
+  kind       String
+  /// { shared, current, proposed } as entered in the calculator.
+  inputs     Json
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([customerId, updatedAt])
+}

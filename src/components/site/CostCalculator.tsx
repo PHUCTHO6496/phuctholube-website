@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { CheckCircle2 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
@@ -14,6 +14,7 @@ import {
   type SharedInputs,
 } from "@/lib/cost-calculator";
 import { submitCostEstimate, type CostEstimateState } from "@/lib/actions/cost-estimate";
+import { saveEstimate } from "@/lib/actions/academy";
 
 export type CalculatorProduct = {
   slug: string;
@@ -98,21 +99,53 @@ function NumberField({
   );
 }
 
+export type SavedCalculation = {
+  id: string;
+  title: string;
+  kind: EquipmentKind;
+  inputs: { shared: Partial<SharedInputs>; current: Partial<OptionInputs>; proposed: Partial<OptionInputs> };
+};
+
+export type CalculatorMember = {
+  name: string;
+  company: string | null;
+  phone: string | null;
+  email: string;
+} | null;
+
+/** A saved calculation, filled out with today's defaults for any field it lacks. */
+function fromSaved(saved: SavedCalculation): KindState {
+  const base = initialState(saved.kind);
+  return {
+    shared: { ...base.shared, ...saved.inputs.shared },
+    current: { ...base.current, ...saved.inputs.current },
+    proposed: { ...base.proposed, ...saved.inputs.proposed },
+  };
+}
+
 export function CostCalculator({
   products,
   initialKind,
   initialProposed,
+  saved,
+  member = null,
+  canSave = false,
 }: {
   products: CalculatorProduct[];
   initialKind: EquipmentKind;
   initialProposed?: string;
+  /** Opened from "Kết quả đã lưu" in the academy. */
+  saved?: SavedCalculation;
+  /** Signed-in customer, used to prefill the "send results" form. */
+  member?: CalculatorMember;
+  canSave?: boolean;
 }) {
   const t = useTranslations("costCalculator");
   const locale = useLocale();
-  const [kind, setKind] = useState<EquipmentKind>(initialKind);
-  const [states, setStates] = useState<Partial<Record<EquipmentKind, KindState>>>(() => ({
-    [initialKind]: initialState(initialKind, initialProposed),
-  }));
+  const [kind, setKind] = useState<EquipmentKind>(saved?.kind ?? initialKind);
+  const [states, setStates] = useState<Partial<Record<EquipmentKind, KindState>>>(() =>
+    saved ? { [saved.kind]: fromSaved(saved) } : { [initialKind]: initialState(initialKind, initialProposed) }
+  );
   const state = states[kind] ?? initialState(kind);
   const update = (patch: (s: KindState) => KindState) =>
     setStates((all) => ({ ...all, [kind]: patch(all[kind] ?? initialState(kind)) }));
@@ -365,18 +398,87 @@ export function CostCalculator({
 
             {noPrice && <p className="mt-3 text-xs font-medium text-amber-700">{t("noPrice")}</p>}
             <p className="mt-3 text-xs leading-relaxed text-slate-500">{t("disclaimer")}</p>
+            <SaveCalculation key={kind} kind={kind} state={state} saved={saved} canSave={canSave} />
           </div>
         </aside>
       </div>
 
-      <SendResults inputs={{ kind, ...state }} />
+      <SendResults inputs={{ kind, ...state }} member={member} />
+    </div>
+  );
+}
+
+function SaveCalculation({
+  kind,
+  state,
+  saved,
+  canSave,
+}: {
+  kind: EquipmentKind;
+  state: KindState;
+  saved?: SavedCalculation;
+  canSave: boolean;
+}) {
+  const t = useTranslations("academy.save");
+  const tCalc = useTranslations("costCalculator");
+  const locale = useLocale();
+  const [id, setId] = useState(saved?.kind === kind ? saved.id : undefined);
+  const [title, setTitle] = useState(
+    saved?.kind === kind
+      ? saved.title
+      : `${tCalc(`kinds.${kind}`)} – ${new Intl.DateTimeFormat(LOCALE_TAG[locale] ?? "vi-VN").format(new Date())}`
+  );
+  const [status, setStatus] = useState<"idle" | "saved" | "error">("idle");
+  const [pending, startTransition] = useTransition();
+
+  if (!canSave) return <p className="mt-4 border-t border-slate-200 pt-4 text-xs text-slate-500">{t("adminNote")}</p>;
+
+  return (
+    <div className="mt-4 border-t border-slate-200 pt-4">
+      <label htmlFor="save-title" className="block text-xs font-medium text-slate-600">{t("title")}</label>
+      <input
+        id="save-title"
+        value={title}
+        maxLength={120}
+        onChange={(e) => {
+          setTitle(e.target.value);
+          setStatus("idle");
+        }}
+        className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none"
+      />
+      <button
+        type="button"
+        disabled={pending || !title.trim()}
+        onClick={() =>
+          startTransition(async () => {
+            const result = await saveEstimate({ id, title, kind, inputs: state });
+            if ("id" in result) {
+              setId(result.id);
+              setStatus("saved");
+            } else {
+              setStatus("error");
+            }
+          })
+        }
+        className="mt-2 w-full rounded-md bg-blue-900 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
+      >
+        {pending ? t("saving") : t("button")}
+      </button>
+      {status === "saved" && <p className="mt-2 text-xs font-semibold text-emerald-700">{t("saved")}</p>}
+      {status === "error" && <p className="mt-2 text-xs text-red-600">{t("error")}</p>}
     </div>
   );
 }
 
 const initialSendState: CostEstimateState = { status: "idle" };
 
-function SendResults({ inputs }: { inputs: { kind: EquipmentKind } & KindState }) {
+function SendResults({
+  inputs,
+  member,
+}: {
+  inputs: { kind: EquipmentKind } & KindState;
+  member: CalculatorMember;
+}) {
   const t = useTranslations("costCalculator.send");
   const [state, action, pending] = useActionState(submitCostEstimate, initialSendState);
   const field = "mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none";
@@ -396,21 +498,21 @@ function SendResults({ inputs }: { inputs: { kind: EquipmentKind } & KindState }
           <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
           <div>
             <label htmlFor="cc-name" className="block text-sm font-medium text-slate-700">{t("name")}</label>
-            <input id="cc-name" name="name" required className={field} />
+            <input id="cc-name" name="name" required defaultValue={member?.name} className={field} />
             {state.errors?.name && <p className="mt-1 text-xs text-red-600">{t("errorName")}</p>}
           </div>
           <div>
             <label htmlFor="cc-company" className="block text-sm font-medium text-slate-700">{t("company")}</label>
-            <input id="cc-company" name="company" className={field} />
+            <input id="cc-company" name="company" defaultValue={member?.company ?? undefined} className={field} />
           </div>
           <div>
             <label htmlFor="cc-phone" className="block text-sm font-medium text-slate-700">{t("phone")}</label>
-            <input id="cc-phone" name="phone" type="tel" required className={field} />
+            <input id="cc-phone" name="phone" type="tel" required defaultValue={member?.phone ?? undefined} className={field} />
             {state.errors?.phone && <p className="mt-1 text-xs text-red-600">{t("errorPhone")}</p>}
           </div>
           <div>
             <label htmlFor="cc-email" className="block text-sm font-medium text-slate-700">{t("email")}</label>
-            <input id="cc-email" name="email" type="email" className={field} />
+            <input id="cc-email" name="email" type="email" defaultValue={member?.email} className={field} />
             {state.errors?.email && <p className="mt-1 text-xs text-red-600">{t("errorEmail")}</p>}
           </div>
           <div className="sm:col-span-2">

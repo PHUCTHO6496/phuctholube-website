@@ -1,8 +1,21 @@
 import { parseDescription } from "@/lib/description";
+import { cn } from "@/lib/utils";
 
-export function ProductDescription({ text }: { text: string }) {
+/**
+ * Renders description markup (see src/lib/description.ts). Product pages use
+ * the defaults; academy lessons pass larger text and a figure renderer.
+ */
+export function ProductDescription({
+  text,
+  className,
+  figure,
+}: {
+  text: string;
+  className?: string;
+  figure?: (name: string) => React.ReactNode;
+}) {
   return (
-    <div className="mt-3 space-y-3 text-sm leading-relaxed text-slate-600">
+    <div className={cn("mt-3 space-y-3 text-sm leading-relaxed text-slate-600", className)}>
       {parseDescription(text).map((block, i) => {
         switch (block.kind) {
           case "h3":
@@ -25,6 +38,8 @@ export function ProductDescription({ text }: { text: string }) {
                 ))}
               </ul>
             );
+          case "figure":
+            return figure ? <div key={i}>{figure(block.name)}</div> : null;
           default:
             return <p key={i}>{block.text}</p>;
         }

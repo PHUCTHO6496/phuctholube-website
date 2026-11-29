@@ -518,5 +518,124 @@
     "servicesCtaTitle": "Try the lubricant operating cost calculator",
     "servicesCtaText": "Compare the yearly cost of your current lubricant with an alternative: oil, oil changes, downtime, repairs and energy.",
     "servicesCtaButton": "Open the calculator"
+  },
+  "academy": {
+    "nav": "Academy",
+    "metaTitle": "Phuc Tho Lubrication Academy",
+    "metaDescription": "Lubrication and tribology courses for maintenance technicians and engineers, plus a lubricant operating cost calculator — for Phuc Tho Lubricants customers.",
+    "title": "Phuc Tho Lubrication Academy",
+    "intro": "Lubrication and tribology know-how for maintenance teams, and a calculator for the operating cost of lubricants on each machine. For Phuc Tho customers.",
+    "features": [
+      {
+        "title": "Lubrication courses",
+        "text": "Tribology, lubrication regimes, viscosity, base oils and additives, greases, storage and contamination control — short lessons with diagrams and quizzes."
+      },
+      {
+        "title": "Cost calculator",
+        "text": "Compare the yearly cost of your current lubricant with an alternative: oil, oil changes, downtime, repairs and energy."
+      },
+      {
+        "title": "Save results and get advice",
+        "text": "Save calculations for each machine, review them any time and send them to Phuc Tho's technicians for advice and a quote."
+      }
+    ],
+    "coursesTitle": "Curriculum",
+    "lessonsCount": "{count} lessons",
+    "statusPlanned": "Coming soon",
+    "statusReview": "In preparation",
+    "audience": "For: {audience}",
+    "loginCta": "Sign in",
+    "loginHint": "The academy is for Phuc Tho customers. Sign in with the email you were invited with — no password needed.",
+    "request": {
+      "title": "No account yet?",
+      "text": "Send your details and Phuc Tho will create an account and email you an invitation.",
+      "name": "Name *",
+      "company": "Company *",
+      "phone": "Phone *",
+      "email": "Work email *",
+      "note": "Notes (department, equipment you look after…)",
+      "submit": "Send request",
+      "sending": "Sending…",
+      "success": "Request sent. Phuc Tho will contact you and email an invitation during business hours.",
+      "errorName": "Please enter your name.",
+      "errorCompany": "Please enter your company.",
+      "errorPhone": "Please enter a valid phone number.",
+      "errorEmail": "Invalid email address."
+    },
+    "dashboard": {
+      "hello": "Hello {name}",
+      "logout": "Sign out",
+      "coursesTitle": "Your courses",
+      "progress": "{done}/{total} lessons done",
+      "start": "Start",
+      "continue": "Continue",
+      "completed": "Completed",
+      "toolTitle": "Operating cost calculator",
+      "toolText": "Compare lubricant costs for air compressors, gearboxes, hydraulics, greased bearings and fleets.",
+      "toolCta": "Open the calculator",
+      "savedTitle": "Saved results",
+      "savedEmpty": "No saved results yet. Use the calculator and press “Save result”.",
+      "open": "Open",
+      "delete": "Delete",
+      "updated": "Updated {date}",
+      "adminBanner": "You are viewing as an admin: courses waiting for review are open to you. Admin progress and calculations are not saved."
+    },
+    "login": {
+      "metaTitle": "Academy sign-in",
+      "title": "Sign in to the Lubrication Academy",
+      "email": "Email",
+      "sendCode": "Send sign-in code",
+      "sending": "Sending…",
+      "codeSent": "If {email} has an account, a sign-in code has just been sent to it. The code is valid for 10 minutes.",
+      "code": "6-digit code",
+      "verify": "Sign in",
+      "verifying": "Checking…",
+      "wrongCode": "The code is wrong or has expired. Check it, or change the email to get a new code.",
+      "changeEmail": "Change email / resend code",
+      "emailError": "Invalid email address.",
+      "noAccount": "No account yet? Send a request from the Academy page."
+    },
+    "course": {
+      "back": "← Academy",
+      "reviewBanner": "This course is waiting for review by Phuc Tho's engineer — only admins can see it.",
+      "minutes": "{minutes} min",
+      "lessonNo": "Lesson {n}",
+      "languageNote": "Course content is currently available in Vietnamese only.",
+      "done": "Done"
+    },
+    "lesson": {
+      "quizTitle": "Quick check",
+      "submitQuiz": "Submit",
+      "chooseAll": "Please answer every question.",
+      "score": "You got {correct}/{total} right.",
+      "retry": "Try again",
+      "correct": "Correct",
+      "wrong": "Not quite",
+      "markDone": "Mark as done",
+      "doneSaved": "Lesson recorded.",
+      "next": "Next lesson →",
+      "prev": "← Previous lesson",
+      "finish": "Back to the course"
+    },
+    "gate": {
+      "title": "A tool for Phuc Tho customers",
+      "text": "Sign in to the Phuc Tho Lubrication Academy to use the calculator, save results for each machine and send them to Phuc Tho's technicians for advice.",
+      "login": "Sign in to use the calculator",
+      "request": "No account yet? Request one",
+      "points": [
+        "Compare the yearly cost of your current lubricant with an alternative",
+        "Includes oil, oil changes, downtime, repairs and energy",
+        "For air compressors, gearboxes, hydraulics, greased bearings and fleets",
+        "Save results and send them to Phuc Tho's technicians"
+      ]
+    },
+    "save": {
+      "title": "Result name",
+      "button": "Save result",
+      "saving": "Saving…",
+      "saved": "Saved to your Academy account.",
+      "error": "Could not save, please try again.",
+      "adminNote": "Admins can't save results — sign in with a customer account to try it."
+    }
   }
 }

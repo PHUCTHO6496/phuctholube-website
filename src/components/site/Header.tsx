@@ -4,7 +4,7 @@ import Image from "next/image";
 import { Link, usePathname } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
-import { Menu, X, Phone } from "lucide-react";
+import { Menu, X, Phone, GraduationCap } from "lucide-react";
 import { NAV_ITEMS, SITE, siteNames } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { formatPhoneDisplay } from "@/lib/format";
@@ -20,6 +20,7 @@ export function Header({ settings }: { settings: Pick<SiteSettingsData, "phone" 
   const locale = useLocale();
   const brand = siteNames(locale);
   const t = useTranslations("nav");
+  const tAcademy = useTranslations("academy");
   const [open, setOpen] = useState(false);
   const phoneDisplay = formatPhoneDisplay(settings.phone);
 
@@ -78,6 +79,15 @@ export function Header({ settings }: { settings: Pick<SiteSettingsData, "phone" 
 
         <div className="hidden shrink-0 items-center gap-3 lg:flex">
           <LanguageSwitcher />
+          <Link
+            href="/hoc-vien"
+            aria-label={tAcademy("nav")}
+            title={tAcademy("nav")}
+            className="flex items-center gap-1.5 rounded-md p-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 hover:text-blue-900"
+          >
+            <GraduationCap className="h-5 w-5" />
+            <span className="hidden xl:inline">{tAcademy("nav")}</span>
+          </Link>
           <QuoteCartIndicator />
           <a
             href={`tel:${settings.phone}`}
@@ -90,6 +100,14 @@ export function Header({ settings }: { settings: Pick<SiteSettingsData, "phone" 
 
         <div className="flex items-center gap-1 lg:hidden">
           <LanguageSwitcher compact />
+          <Link
+            href="/hoc-vien"
+            aria-label={tAcademy("nav")}
+            title={tAcademy("nav")}
+            className="flex items-center gap-1.5 rounded-md p-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 hover:text-blue-900"
+          >
+            <GraduationCap className="h-5 w-5" />
+          </Link>
           <QuoteCartIndicator />
           <button
             type="button"

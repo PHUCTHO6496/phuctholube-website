@@ -518,5 +518,124 @@
     "servicesCtaTitle": "Tính thử chi phí vận hành dầu nhớt",
     "servicesCtaText": "So sánh chi phí mỗi năm giữa dầu đang dùng và phương án khác: tiền dầu, công thay dầu, thời gian dừng máy, sửa chữa và năng lượng.",
     "servicesCtaButton": "Mở công cụ tính"
+  },
+  "academy": {
+    "nav": "Học viện",
+    "metaTitle": "Học viện Bôi trơn Phúc Thọ",
+    "metaDescription": "Khóa học về bôi trơn và ma sát học cho kỹ thuật viên, kỹ sư bảo trì, cùng công cụ tính chi phí vận hành dầu nhớt — dành cho khách hàng của Dầu Nhớt Phúc Thọ.",
+    "title": "Học viện Bôi trơn Phúc Thọ",
+    "intro": "Kiến thức bôi trơn và ma sát học cho đội ngũ bảo trì, cùng công cụ tính chi phí vận hành dầu nhớt cho từng thiết bị. Dành riêng cho khách hàng của Phúc Thọ.",
+    "features": [
+      {
+        "title": "Khóa học bôi trơn",
+        "text": "Ma sát học, chế độ bôi trơn, độ nhớt, dầu gốc và phụ gia, mỡ, bảo quản và kiểm soát nhiễm bẩn — bài ngắn, có hình minh họa và câu hỏi kiểm tra."
+      },
+      {
+        "title": "Công cụ tính chi phí",
+        "text": "So sánh chi phí mỗi năm giữa dầu đang dùng và phương án khác: tiền dầu, công thay dầu, dừng máy, sửa chữa, năng lượng."
+      },
+      {
+        "title": "Lưu kết quả và nhận tư vấn",
+        "text": "Lưu các lần tính cho từng thiết bị, xem lại bất cứ lúc nào và gửi cho kỹ thuật Phúc Thọ để được tư vấn, báo giá."
+      }
+    ],
+    "coursesTitle": "Chương trình học",
+    "lessonsCount": "{count} bài",
+    "statusPlanned": "Sắp ra mắt",
+    "statusReview": "Đang biên soạn",
+    "audience": "Dành cho: {audience}",
+    "loginCta": "Đăng nhập",
+    "loginHint": "Học viện dành cho khách hàng của Phúc Thọ. Đăng nhập bằng email đã được mời — không cần mật khẩu.",
+    "request": {
+      "title": "Chưa có tài khoản?",
+      "text": "Gửi thông tin, Phúc Thọ sẽ tạo tài khoản và gửi lời mời qua email.",
+      "name": "Họ tên *",
+      "company": "Công ty *",
+      "phone": "Số điện thoại *",
+      "email": "Email công việc *",
+      "note": "Ghi chú (bộ phận, thiết bị đang quản lý…)",
+      "submit": "Gửi yêu cầu",
+      "sending": "Đang gửi…",
+      "success": "Đã gửi yêu cầu. Phúc Thọ sẽ liên hệ và gửi lời mời qua email trong giờ làm việc.",
+      "errorName": "Vui lòng nhập họ tên.",
+      "errorCompany": "Vui lòng nhập tên công ty.",
+      "errorPhone": "Vui lòng nhập số điện thoại hợp lệ.",
+      "errorEmail": "Email không hợp lệ."
+    },
+    "dashboard": {
+      "hello": "Xin chào {name}",
+      "logout": "Đăng xuất",
+      "coursesTitle": "Khóa học của bạn",
+      "progress": "Đã học {done}/{total} bài",
+      "start": "Bắt đầu học",
+      "continue": "Học tiếp",
+      "completed": "Đã hoàn thành",
+      "toolTitle": "Công cụ tính chi phí vận hành",
+      "toolText": "So sánh chi phí dầu nhớt cho máy nén khí, hộp số, thủy lực, mỡ ổ đỡ và đội xe.",
+      "toolCta": "Mở công cụ",
+      "savedTitle": "Kết quả đã lưu",
+      "savedEmpty": "Chưa có kết quả nào. Dùng công cụ tính và bấm “Lưu kết quả”.",
+      "open": "Mở",
+      "delete": "Xóa",
+      "updated": "Cập nhật {date}",
+      "adminBanner": "Bạn đang xem với quyền quản trị: mở được cả khóa học đang chờ duyệt. Tiến độ học và kết quả tính của quản trị viên không được lưu."
+    },
+    "login": {
+      "metaTitle": "Đăng nhập học viện",
+      "title": "Đăng nhập Học viện Bôi trơn",
+      "email": "Email",
+      "sendCode": "Gửi mã đăng nhập",
+      "sending": "Đang gửi…",
+      "codeSent": "Nếu {email} đã có tài khoản, mã đăng nhập vừa được gửi tới email này. Mã có hiệu lực trong 10 phút.",
+      "code": "Mã 6 số",
+      "verify": "Đăng nhập",
+      "verifying": "Đang kiểm tra…",
+      "wrongCode": "Mã không đúng hoặc đã hết hạn. Kiểm tra lại, hoặc đổi email để gửi mã mới.",
+      "changeEmail": "Đổi email / gửi lại mã",
+      "emailError": "Email không hợp lệ.",
+      "noAccount": "Chưa có tài khoản? Gửi yêu cầu tại trang Học viện."
+    },
+    "course": {
+      "back": "← Học viện",
+      "reviewBanner": "Khóa học đang chờ kỹ sư Phúc Thọ duyệt — chỉ quản trị viên xem được.",
+      "minutes": "{minutes} phút",
+      "lessonNo": "Bài {n}",
+      "languageNote": "Nội dung khóa học hiện chỉ có tiếng Việt.",
+      "done": "Đã học"
+    },
+    "lesson": {
+      "quizTitle": "Kiểm tra nhanh",
+      "submitQuiz": "Nộp bài",
+      "chooseAll": "Hãy chọn đáp án cho tất cả câu hỏi.",
+      "score": "Bạn trả lời đúng {correct}/{total} câu.",
+      "retry": "Làm lại",
+      "correct": "Đúng",
+      "wrong": "Chưa đúng",
+      "markDone": "Đánh dấu đã học",
+      "doneSaved": "Đã ghi nhận bài học.",
+      "next": "Bài tiếp theo →",
+      "prev": "← Bài trước",
+      "finish": "Về trang khóa học"
+    },
+    "gate": {
+      "title": "Công cụ dành cho khách hàng của Phúc Thọ",
+      "text": "Đăng nhập Học viện Bôi trơn Phúc Thọ để dùng công cụ, lưu kết quả cho từng thiết bị và gửi cho kỹ thuật Phúc Thọ tư vấn.",
+      "login": "Đăng nhập để dùng công cụ",
+      "request": "Chưa có tài khoản? Yêu cầu tài khoản",
+      "points": [
+        "So sánh chi phí mỗi năm giữa dầu đang dùng và phương án khác",
+        "Tính cả tiền dầu, công thay dầu, thời gian dừng máy, sửa chữa và năng lượng",
+        "Dùng cho máy nén khí, hộp số, hệ thủy lực, mỡ ổ đỡ và đội xe",
+        "Lưu kết quả và gửi cho kỹ thuật Phúc Thọ"
+      ]
+    },
+    "save": {
+      "title": "Tên kết quả",
+      "button": "Lưu kết quả",
+      "saving": "Đang lưu…",
+      "saved": "Đã lưu vào Học viện.",
+      "error": "Không lưu được, vui lòng thử lại.",
+      "adminNote": "Quản trị viên không lưu được kết quả — đăng nhập bằng tài khoản khách để thử."
+    }
   }
 }

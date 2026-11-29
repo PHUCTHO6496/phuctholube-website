@@ -518,5 +518,124 @@
     "servicesCtaTitle": "试算润滑油运行成本",
     "servicesCtaText": "比较现用润滑油与替代方案的年度成本：油品、换油、停机、维修和能耗。",
     "servicesCtaButton": "打开计算器"
+  },
+  "academy": {
+    "nav": "学院",
+    "metaTitle": "福寿润滑学院",
+    "metaDescription": "面向维护技术人员和工程师的润滑与摩擦学课程，以及润滑油运行成本计算器——专为福寿润滑油客户提供。",
+    "title": "福寿润滑学院",
+    "intro": "为维护团队提供润滑与摩擦学知识，并提供按设备计算润滑油运行成本的工具。专为福寿客户提供。",
+    "features": [
+      {
+        "title": "润滑课程",
+        "text": "摩擦学、润滑状态、粘度、基础油与添加剂、润滑脂、储存与污染控制——短小课程，附图解和测验。"
+      },
+      {
+        "title": "成本计算器",
+        "text": "比较现用润滑油与替代方案的年度成本：油品、换油、停机、维修和能耗。"
+      },
+      {
+        "title": "保存结果并获得咨询",
+        "text": "为每台设备保存计算结果，随时查看，并发送给福寿技术人员获取建议和报价。"
+      }
+    ],
+    "coursesTitle": "课程体系",
+    "lessonsCount": "{count} 课",
+    "statusPlanned": "即将推出",
+    "statusReview": "编写中",
+    "audience": "适合：{audience}",
+    "loginCta": "登录",
+    "loginHint": "学院专为福寿客户开放。请使用受邀邮箱登录——无需密码。",
+    "request": {
+      "title": "还没有账户？",
+      "text": "提交您的信息，福寿将为您创建账户并通过邮件发送邀请。",
+      "name": "姓名 *",
+      "company": "公司 *",
+      "phone": "电话 *",
+      "email": "工作邮箱 *",
+      "note": "备注（部门、负责的设备等）",
+      "submit": "提交申请",
+      "sending": "提交中…",
+      "success": "申请已提交。福寿将在工作时间内与您联系并发送邀请邮件。",
+      "errorName": "请输入姓名。",
+      "errorCompany": "请输入公司名称。",
+      "errorPhone": "请输入有效的电话号码。",
+      "errorEmail": "电子邮箱无效。"
+    },
+    "dashboard": {
+      "hello": "您好，{name}",
+      "logout": "退出登录",
+      "coursesTitle": "您的课程",
+      "progress": "已学 {done}/{total} 课",
+      "start": "开始学习",
+      "continue": "继续学习",
+      "completed": "已完成",
+      "toolTitle": "运行成本计算器",
+      "toolText": "比较空压机、齿轮箱、液压系统、润滑脂轴承和车队的润滑成本。",
+      "toolCta": "打开计算器",
+      "savedTitle": "已保存的结果",
+      "savedEmpty": "还没有保存的结果。使用计算器并点击“保存结果”。",
+      "open": "打开",
+      "delete": "删除",
+      "updated": "更新于 {date}",
+      "adminBanner": "您正以管理员身份浏览：可打开待审核的课程。管理员的学习进度和计算结果不会保存。"
+    },
+    "login": {
+      "metaTitle": "学院登录",
+      "title": "登录润滑学院",
+      "email": "电子邮箱",
+      "sendCode": "发送登录验证码",
+      "sending": "发送中…",
+      "codeSent": "如果 {email} 已有账户，登录验证码已发送至该邮箱，10 分钟内有效。",
+      "code": "6 位验证码",
+      "verify": "登录",
+      "verifying": "验证中…",
+      "wrongCode": "验证码错误或已过期。请检查，或更换邮箱以获取新验证码。",
+      "changeEmail": "更换邮箱 / 重新发送",
+      "emailError": "电子邮箱无效。",
+      "noAccount": "还没有账户？请在学院页面提交申请。"
+    },
+    "course": {
+      "back": "← 学院",
+      "reviewBanner": "本课程正在等待福寿工程师审核——仅管理员可见。",
+      "minutes": "{minutes} 分钟",
+      "lessonNo": "第 {n} 课",
+      "languageNote": "课程内容目前仅提供越南语版本。",
+      "done": "已学"
+    },
+    "lesson": {
+      "quizTitle": "快速测验",
+      "submitQuiz": "提交",
+      "chooseAll": "请回答所有问题。",
+      "score": "您答对了 {correct}/{total} 题。",
+      "retry": "重做",
+      "correct": "正确",
+      "wrong": "不正确",
+      "markDone": "标记为已学",
+      "doneSaved": "已记录本课。",
+      "next": "下一课 →",
+      "prev": "← 上一课",
+      "finish": "返回课程"
+    },
+    "gate": {
+      "title": "专为福寿客户提供的工具",
+      "text": "登录福寿润滑学院即可使用计算器、为每台设备保存结果，并发送给福寿技术人员获取建议。",
+      "login": "登录后使用计算器",
+      "request": "还没有账户？申请账户",
+      "points": [
+        "比较现用润滑油与替代方案的年度成本",
+        "涵盖油品、换油、停机、维修和能耗",
+        "适用于空压机、齿轮箱、液压系统、润滑脂轴承和车队",
+        "保存结果并发送给福寿技术人员"
+      ]
+    },
+    "save": {
+      "title": "结果名称",
+      "button": "保存结果",
+      "saving": "保存中…",
+      "saved": "已保存到您的学院账户。",
+      "error": "保存失败，请重试。",
+      "adminNote": "管理员无法保存结果——请使用客户账户登录试用。"
+    }
   }
 }

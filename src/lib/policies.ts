@@ -42,10 +42,11 @@ export const POLICIES: Policy[] = [
               "Yêu cầu báo giá: tên công ty, người liên hệ, số điện thoại, email và địa chỉ (không bắt buộc), ghi chú, danh sách sản phẩm và số lượng cần báo giá.",
               "Form liên hệ: họ tên, số điện thoại hoặc email, nội dung tin nhắn.",
               "Đăng ký nhận cẩm nang: họ tên, email, số điện thoại, tên công ty (không bắt buộc) và xác nhận đồng ý của bạn.",
+              "Tài khoản Học viện Bôi trơn: họ tên, email, tên công ty và số điện thoại (do Phúc Thọ tạo khi mời bạn, hoặc do bạn gửi khi yêu cầu tài khoản); thời điểm đăng nhập; các bài đã học và điểm kiểm tra; các kết quả tính chi phí bạn lưu hoặc gửi cho Phúc Thọ.",
             ],
           },
           "Để chống gửi biểu mẫu tự động (spam), khi bạn đăng ký nhận cẩm nang chúng tôi lưu một mã băm một chiều của địa chỉ IP; mã này không thể dùng để khôi phục địa chỉ IP gốc.",
-          "Website không sử dụng cookie quảng cáo hay công cụ theo dõi, phân tích hành vi của bên thứ ba. Trình duyệt của bạn tự lưu giỏ báo giá và trạng thái đóng/mở ô mời nhận cẩm nang ngay trên thiết bị của bạn (localStorage); dữ liệu này không được gửi về máy chủ của chúng tôi và bạn có thể xóa bằng cách xóa dữ liệu trang web trong trình duyệt.",
+          "Website không sử dụng cookie quảng cáo hay công cụ theo dõi, phân tích hành vi của bên thứ ba. Khi bạn đăng nhập Học viện Bôi trơn, website đặt một cookie đăng nhập có hiệu lực 30 ngày chỉ để giữ phiên đăng nhập. Trình duyệt của bạn tự lưu giỏ báo giá và trạng thái đóng/mở ô mời nhận cẩm nang ngay trên thiết bị của bạn (localStorage); dữ liệu này không được gửi về máy chủ của chúng tôi và bạn có thể xóa bằng cách xóa dữ liệu trang web trong trình duyệt.",
         ],
       },
       {
@@ -55,6 +56,7 @@ export const POLICIES: Policy[] = [
             list: [
               "Liên hệ, gửi báo giá và tư vấn kỹ thuật theo yêu cầu của bạn.",
               "Gửi cẩm nang và tài liệu kỹ thuật bạn đã đăng ký nhận.",
+              "Cung cấp Học viện Bôi trơn và công cụ tính chi phí; theo dõi tiến độ học để hỗ trợ đào tạo và tư vấn kỹ thuật cho doanh nghiệp của bạn.",
               "Xử lý đơn hàng, giao hàng, xuất hóa đơn và chăm sóc khách hàng sau bán hàng.",
               "Liên hệ tư vấn sản phẩm phù hợp khi bạn đã đồng ý.",
             ],
@@ -96,7 +98,7 @@ export const POLICIES: Policy[] = [
       {
         heading: "7. Quyền của bạn",
         blocks: [
-          "Bạn có quyền yêu cầu xem, chỉnh sửa, xóa thông tin cá nhân của mình, rút lại sự đồng ý hoặc yêu cầu ngừng nhận thông tin tư vấn, theo quy định của pháp luật Việt Nam về bảo vệ dữ liệu cá nhân. Hãy gửi yêu cầu qua email hoặc hotline ở mục Liên hệ bên dưới; chúng tôi phản hồi trong vòng 05 ngày làm việc.",
+          "Bạn có quyền yêu cầu xem, chỉnh sửa, xóa thông tin cá nhân của mình, rút lại sự đồng ý, yêu cầu xóa tài khoản Học viện Bôi trơn cùng dữ liệu học tập và kết quả tính đã lưu, hoặc yêu cầu ngừng nhận thông tin tư vấn, theo quy định của pháp luật Việt Nam về bảo vệ dữ liệu cá nhân. Hãy gửi yêu cầu qua email hoặc hotline ở mục Liên hệ bên dưới; chúng tôi phản hồi trong vòng 05 ngày làm việc.",
         ],
       },
       {

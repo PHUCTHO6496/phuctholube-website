@@ -6,6 +6,7 @@ import { prisma } from "@/lib/db";
 import { sendOwnerNotification, escapeHtml } from "@/lib/email";
 import { SITE_URL } from "@/lib/constants";
 import { compare, EQUIPMENT_KINDS, type EquipmentKind } from "@/lib/cost-calculator";
+import { getAcademyViewer, hasMemberAccess } from "@/lib/academy-access";
 
 const num = z.coerce.number().finite().min(0).max(1e12);
 const optionSchema = z.object({
@@ -64,6 +65,8 @@ export async function submitCostEstimate(
 ): Promise<CostEstimateState> {
   // Bots fill every field, people don't see this one.
   if (formData.get("website")) return { status: "success" };
+  // The calculator is for signed-in academy members (and admins).
+  if (!hasMemberAccess(await getAcademyViewer())) return { status: "error", errors: { inputs: true } };
 
   let rawInputs: unknown;
   try {
