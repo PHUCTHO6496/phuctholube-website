@@ -25,24 +25,17 @@ export const moBoiTron: Course = {
 ## Mỡ bôi trơn như thế nào?
 Mạng chất làm đặc giữ dầu giống miếng bọt biển giữ nước. Khi ổ quay, nhiệt độ và lực cơ học làm mỡ nhả dần một lượng dầu nhỏ ra bề mặt tiếp xúc; phần mỡ còn lại nằm hai bên làm "kho chứa" và làm kín. Khi máy dừng, mỡ vẫn ở yên tại chỗ thay vì chảy đi như dầu.
 
+[[hinh:cau-tao-mo]]
+
 Khi dầu trong mỡ cạn dần hoặc bị oxy hóa, mỡ mất khả năng bôi trơn dù trong ổ vẫn còn "mỡ" — đó là lý do phải tra bổ sung theo chu kỳ.
 
 ## Ưu và nhược điểm so với dầu
-### Ưu điểm
-- Ở lại tại vị trí bôi trơn, không cần vỏ kín hay hệ tuần hoàn.
-- Tự làm kín, chặn bụi và nước xâm nhập.
-- Ít rò rỉ, ít bẩn khu vực xung quanh; bám tốt ở trục đứng, chuyển động dao động.
-
-### Nhược điểm
-- Không mang nhiệt ra ngoài được như dầu tuần hoàn, nên giới hạn tốc độ và nhiệt độ thấp hơn.
-- Không cuốn hạt bẩn ra bộ lọc; bẩn đã lọt vào thì nằm luôn trong mỡ.
-- Khó đo lượng chính xác; mỡ cũ phải được đẩy ra ngoài khi tra mỡ mới.
+[[hinh:uu-nhuoc-mo]]
 
 ## Mỡ hỏng trông ra sao?
-- Sẫm màu, cứng lại, có mùi khét: quá nhiệt, bị oxy hóa.
-- Khô, vón cục, dầu đã tách hết: quá chu kỳ tra mỡ hoặc nhiệt độ cao.
-- Trắng đục, nhão, chảy ra khỏi ổ: lẫn nước, hoặc mỡ bị cắt nhỏ cơ học, hoặc trộn với mỡ không tương thích.
-- Lợn cợn hạt khi miết giữa hai ngón tay: nhiễm bụi bẩn, mạt kim loại.`,
+[[hinh:mo-hong]]
+
+[[ghi-nho]] Mỡ là dầu được giữ tại chỗ: khi dầu trong mỡ cạn hoặc hỏng, ổ thiếu bôi trơn dù vẫn còn \"mỡ\" — vì vậy phải tra bổ sung theo chu kỳ.`,
       quiz: [
         {
           question: "Trong mỡ bôi trơn, thành phần nào tạo màng bôi trơn trên bề mặt ổ lăn?",
@@ -80,22 +73,10 @@ Khi dầu trong mỡ cạn dần hoặc bị oxy hóa, mỡ mất khả năng b�
       minutes: 11,
       body: `Chất làm đặc quyết định phần lớn "tính cách" của mỡ: chịu nhiệt đến đâu, chịu nước ra sao, bền cơ học thế nào và có trộn được với mỡ khác không.
 
-## Mỡ xà phòng đơn
-- Lithium: loại đa dụng phổ biến nhất. Nhiệt độ nhỏ giọt khoảng 180 – 200°C, chịu nước khá, thường dùng cho ổ lăn làm việc đến khoảng 120°C.
-- Canxi (loại ngậm nước): chịu nước rất tốt nhưng chịu nhiệt kém — nhiệt độ nhỏ giọt chỉ khoảng 100°C, dùng ở nhiệt độ thấp, nơi ẩm ướt.
-- Natri: tan trong nước, không dùng ở nơi ẩm ướt; nay ít gặp.
+## So sánh các loại chất làm đặc
+[[hinh:chat-lam-dac]]
 
-## Mỡ xà phòng phức
-Xà phòng phức có cấu trúc bền hơn, nhiệt độ nhỏ giọt thường trên 250°C.
-- Lithium phức: chịu nhiệt và chịu nước tốt hơn lithium đơn; dùng cho ổ bánh xe, ổ làm việc nóng, mỡ đa dụng cao cấp.
-- Nhôm phức: chịu nước tốt, bám dính tốt; nhiều loại mỡ dùng trong nhà máy thực phẩm thuộc nhóm này.
-- Canxi sulfonate phức: chịu nước, chống gỉ và chịu tải rất tốt ngay cả khi không thêm nhiều phụ gia EP; hợp với môi trường ướt, tải nặng như nhà máy thép, giấy, khai thác mỏ.
-
-## Mỡ không xà phòng
-- Polyurea: bền oxy hóa, tuổi thọ dài ở nhiệt độ cao; thường được bơm sẵn trong ổ lăn kín của động cơ điện.
-- Đất sét (bentonite): không có điểm nóng chảy rõ ràng, dùng cho nhiệt độ cao và chuyển động chậm. Giới hạn thực tế là do dầu gốc bị oxy hóa, nên vẫn phải tra lại thường xuyên.
-
-Polyurea và bentonite thường kém tương thích với nhiều loại mỡ khác — xem bài tương thích.
+Xà phòng phức có cấu trúc bền hơn xà phòng đơn. Polyurea và bentonite thường kém tương thích với nhiều loại mỡ khác — xem bài tương thích.
 
 ## Chọn mỡ theo điều kiện làm việc
 - Nhiệt độ: chọn mỡ có dải nhiệt độ làm việc khuyến nghị bao trùm nhiệt độ thực của ổ. Nhiệt độ nhỏ giọt cao không có nghĩa mỡ làm việc được đến gần nhiệt độ đó.
@@ -103,7 +84,9 @@ Polyurea và bentonite thường kém tương thích với nhiều loại mỡ k
 - Tải nặng, va đập, chậm: mỡ có phụ gia EP, dầu gốc độ nhớt cao, có thể có chất bôi trơn rắn.
 - Tốc độ cao: dầu gốc độ nhớt thấp hơn, mỡ bền cơ học, thường NLGI 2 hoặc 3.
 - Yêu cầu đặc biệt: nhà máy thực phẩm cần mỡ đạt chứng nhận NSF H1 (cho phép tiếp xúc ngẫu nhiên với thực phẩm); nơi nhạy cảm môi trường dùng mỡ phân hủy sinh học.
-- Luôn ưu tiên loại mỡ và phê duyệt mà nhà sản xuất thiết bị yêu cầu.`,
+- Luôn ưu tiên loại mỡ và phê duyệt mà nhà sản xuất thiết bị yêu cầu.
+
+[[ghi-nho]] Chọn chất làm đặc theo nhiệt độ, nước và tải thực tế. Nhiệt độ nhỏ giọt cao không có nghĩa là mỡ làm việc được ở gần nhiệt độ đó.`,
       quiz: [
         {
           question: "Mỡ canxi loại ngậm nước có đặc điểm nào?",
@@ -150,6 +133,8 @@ Polyurea và bentonite thường kém tương thích với nhiều loại mỡ k
 ## Độ xuyên kim và cấp NLGI
 Độ đặc của mỡ được đo bằng độ xuyên kim: thả một côn chuẩn rơi vào mẫu mỡ ở 25°C trong 5 giây và đo độ lún, đơn vị 0,1 mm. Mẫu được nhào trước 60 lần để giống mỡ đang làm việc. Lún càng sâu thì mỡ càng mềm.
 
+[[hinh:xuyen-kim]]
+
 Viện Mỡ bôi trơn Quốc gia Hoa Kỳ (NLGI) chia độ xuyên kim thành 9 cấp, từ 000 (gần như lỏng) đến 6 (dạng khối):
 
 [[hinh:nlgi]]
@@ -174,7 +159,9 @@ Với ổ lăn, độ nhớt dầu gốc mới quyết định màng bôi trơn 
 - Tách dầu: phần trăm dầu tách ra khi bảo quản hoặc ở nhiệt độ cao. Tách quá nhiều làm mỡ nhanh khô; quá ít lại không nhả đủ dầu.
 - Độ ổn định cơ học (thử lăn cán): mức thay đổi độ xuyên kim sau khi bị nhào cán mạnh — mỡ kém bền sẽ mềm nhão nhanh ở ổ rung, tốc độ cao.
 - Chống gỉ, ăn mòn đồng: "Đạt" hoặc cấp đánh giá; quan trọng khi có nước hoặc chi tiết đồng.
-- Màu sắc: chỉ để nhận biết sản phẩm, không phản ánh chất lượng.`,
+- Màu sắc: chỉ để nhận biết sản phẩm, không phản ánh chất lượng.
+
+[[ghi-nho]] Cấp NLGI chỉ cho biết mỡ cứng hay mềm. Với ổ lăn, hãy xem thêm độ nhớt dầu gốc và dải nhiệt độ làm việc.`,
       quiz: [
         {
           question: "Mỡ có độ xuyên kim 280 (0,1 mm) thuộc cấp NLGI nào?",
@@ -236,16 +223,14 @@ Với ổ lăn, độ nhớt dầu gốc mới quyết định màng bôi trơn 
 - Bảng tương thích do các hãng công bố không hoàn toàn giống nhau ở một số cặp. Khi cần chắc chắn, có thể thử theo tiêu chuẩn ASTM D6185 hoặc hỏi nhà sản xuất mỡ.
 
 ## Quy trình đổi sang mỡ mới
-- Xác định chính xác mỡ đang dùng (tên sản phẩm, chất làm đặc, dầu gốc).
-- Cách tốt nhất: tháo, rửa sạch ổ và vỏ ổ, tra mỡ mới.
-- Nếu không tháo được: mở nút xả, bơm mỡ mới để đẩy mỡ cũ ra cho đến khi thấy mỡ mới xuất hiện, cho máy chạy để mỡ thừa thoát ra; lặp lại sau một thời gian ngắn và rút ngắn chu kỳ tra mỡ trong giai đoạn đầu.
-- Theo dõi nhiệt độ và tiếng ồn của ổ trong những tuần đầu.
-- Cập nhật sổ bôi trơn, thay nhãn ở vú mỡ.
+[[hinh:doi-mo]]
 
 ## Phòng nhầm lẫn
 - Mỗi loại mỡ một súng bơm riêng, dán nhãn rõ ràng.
 - Đánh dấu vú mỡ bằng nắp hoặc nhãn màu theo loại mỡ.
-- Giảm số loại mỡ trong nhà máy xuống mức tối thiểu cần thiết.`,
+- Giảm số loại mỡ trong nhà máy xuống mức tối thiểu cần thiết.
+
+[[ghi-nho]] Không tra chồng mỡ khác loại lên mỡ cũ. Mỗi loại mỡ một súng bơm riêng, dán nhãn rõ ràng.`,
       quiz: [
         {
           question: "Ổ lăn chạy nóng và mỡ chảy ra ngoài ngay sau khi chuyển sang mỡ mới khác loại. Nguyên nhân có thể là?",
@@ -300,7 +285,7 @@ Các nhà sản xuất ổ lăn thường dùng công thức kinh nghiệm:
 
 Trong đó G là lượng mỡ (gam), D là đường kính ngoài của ổ (mm), B là bề rộng ổ (mm).
 
-Ví dụ: ổ bi 6312 có D = 130 mm, B = 31 mm. Tra từ bên hông: G = 0,005 × 130 × 31 ≈ 20 g.
+[[hinh:o-6312]]
 
 ## Đổi gam thành số lần bóp
 Mỗi lần bóp súng mỡ tay thường chỉ ra khoảng 1 – 2 g tùy loại súng. Cách chính xác: bóp 10 lần vào một tờ giấy trên cân, chia cho 10 để biết số gam mỗi lần bóp, rồi ghi lên súng. Với ví dụ trên, nếu súng ra 1,5 g mỗi lần thì cần khoảng 13 lần bóp.
@@ -316,11 +301,15 @@ Sau khi tra được chu kỳ cơ bản, điều chỉnh theo điều kiện th�
 - Môi trường bụi, ẩm, rung mạnh, tải va đập: rút ngắn chu kỳ.
 - Ổ quay rất chậm hoặc chịu dao động nhỏ: theo hướng dẫn riêng của nhà sản xuất.
 
+[[hinh:chu-ky-nhiet-do]]
+
 ## Kiểm tra sau khi tra mỡ
 - Nhiệt độ tăng nhẹ rồi trở lại bình thường sau vài giờ: bình thường.
 - Nhiệt độ cao kéo dài: thừa mỡ hoặc sai loại mỡ — mở nút xả, cho chạy để mỡ thừa thoát.
 - Tiếng ồn, nhiệt độ tăng dần giữa hai lần tra: lượng tra chưa đủ hoặc chu kỳ quá dài.
-- Thiết bị siêu âm giúp nghe tiếng ổ trong lúc bơm: dừng bơm khi tiếng ma sát giảm xuống thấp nhất, tránh bơm thừa.`,
+- Thiết bị siêu âm giúp nghe tiếng ổ trong lúc bơm: dừng bơm khi tiếng ma sát giảm xuống thấp nhất, tránh bơm thừa.
+
+[[ghi-nho]] Tính lượng mỡ bằng công thức và cân súng mỡ — không ước chừng. Thừa mỡ cũng hại như thiếu mỡ.`,
       quiz: [
         {
           question: "Ổ 6312 (D = 130 mm, B = 31 mm) tra mỡ từ bên hông. Lượng mỡ bổ sung theo công thức G = 0,005 × D × B là khoảng?",
@@ -382,15 +371,15 @@ Sau khi tra được chu kỳ cơ bản, điều chỉnh theo điều kiện th�
 - Theo dõi nhiệt độ ổ trong những giờ đầu.
 
 ## Thiết bị tra mỡ
-- Súng mỡ tay: phổ biến, rẻ, nhưng phụ thuộc vào tay nghề và kỷ luật của người tra.
-- Bộ tra mỡ tự động đơn điểm (chạy bằng điện hoặc phản ứng hóa học tạo khí): nhả lượng nhỏ đều đặn trong nhiều tháng; hợp với vị trí khó tiếp cận, nguy hiểm. Cần kiểm tra định kỳ xem còn mỡ và có hoạt động không.
-- Hệ thống bôi trơn tập trung: một bơm cấp mỡ cho nhiều điểm qua đường ống — dùng cho máy có nhiều điểm bôi trơn như máy công trình, dây chuyền. Thường dùng mỡ NLGI 0 – 2 tùy chiều dài đường ống và nhiệt độ.
+[[hinh:thiet-bi-tra-mo]]
 
 ## Bảo quản mỡ
 - Đậy kín thùng, ống mỡ; để nơi khô ráo, có mái che, tránh nắng trực tiếp và nguồn nhiệt.
 - Dùng dụng cụ sạch để lấy mỡ từ thùng, không dùng tay hoặc que gỗ.
 - Nhập trước dùng trước; theo dõi hạn sử dụng theo khuyến cáo của nhà sản xuất.
-- Một lớp dầu mỏng tách ra trên mặt thùng mỡ để lâu là hiện tượng bình thường; tách nhiều, đổi màu, vón cục hoặc có nước thì không nên dùng.`,
+- Một lớp dầu mỏng tách ra trên mặt thùng mỡ để lâu là hiện tượng bình thường; tách nhiều, đổi màu, vón cục hoặc có nước thì không nên dùng.
+
+[[ghi-nho]] Lau sạch vú mỡ, bơm chậm, mở nút xả và ghi sổ — bốn thói quen nhỏ giúp ổ lăn bền hơn nhiều.`,
       quiz: [
         {
           question: "Vì sao phải lau sạch vú mỡ trước khi bơm?",

@@ -17,20 +17,15 @@ export const baoQuanDauNhot: Course = {
       body: `Dầu ra khỏi nhà máy sạch và đúng chất lượng. Nhưng từ lúc nhận hàng đến lúc vào máy, dầu đi qua nhiều khâu: dỡ xuống xe, nằm trong kho hàng tháng, được rót ra can, châm vào máy. Ở mỗi khâu, dầu có thể bị nhiễm bẩn, lẫn nước hoặc bị dùng nhầm — và thiết bị phải chịu hậu quả.
 
 ## Những gì có thể xảy ra với dầu trong kho
-- Nước lọt vào: phuy để ngoài trời "thở" theo nhiệt độ ngày đêm và hút nước mưa đọng trên nắp vào trong.
-- Bụi bẩn: thùng mở nắp, dụng cụ rót không sạch, phễu dùng chung.
-- Nhầm loại dầu: hai sản phẩm bao bì giống nhau, nhãn mờ, can không ghi tên.
-- Biến chất: nhiệt độ cao kéo dài, nắng chiếu trực tiếp, để quá lâu.
-- Bao bì hỏng: phuy móp, rò rỉ, nắp không kín.
+[[hinh:rui-ro-kho]]
 
 ## Vì sao đáng quan tâm?
 Dầu bẩn hoặc lẫn nước được châm vào máy sẽ gây đúng những hư hỏng mà người ta mua dầu tốt để tránh: mài mòn hạt mài, gỉ, dầu nhanh hỏng. Một lần châm nhầm dầu động cơ vào hệ thủy lực, hoặc dầu bánh răng vào máy nén khí, có thể phải xả bỏ toàn bộ dầu và súc rửa hệ thống.
 
 ## Bốn nguyên tắc xuyên suốt khóa học
-- Sạch: dầu không bị bụi bẩn từ kho đến máy.
-- Khô: không để nước và hơi ẩm lọt vào.
-- Mát: tránh nhiệt độ cao, nắng trực tiếp.
-- Đúng loại: mỗi loại dầu được nhận biết rõ ràng ở mọi khâu, không thể dùng nhầm.`,
+[[hinh:bon-nguyen-tac]]
+
+[[ghi-nho]] Dầu mới chỉ còn tốt khi được giữ sạch, khô, mát và đúng loại ở mọi khâu — từ lúc nhận hàng đến lúc vào máy.`,
       quiz: [
         {
           question: "Vì sao phuy dầu để đứng ngoài trời dễ bị nhiễm nước dù nắp vẫn đóng?",
@@ -73,19 +68,18 @@ Dầu bẩn hoặc lẫn nước được châm vào máy sẽ gây đúng nhữ
       minutes: 8,
       body: `Kiểm tra kỹ khi nhận hàng giúp phát hiện sai sót ngay tại chỗ, khi còn dễ xử lý với nhà cung cấp, và tạo nền cho việc truy xuất lô hàng sau này.
 
-## Kiểm tra chứng từ và sản phẩm
-- Đối chiếu phiếu giao hàng, hóa đơn với đơn đặt hàng: tên sản phẩm, cấp độ nhớt, quy cách bao bì, số lượng.
-- Đọc nhãn trên từng bao bì: tên sản phẩm và cấp độ nhớt phải đúng với đơn hàng — nhiều sản phẩm cùng dòng chỉ khác nhau một con số (ví dụ 46 và 68).
-- Ghi lại số lô và ngày sản xuất in trên bao bì.
-- Nếu cần, yêu cầu phiếu kiểm nghiệm chất lượng (COA) của lô hàng và giấy chứng nhận xuất xứ (CO) để lưu hồ sơ.
+## Kiểm tra khi nhận hàng
+[[hinh:kiem-tra-nhan-hang]]
 
-## Kiểm tra bao bì
-- Phuy, can, thùng không móp méo nặng, không rò rỉ, không gỉ sét.
-- Niêm phong nắp còn nguyên. Niêm phong bị phá là dấu hiệu bất thường cần ghi nhận ngay.
-- Nếu có hàng hư hỏng: chụp ảnh, ghi chú trên phiếu giao hàng có chữ ký của người giao, tách riêng hàng đó và báo nhà cung cấp.
+Nếu cần, yêu cầu phiếu kiểm nghiệm chất lượng (COA) của lô hàng và giấy chứng nhận xuất xứ (CO) để lưu hồ sơ.
+
+Nếu có hàng hư hỏng hoặc niêm phong bị phá: chụp ảnh, ghi chú trên phiếu giao hàng có chữ ký của người giao, tách riêng hàng đó và báo nhà cung cấp.
 
 ## Dỡ hàng an toàn
 Một phuy 209 lít đầy dầu nặng khoảng 200 kg.
+
+[[hinh:do-phuy]]
+
 - Dùng xe nâng, bàn nâng hoặc cầu dỡ hàng. Không thả phuy từ thùng xe xuống đất, không dùng lốp xe cũ để đỡ phuy rơi — phuy có thể bật nảy, nứt mối hàn, rò rỉ.
 - Dùng dụng cụ chuyên dụng: kẹp phuy cho xe nâng, xe đẩy phuy.
 - Khi phải lăn phuy, lăn trên nền phẳng, kiểm soát tốc độ, không để phuy va vào nhau gây móp mép.
@@ -94,7 +88,9 @@ Một phuy 209 lít đầy dầu nặng khoảng 200 kg.
 ## Sau khi nhận
 - Ghi ngày nhận lên bao bì để thực hiện nhập trước xuất trước.
 - Đưa hàng vào kho ngay, không để phuy nằm ngoài sân chờ.
-- Cập nhật sổ hoặc phần mềm theo dõi kho.`,
+- Cập nhật sổ hoặc phần mềm theo dõi kho.
+
+[[ghi-nho]] Kiểm tra và ghi nhận ngay tại chỗ khi nhận hàng — sau khi đã ký nhận, mọi sai sót đều khó xử lý hơn.`,
       quiz: [
         {
           question: "Khi nhận hàng, vì sao phải đọc kỹ cấp độ nhớt trên từng bao bì?",
@@ -146,6 +142,8 @@ Một phuy 209 lít đầy dầu nặng khoảng 200 kg.
 - Lối đi đủ rộng cho xe nâng, nhãn sản phẩm quay ra ngoài để đọc được mà không phải xoay phuy.
 - Tách riêng khu dầu mới, khu bao bì đang dùng dở và khu chứa dầu thải.
 
+[[hinh:kho-dau]]
+
 ## Đặt phuy ngoài trời
 Phuy đứng thẳng ngoài trời là cách đặt tệ nhất: nước mưa đọng trên mặt phuy, ngập quanh nắp và bị hút vào khi phuy nguội đi về đêm.
 
@@ -160,7 +158,9 @@ Phuy đứng thẳng ngoài trời là cách đặt tệ nhất: nước mưa đ
 ## Xếp chồng
 - Xếp phuy trên pallet, số tầng theo hướng dẫn của nhà sản xuất bao bì và khả năng chịu tải của giá kệ.
 - Can, xô, thùng nhỏ (18 – 20 lít) để trên kệ trong nhà, không xếp chồng quá cao.
-- Thùng mỡ để nơi mát: nhiệt độ cao làm mỡ tách dầu nhiều hơn.`,
+- Thùng mỡ để nơi mát: nhiệt độ cao làm mỡ tách dầu nhiều hơn.
+
+[[ghi-nho]] Không để phuy đứng ngoài trời. Nếu buộc phải để ngoài, đặt nằm ngang với hai nắp ở vị trí 3 giờ – 9 giờ.`,
       quiz: [
         {
           question: "Phuy dầu buộc phải để ngoài trời nên được đặt thế nào?",
@@ -204,9 +204,9 @@ Phuy đứng thẳng ngoài trời là cách đặt tệ nhất: nước mưa đ
       body: `Dầu nhớt có hạn sử dụng khi còn nguyên trong bao bì kín. Quản lý tồn kho tốt giúp dầu được dùng khi còn tốt nhất và không phải chạy đi mua gấp khi hết.
 
 ## Nhập trước xuất trước
-- Ghi ngày nhận lên từng bao bì ngay khi nhập kho.
-- Sắp xếp để lô cũ nằm ở vị trí dễ lấy trước; lô mới xếp phía sau hoặc phía trên theo thứ tự.
-- Khi cấp phát, luôn lấy lô có ngày nhận sớm nhất.
+[[hinh:fifo]]
+
+Khi cấp phát, luôn lấy lô có ngày nhận sớm nhất.
 
 ## Hạn sử dụng
 - Thời hạn bảo quản trong bao bì kín, điều kiện tốt thường là vài năm, nhưng khác nhau theo sản phẩm: một số loại như dầu gia công kim loại pha nước, dầu gốc ester, một số loại mỡ có thời hạn ngắn hơn. Tra thời hạn trong tài liệu của nhà sản xuất hoặc hỏi nhà cung cấp.
@@ -219,12 +219,14 @@ Phuy đứng thẳng ngoài trời là cách đặt tệ nhất: nước mưa đ
 - Mùi bình thường, không có mùi khét hoặc mùi lạ.
 
 ## Tồn kho tối thiểu
-- Mức tồn tối thiểu của mỗi loại dầu = lượng dùng trong thời gian chờ giao hàng + một lượng dự phòng.
-- Lượng dự phòng nên đủ cho một lần thay dầu của thiết bị lớn nhất dùng loại dầu đó, để không bị động khi phải thay dầu đột xuất.
-- Rà soát danh mục: nhiều nhà máy dùng quá nhiều loại dầu cho những ứng dụng giống nhau. Giảm số loại dầu giúp giảm tồn kho và giảm nguy cơ châm nhầm — nhưng mỗi thay đổi phải bảo đảm vẫn đúng yêu cầu của nhà sản xuất thiết bị.
+[[hinh:ton-kho]]
+
+Rà soát danh mục: nhiều nhà máy dùng quá nhiều loại dầu cho những ứng dụng giống nhau. Giảm số loại dầu giúp giảm tồn kho và giảm nguy cơ châm nhầm — nhưng mỗi thay đổi phải bảo đảm vẫn đúng yêu cầu của nhà sản xuất thiết bị.
 
 ## Ghi chép
-Sổ hoặc phần mềm kho theo dõi: ngày nhập, số lô, số lượng, ngày xuất, xuất cho máy nào. Số liệu xuất kho theo từng máy còn giúp phát hiện máy đang hao dầu bất thường — dấu hiệu rò rỉ.`,
+Sổ hoặc phần mềm kho theo dõi: ngày nhập, số lô, số lượng, ngày xuất, xuất cho máy nào. Số liệu xuất kho theo từng máy còn giúp phát hiện máy đang hao dầu bất thường — dấu hiệu rò rỉ.
+
+[[ghi-nho]] Lô nhận trước dùng trước. Dầu để lâu hoặc quá hạn cần được kiểm tra trước khi dùng cho thiết bị quan trọng.`,
       quiz: [
         {
           question: "Nguyên tắc nhập trước xuất trước có nghĩa là?",
@@ -268,10 +270,9 @@ Sổ hoặc phần mềm kho theo dõi: ngày nhập, số lô, số lượng, n
       body: `Phần lớn trường hợp châm nhầm dầu và nhiễm bẩn xảy ra ở khâu rót dầu từ phuy ra can rồi châm vào máy. Một hệ thống nhận biết rõ ràng và dụng cụ riêng cho từng loại dầu giải quyết được hầu hết các lỗi này.
 
 ## Một mã nhận biết từ kho đến máy
-- Gán cho mỗi loại dầu một mã nhận biết gồm tên sản phẩm, cấp độ nhớt và một màu hoặc ký hiệu riêng.
-- Dán cùng một mã đó lên phuy, bồn chứa, can châm dầu, súng mỡ và tại điểm châm dầu trên máy.
-- Người châm dầu chỉ cần so mã trên dụng cụ với mã trên máy — không phải nhớ tên sản phẩm.
-- Lập sơ đồ bôi trơn (danh sách điểm bôi trơn, loại dầu, lượng, chu kỳ) cho từng máy và để ở nơi dễ thấy.
+[[hinh:ma-nhan-biet]]
+
+Lập sơ đồ bôi trơn (danh sách điểm bôi trơn, loại dầu, lượng, chu kỳ) cho từng máy và để ở nơi dễ thấy.
 
 ## Lấy dầu ra khỏi phuy
 - Dùng bơm tay hoặc bơm điện chuyên dụng cho từng loại dầu; không nghiêng phuy để rót.
@@ -280,15 +281,17 @@ Sổ hoặc phần mềm kho theo dõi: ngày nhập, số lô, số lượng, n
 - Với xưởng dùng nhiều dầu, có thể đầu tư hệ thống thùng chứa có bơm, lọc và lọc thông hơi riêng cho từng loại dầu — dầu được lọc ngay khi cấp phát.
 
 ## Dụng cụ châm dầu
-- Dùng bình châm kín có nắp và vòi, mỗi bình chỉ dùng cho một loại dầu và dán nhãn rõ ràng.
-- Không dùng xô hở, phễu dùng chung, chai nước giải khát, can không nhãn.
-- Vệ sinh định kỳ, cất trong tủ kín khi không dùng.
+[[hinh:dung-cu-cham]]
+
+Vệ sinh dụng cụ định kỳ và cất trong tủ kín khi không dùng.
 
 ## Châm dầu vào máy
 - Lau sạch nắp châm dầu và khu vực xung quanh trước khi mở nắp.
 - Với hệ thủy lực và thiết bị nhạy cảm với bẩn: châm qua xe lọc hoặc bộ lọc chuyển dầu, lý tưởng nhất là qua khớp nối nhanh lắp sẵn trên máy để châm mà không cần mở nắp bể.
 - Châm đến đúng vạch mức, kiểm tra khi máy ở trạng thái mà nhà sản xuất quy định (đang chạy hoặc đã dừng).
-- Đậy nắp ngay sau khi châm; ghi lại lượng dầu đã châm.`,
+- Đậy nắp ngay sau khi châm; ghi lại lượng dầu đã châm.
+
+[[ghi-nho]] Một mã nhận biết cho mỗi loại dầu, dán giống nhau từ phuy đến can châm và điểm châm trên máy.`,
       quiz: [
         {
           question: "Lợi ích chính của việc dùng một mã nhận biết chung trên phuy, can và điểm châm dầu là?",
@@ -349,11 +352,12 @@ Sổ hoặc phần mềm kho theo dõi: ngày nhập, số lô, số lượng, n
 - Vật liệu thấm đã dính dầu được thu gom như chất thải nguy hại.
 
 ## Dầu thải
-- Ở Việt Nam, dầu nhớt thải thuộc danh mục chất thải nguy hại. Phải lưu giữ đúng quy định và chuyển giao cho đơn vị có giấy phép xử lý chất thải nguy hại, lưu lại chứng từ chuyển giao.
-- Thu gom dầu thải vào thùng chứa riêng, đậy kín, có nhãn, đặt trong khu vực có gờ bao.
-- Không trộn dầu thải với dung môi, nhiên liệu, nước làm mát hoặc rác — hỗn hợp khó tái chế và xử lý tốn kém hơn.
+[[hinh:dau-thai]]
+
 - Không đổ dầu thải xuống cống, ra đất hoặc đốt tự do.
-- Phuy, can, giẻ lau và lọc dầu đã dùng còn dính dầu cũng phải được thu gom và chuyển giao cho đơn vị có chức năng theo quy định.`,
+- Phuy, can, giẻ lau và lọc dầu đã dùng còn dính dầu cũng phải được thu gom và chuyển giao cho đơn vị có chức năng theo quy định.
+
+[[ghi-nho]] Dầu nhớt thải là chất thải nguy hại: thu gom riêng, đậy kín, có nhãn và chỉ giao cho đơn vị có giấy phép.`,
       quiz: [
         {
           question: "Ở Việt Nam, dầu nhớt thải cần được xử lý thế nào?",

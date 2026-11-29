@@ -19,11 +19,7 @@ export const kinhDoanhDauNhon: Course = {
       body: `Khách mua dầu động cơ thường chỉ nhớ "dầu 15W-40" hay "dầu xe máy". Người bán cần đọc được toàn bộ nhãn để biết sản phẩm có đúng yêu cầu của xe hay không.
 
 ## Ba lớp thông tin trên nhãn
-- Cấp độ nhớt (SAE): dầu đặc hay loãng.
-- Cấp chất lượng (API, ACEA, JASO, ILSAC): dầu đạt các phép thử về chống mài mòn, cặn bẩn, oxy hóa… ở mức nào.
-- Phê duyệt của hãng xe, hãng động cơ: dầu đã được chính hãng đó thử và cho phép dùng.
-
-Một sản phẩm đúng cấp độ nhớt nhưng thiếu cấp chất lượng hoặc phê duyệt mà xe yêu cầu vẫn là sản phẩm sai.
+[[hinh:nhan-dau-dong-co]]
 
 ## Cấp độ nhớt SAE
 Ví dụ 10W-40: số trước chữ W cho biết khả năng khởi động và bơm dầu khi lạnh (số càng nhỏ càng tốt khi lạnh), số sau cho biết độ nhớt ở nhiệt độ vận hành. Xe đời mới ngày càng dùng dầu loãng hơn (0W-20, 5W-30) để tiết kiệm nhiên liệu — không tự ý đổi sang dầu đặc hơn cho các xe này.
@@ -37,20 +33,19 @@ Ví dụ 10W-40: số trước chữ W cho biết khả năng khởi động và
 Tiêu chuẩn cho dầu động cơ xăng xe con, chú trọng tiết kiệm nhiên liệu, ký hiệu GF-… Biểu tượng hình ngôi sao chỉ in trên sản phẩm được chứng nhận.
 
 ## ACEA — Hiệp hội các nhà sản xuất ô tô châu Âu
-- Nhóm A/B: động cơ xăng và diesel xe con.
-- Nhóm C: tương thích hệ thống xử lý khí thải (lọc muội than DPF, bộ xúc tác). Dầu nhóm C có tro sulphat, phốt pho, lưu huỳnh thấp để không làm tắc, hỏng các bộ xử lý này.
-- Nhóm E: động cơ diesel hạng nặng (xe tải, xe khách, máy công trình).
+[[hinh:acea-nhom]]
 
 ## JASO — tiêu chuẩn Nhật Bản cho xe máy
-- MA, MA1, MA2: xe máy 4 thì có ly hợp ướt (ly hợp ngâm trong dầu động cơ) — xe số, xe côn tay. Dầu phải giữ ma sát đủ để ly hợp không trượt.
-- MB: xe tay ga, ly hợp không ngâm trong dầu động cơ; dầu có thể có ma sát thấp hơn để tiết kiệm nhiên liệu.
-- Không bán dầu ô tô có phụ gia giảm ma sát cho xe máy ly hợp ướt: ly hợp có thể bị trượt.
-- Dầu xe 2 thì dùng phân loại riêng: FB, FC, FD.
+[[hinh:jaso-ma-mb]]
+
+Dầu xe 2 thì dùng phân loại riêng: FB, FC, FD.
 
 ## Phê duyệt của hãng xe, hãng động cơ
 Nhiều hãng có tiêu chuẩn riêng (ví dụ các tiêu chuẩn của Mercedes-Benz, Volkswagen, Volvo, Cummins, MAN…). Cần phân biệt:
 - "Đạt phê duyệt" (approved): dầu đã được hãng thử và cấp số phê duyệt — quan trọng với xe còn bảo hành.
-- "Đáp ứng yêu cầu" (meets): nhà sản xuất dầu tự công bố đạt yêu cầu, chưa được hãng xác nhận.`,
+- "Đáp ứng yêu cầu" (meets): nhà sản xuất dầu tự công bố đạt yêu cầu, chưa được hãng xác nhận.
+
+[[ghi-nho]] Đúng cấp độ nhớt chưa đủ: sản phẩm phải đạt cả cấp chất lượng và phê duyệt mà xe yêu cầu.`,
       quiz: [
         {
           question: "Xe máy số (ly hợp ướt) nên dùng dầu đạt tiêu chuẩn JASO nào?",
@@ -104,6 +99,9 @@ Con số ISO VG là độ nhớt trung bình ở 40°C (32, 46, 68, 100, 150, 22
 
 ## Phân loại theo ISO 6743 và DIN
 - Dầu thủy lực: ISO HM (có phụ gia chống mài mòn), HV (thêm chỉ số độ nhớt cao, cho thiết bị làm việc trong dải nhiệt độ rộng). Theo DIN 51524: HL (chống gỉ, chống oxy hóa), HLP (thêm chống mài mòn), HVLP (thêm chỉ số độ nhớt cao).
+
+[[hinh:thuy-luc-hl-hlp-hvlp]]
+
 - Dầu bánh răng công nghiệp kín: ISO CKC, CKD; DIN 51517 phần 3 ký hiệu CLP (có phụ gia cực áp).
 - Dầu máy nén khí: ISO 6743-3 chia theo loại máy (máy nén piston, máy nén trục vít); DIN 51506 ký hiệu VDL cho máy nén piston.
 - Dầu tuabin: ISO 8068, DIN 51515.
@@ -117,14 +115,11 @@ Nhiều hãng bơm, hộp số, máy nén có danh sách dầu được phê duy
 - Dầu gốc PAG: không trộn với dầu khoáng — phải ghi rõ khi tư vấn.
 
 ## Đọc ký hiệu mỡ theo DIN 51825
-Nhiều mỡ ghi mã dạng KP2K-30:
-- K: mỡ dùng cho ổ lăn, ổ trượt và bề mặt trượt.
-- P: có phụ gia cực áp (EP).
-- 2: cấp độ đặc NLGI 2.
-- K (chữ thứ hai): nhiệt độ làm việc cao nhất khoảng 120°C.
-- -30: nhiệt độ làm việc thấp nhất -30°C.
+[[hinh:din-51825]]
 
-Kèm theo đó là loại chất làm đặc (lithium, lithium phức, canxi sulfonate phức, polyurea…) — xem khóa Mỡ bôi trơn.`,
+Kèm theo đó là loại chất làm đặc (lithium, lithium phức, canxi sulfonate phức, polyurea…) — xem khóa Mỡ bôi trơn.
+
+[[ghi-nho]] Với dầu công nghiệp, đọc cấp ISO VG, tiêu chuẩn DIN/ISO và phê duyệt của hãng thiết bị — thiết bị còn bảo hành phải dùng dầu trong danh sách được phê duyệt.`,
       quiz: [
         {
           question: "Dầu thủy lực DIN 51524 HVLP khác HLP ở điểm nào?",
@@ -163,18 +158,13 @@ Kèm theo đó là loại chất làm đặc (lithium, lithium phức, canxi sul
       body: `Khách hàng tin người bán khi được hỏi đúng câu hỏi và nhận được lời khuyên có lý do rõ ràng. Một lần tư vấn sai có thể làm mất khách — và gây hỏng máy của họ.
 
 ## Những câu cần hỏi
-- Thiết bị gì: loại máy, hãng, model, năm sản xuất.
-- Nhà sản xuất yêu cầu gì: cấp độ nhớt, cấp chất lượng, phê duyệt — đề nghị khách chụp trang sổ tay hướng dẫn hoặc nhãn trên máy.
-- Điều kiện làm việc: tải nặng hay nhẹ, nhiệt độ, bụi, chạy liên tục hay ngắt quãng, số giờ chạy mỗi năm.
-- Đang dùng dầu gì, có vấn đề gì: hao dầu, máy nóng, ồn, tạo bọt, khó khởi động, phải thay dầu sớm.
-- Chu kỳ thay hiện tại và mong muốn; lượng dùng để chọn bao bì phù hợp (can, xô, phuy).
+[[hinh:cau-hoi-tu-van]]
 
 ## Nguyên tắc chọn
-- Bắt đầu từ yêu cầu của nhà sản xuất thiết bị, không bắt đầu từ sản phẩm đang có sẵn trong kho.
-- Không bao giờ đề xuất sản phẩm có cấp chất lượng thấp hơn yêu cầu.
-- Đề xuất cấp cao hơn chỉ khi chắc chắn tương thích ngược — nhớ các ngoại lệ như API FA-4, dầu ô tô cho xe máy ly hợp ướt.
-- Lưu ý các trường hợp đặc biệt: xe có bộ lọc muội than (dầu tro thấp), hộp số trục vít có bánh vít bằng đồng, máy nén khí (không dùng dầu động cơ), nhà máy thực phẩm (NSF H1), hệ thống đang dùng dầu PAG.
-- Ghi đề xuất thành văn bản: sản phẩm, tiêu chuẩn đáp ứng, lý do. Khách dễ ra quyết định và hai bên tránh hiểu lầm về sau.
+[[hinh:quy-trinh-chon-dau]]
+
+- Không bao giờ đề xuất sản phẩm có cấp chất lượng thấp hơn yêu cầu; đề xuất cấp cao hơn chỉ khi chắc chắn tương thích ngược — nhớ các ngoại lệ như API FA-4, dầu ô tô cho xe máy ly hợp ướt.
+- Trường hợp đặc biệt: xe có bộ lọc muội than (dầu tro thấp), hộp số trục vít có bánh vít bằng đồng, máy nén khí (không dùng dầu động cơ), nhà máy thực phẩm (NSF H1), hệ thống đang dùng dầu PAG.
 
 ## Bán theo giá trị, không chỉ theo giá
 Giá dầu thường chỉ là một phần nhỏ trong chi phí vận hành của khách. Một sản phẩm giá cao hơn có thể có lợi hơn nếu kéo dài được chu kỳ thay dầu, giảm thời gian dừng máy hoặc giảm hư hỏng — nhưng chỉ khi phù hợp với thiết bị và điều kiện của khách.
@@ -182,7 +172,9 @@ Giá dầu thường chỉ là một phần nhỏ trong chi phí vận hành c�
 - Không hứa hẹn mức tiết kiệm cụ thể khi chưa có số liệu thực tế.
 
 ## Khi nào cần chuyên gia
-Hỏng hóc lặp lại, thiết bị lớn hoặc đắt tiền, khách muốn đổi loại dầu cho cả nhà máy, hoặc khách yêu cầu phân tích dầu — liên hệ bộ phận kỹ thuật của nhà cung cấp để cùng tư vấn.`,
+Hỏng hóc lặp lại, thiết bị lớn hoặc đắt tiền, khách muốn đổi loại dầu cho cả nhà máy, hoặc khách yêu cầu phân tích dầu — liên hệ bộ phận kỹ thuật của nhà cung cấp để cùng tư vấn.
+
+[[ghi-nho]] Bắt đầu từ yêu cầu của thiết bị, không phải từ hàng tồn kho. Đề xuất bằng văn bản và không hứa mức tiết kiệm khi chưa có số liệu.`,
       quiz: [
         {
           question: "Khi tư vấn chọn dầu, nên bắt đầu từ đâu?",
@@ -236,12 +228,8 @@ Hỏng hóc lặp lại, thiết bị lớn hoặc đắt tiền, khách muốn 
       minutes: 10,
       body: `Khách thường mang đến một tên sản phẩm của hãng khác và hỏi "bên anh có loại nào tương đương?". Trả lời đúng cần hiểu "tương đương" nghĩa là gì.
 
-## Hai sản phẩm được coi là tương đương khi
-- Cùng nhóm ứng dụng và cùng tiêu chuẩn chính (ví dụ cùng DIN 51524 HLP, cùng API CK-4).
-- Cùng cấp độ nhớt.
-- Cùng loại dầu gốc: khoáng, PAO, ester, PAG…
-- Cùng hệ phụ gia chính: có kẽm hay không kẽm, có EP hay không.
-- Đạt những phê duyệt mà thiết bị bắt buộc.
+## Thế nào là tương đương?
+[[hinh:tieu-chi-tuong-duong]]
 
 Không có hai sản phẩm nào giống hệt nhau. Bảng tương đương của các hãng hoặc của bên thứ ba chỉ là điểm khởi đầu; luôn kiểm tra lại bảng thông số kỹ thuật. Công cụ Tra cứu tương đương trên website Phúc Thọ giúp tìm nhanh các sản phẩm cùng nhóm.
 
@@ -264,7 +252,9 @@ Dầu động cơ cùng cấp tiêu chuẩn thường có thể châm bổ sung 
 Có thể giảm hao dầu tạm thời, nhưng chỉ trong phạm vi cấp độ nhớt nhà sản xuất cho phép. Hao dầu là triệu chứng — nguyên nhân (xéc-măng, phớt, rò rỉ) vẫn cần được sửa.
 
 ### Vì sao sản phẩm này rẻ hơn hẳn chỗ khác?
-So sánh tiêu chuẩn, phê duyệt và quy cách trước khi so giá. Giá thấp bất thường so với mặt bằng thị trường là dấu hiệu cần kiểm tra nguồn gốc hàng.`,
+So sánh tiêu chuẩn, phê duyệt và quy cách trước khi so giá. Giá thấp bất thường so với mặt bằng thị trường là dấu hiệu cần kiểm tra nguồn gốc hàng.
+
+[[ghi-nho]] Không có hai sản phẩm giống hệt nhau — bảng tương đương chỉ là điểm khởi đầu, luôn kiểm tra lại thông số kỹ thuật.`,
       quiz: [
         {
           question: "Yếu tố nào KHÔNG cần thiết khi xác định hai dầu thủy lực tương đương?",
@@ -309,12 +299,7 @@ So sánh tiêu chuẩn, phê duyệt và quy cách trước khi so giá. Giá th
 - Dầu rời không rõ nguồn gốc rót vào can, chai mang nhãn hiệu.
 
 ## Dấu hiệu trên bao bì
-Dấu hiệu dưới đây chỉ là dấu hiệu nghi ngờ, không đủ để kết luận:
-- In ấn mờ, nhòe, màu sắc khác với hàng mua từ kênh chính thức; lỗi chính tả trên nhãn.
-- Nắp, niêm phong khác thường: lỏng, có dấu vết mở lại, màu nắp khác.
-- Không có hoặc khó đọc số lô, ngày sản xuất; nhiều bao bì có cùng một số lô bất thường.
-- Thiếu nhãn phụ tiếng Việt, hoặc nhãn phụ thiếu thông tin tổ chức chịu trách nhiệm về hàng hóa.
-- Bao bì nhẹ hơn bình thường, can móp méo, đường hàn khuôn thô.
+[[hinh:dau-hieu-bao-bi]]
 
 ## Dấu hiệu khi mở ra
 - Màu, mùi, độ đặc khác hẳn so với sản phẩm cùng loại từng bán.
@@ -329,7 +314,9 @@ Dấu hiệu dưới đây chỉ là dấu hiệu nghi ngờ, không đủ để
 
 ## Không tự tạo ra rủi ro
 - Không thu mua bao bì rỗng mang nhãn hiệu, không rót dầu rời vào bao bì mang nhãn hiệu.
-- Bán lẻ dầu chiết từ phuy thì phải ghi nhãn trung thực, đúng tên sản phẩm và nguồn gốc.`,
+- Bán lẻ dầu chiết từ phuy thì phải ghi nhãn trung thực, đúng tên sản phẩm và nguồn gốc.
+
+[[ghi-nho]] Cách phòng hàng giả tốt nhất là kiểm soát nguồn hàng: kênh chính thức, có hóa đơn, lưu mẫu mỗi lô.`,
       quiz: [
         {
           question: "Dấu hiệu nào là rủi ro hàng không rõ nguồn gốc?",
@@ -377,6 +364,8 @@ Dấu hiệu dưới đây chỉ là dấu hiệu nghi ngờ, không đủ để
 - Hàng hóa không chứng minh được nguồn gốc hợp pháp có thể bị xử phạt và tịch thu khi kiểm tra.
 - Bán hàng xuất hóa đơn điện tử theo quy định; ghi đúng tên sản phẩm, quy cách, số lượng.
 
+[[hinh:chung-tu]]
+
 ## Nhãn hàng hóa
 - Hàng nhập khẩu lưu thông tại Việt Nam cần có nhãn phụ tiếng Việt với các thông tin bắt buộc, như tên hàng hóa, tổ chức chịu trách nhiệm về hàng hóa, xuất xứ, định lượng, ngày sản xuất… theo quy định hiện hành về nhãn hàng hóa.
 - Không bóc, che hoặc sửa nhãn của nhà sản xuất, nhà nhập khẩu.
@@ -393,7 +382,9 @@ Dấu hiệu dưới đây chỉ là dấu hiệu nghi ngờ, không đủ để
 ## Dầu thải tại cửa hàng có dịch vụ thay dầu
 - Dầu nhớt thải là chất thải nguy hại: thu gom vào thùng chứa kín, có nhãn, đặt trong khu vực có gờ chống tràn.
 - Chuyển giao cho đơn vị có giấy phép xử lý chất thải nguy hại và lưu chứng từ chuyển giao; thực hiện các thủ tục của chủ nguồn thải theo quy định.
-- Lọc dầu, giẻ lau và bao bì dính dầu cũng thu gom và xử lý như chất thải nguy hại.`,
+- Lọc dầu, giẻ lau và bao bì dính dầu cũng thu gom và xử lý như chất thải nguy hại.
+
+[[ghi-nho]] Lưu đủ chứng từ nguồn gốc, ghi nhãn trung thực và xử lý khiếu nại dựa trên số lô và mẫu lưu.`,
       quiz: [
         {
           question: "Vì sao người bán cần lưu hóa đơn mua vào của hàng hóa?",

@@ -1,4 +1,19 @@
+import { BAO_QUAN_FIGURES } from "./figures/bao-quan";
+import { KINH_DOANH_FIGURES } from "./figures/kinh-doanh";
+import { MO_FIGURES } from "./figures/mo";
 import { NEN_TANG_FIGURES } from "./figures/nen-tang";
+import { PHAN_TICH_FIGURES } from "./figures/phan-tich";
+import { THIET_BI_FIGURES } from "./figures/thiet-bi";
+
+// Figures kept in src/components/academy/figures, one file per course.
+const COURSE_FIGURES: Record<string, () => React.ReactNode> = {
+  ...NEN_TANG_FIGURES,
+  ...MO_FIGURES,
+  ...BAO_QUAN_FIGURES,
+  ...PHAN_TICH_FIGURES,
+  ...THIET_BI_FIGURES,
+  ...KINH_DOANH_FIGURES,
+};
 
 // Worked penetration ranges of the NLGI consistency grades (ASTM D217).
 const NLGI_GRADES = [
@@ -187,7 +202,7 @@ export function LessonFigure({ name }: { name: string }) {
       );
     }
     default: {
-      const Figure = NEN_TANG_FIGURES[name];
+      const Figure = COURSE_FIGURES[name];
       return Figure ? <Figure /> : null;
     }
   }

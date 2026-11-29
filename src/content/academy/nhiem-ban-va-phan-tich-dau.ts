@@ -18,9 +18,7 @@ export const nhiemBanVaPhanTichDau: Course = {
       body: `Dầu tuần hoàn qua mọi chi tiết của máy nên mang theo dấu vết của những gì đang xảy ra bên trong. Phân tích một mẫu dầu nhỏ giống như xét nghiệm máu: không cần tháo máy vẫn biết được nhiều điều về cả dầu lẫn thiết bị.
 
 ## Ba câu hỏi phân tích dầu trả lời
-- Dầu còn tốt không? Độ nhớt, mức oxy hóa, lượng phụ gia còn lại — để quyết định thay dầu theo tình trạng thực thay vì theo lịch cố định.
-- Dầu có bị nhiễm bẩn không? Bụi, nước, nhiên liệu, nước làm mát, lẫn nhầm dầu khác — để tìm và chặn nguồn nhiễm bẩn.
-- Máy có đang mòn bất thường không? Lượng và loại kim loại trong dầu cho biết chi tiết nào đang mòn và mòn nhanh đến đâu.
+[[hinh:ba-cau-hoi]]
 
 ## Lợi ích
 - Kéo dài chu kỳ thay dầu một cách an toàn khi dầu còn tốt, và thay sớm khi dầu đã hỏng dù chưa tới hạn.
@@ -32,11 +30,15 @@ export const nhiemBanVaPhanTichDau: Course = {
 - Kết quả chỉ đúng khi mẫu đại diện cho dầu trong máy. Mẫu lấy sai cho kết luận sai — bài sau dành riêng cho việc lấy mẫu.
 - Một mẫu đơn lẻ ít ý nghĩa. Giá trị thật nằm ở xu hướng qua nhiều lần lấy mẫu cùng vị trí, cùng cách lấy.
 
+[[hinh:xu-huong]]
+
 ## Nên theo dõi thiết bị nào?
 Ưu tiên thiết bị mà dừng máy gây thiệt hại lớn, lượng dầu nhiều hoặc chi phí sửa chữa cao: hệ thủy lực trung tâm, hộp số lớn, máy nén khí, tuabin, máy phát điện, động cơ diesel của đội xe và máy công trình. Tần suất lấy mẫu tính theo giờ vận hành, dày hơn với máy quan trọng hoặc làm việc khắc nghiệt và theo khuyến cáo của nhà sản xuất thiết bị.
 
 ## Thông tin gửi kèm mẫu
-Phòng thí nghiệm chẩn đoán càng đúng khi biết càng nhiều: tên và kiểu thiết bị, loại dầu đang dùng, tổng giờ chạy của máy, số giờ dầu đã dùng, lượng dầu châm thêm, lần thay lọc gần nhất và hiện tượng bất thường đã thấy (nóng, ồn, rung, rò rỉ).`,
+Phòng thí nghiệm chẩn đoán càng đúng khi biết càng nhiều: tên và kiểu thiết bị, loại dầu đang dùng, tổng giờ chạy của máy, số giờ dầu đã dùng, lượng dầu châm thêm, lần thay lọc gần nhất và hiện tượng bất thường đã thấy (nóng, ồn, rung, rò rỉ).
+
+[[ghi-nho]] Giá trị của phân tích dầu nằm ở xu hướng: lấy mẫu đều đặn, cùng vị trí, cùng cách lấy.`,
       quiz: [
         {
           question: "Phân tích dầu trả lời những nhóm câu hỏi nào?",
@@ -84,6 +86,8 @@ Phòng thí nghiệm chẩn đoán càng đúng khi biết càng nhiều: tên v
 - Bể không tuần hoàn (hộp số vung té, bể dầu nhỏ): dùng bơm hút chân không với ống nhựa mới, đưa đầu ống vào khoảng giữa bể, cách xa đáy và thành bể.
 - Không lấy ở van xả đáy: nước và cặn lắng dồn xuống đó làm kết quả xấu hơn thực tế. Không lấy ở bề mặt dầu tĩnh.
 
+[[hinh:vi-tri-lay-mau]]
+
 ## Lấy lúc nào?
 - Khi máy đang chạy ở nhiệt độ làm việc, hoặc ngay sau khi dừng (trong khoảng 30 phút) lúc dầu còn nóng và hạt bẩn còn lơ lửng.
 - Không lấy ngay sau khi thay dầu, châm nhiều dầu mới hoặc thay lọc — mẫu lúc đó không phản ánh tình trạng làm việc.
@@ -97,7 +101,9 @@ Phòng thí nghiệm chẩn đoán càng đúng khi biết càng nhiều: tên v
 - An toàn: dầu nóng và hệ có áp suất có thể gây bỏng — dùng găng tay, kính và tuân thủ quy trình khóa an toàn của nhà máy.
 
 ## Ghi nhãn và gửi mẫu
-Ghi nhãn ngay tại chỗ: mã thiết bị, vị trí lấy, ngày lấy, loại dầu, số giờ dầu đã dùng và lượng châm thêm. Gửi mẫu sớm — để lâu thì nước có thể lắng, hạt bẩn bám vào thành chai.`,
+Ghi nhãn ngay tại chỗ: mã thiết bị, vị trí lấy, ngày lấy, loại dầu, số giờ dầu đã dùng và lượng châm thêm. Gửi mẫu sớm — để lâu thì nước có thể lắng, hạt bẩn bám vào thành chai.
+
+[[ghi-nho]] Mẫu phải đại diện cho dầu đang làm việc: lấy ở đường hồi trước lọc, khi máy đang chạy hoặc vừa dừng — không lấy ở van xả đáy.`,
       quiz: [
         {
           question: "Với hệ thủy lực tuần hoàn, vị trí lấy mẫu tốt nhất là?",
@@ -142,13 +148,14 @@ Ghi nhãn ngay tại chỗ: mã thiết bị, vị trí lấy, ngày lấy, lo�
 
 ## Độ nhớt
 Đo độ nhớt động học ở 40°C (dầu công nghiệp) hoặc 100°C (dầu động cơ). Độ nhớt là chỉ tiêu quan trọng nhất nhưng tự nó chưa cho biết nguyên nhân, vì có nhiều lý do làm độ nhớt thay đổi:
-- Tăng: dầu bị oxy hóa, muội than tích tụ (động cơ), lẫn nước thành nhũ, lẫn nước làm mát, châm nhầm dầu đặc hơn.
-- Giảm: lẫn nhiên liệu hoặc dung môi, châm nhầm dầu loãng hơn, phụ gia cải thiện chỉ số độ nhớt bị cắt mạch.
+[[hinh:do-nhot-tang-giam]]
 
 Nhiều phòng thí nghiệm cảnh báo khi độ nhớt lệch khoảng ±10% so với dầu mới và coi là nghiêm trọng khi lệch khoảng ±20%.
 
 ## Nước
 Nước trong dầu tồn tại ở ba dạng: hòa tan (không nhìn thấy), nhũ tương (dầu đục, sữa) và nước tự do (lắng thành lớp dưới đáy). Nước gây gỉ, tăng tốc oxy hóa, làm một số phụ gia bị phân hủy và giảm mạnh tuổi thọ ổ lăn.
+
+[[hinh:nuoc-3-dang]]
 - Phương pháp Karl Fischer đo chính xác đến phần triệu (ppm); 1% nước = 10.000 ppm.
 - Thử nhanh tại hiện trường: nhỏ dầu lên tấm kim loại nóng, nghe tiếng lách tách là dấu hiệu có nước đáng kể.
 - Nguồn nước thường gặp: ngưng tụ hơi ẩm qua lỗ thông hơi, rò két làm mát, phớt hỏng, rửa máy bằng nước, phuy dầu để ngoài trời.
@@ -164,7 +171,9 @@ Nước trong dầu tồn tại ở ba dạng: hòa tan (không nhìn thấy), n
 ## Hạt bẩn và mạt mài mòn
 - Phân tích nguyên tố cho biết loại kim loại (bài sau).
 - Đếm hạt theo ISO 4406 cho biết độ sạch (bài mã sạch).
-- Chỉ số PQ hoặc phân tích mạt sắt (ferrography) phát hiện mạt sắt kích thước lớn mà phân tích nguyên tố dễ bỏ sót — dấu hiệu mòn đang ở giai đoạn nặng.`,
+- Chỉ số PQ hoặc phân tích mạt sắt (ferrography) phát hiện mạt sắt kích thước lớn mà phân tích nguyên tố dễ bỏ sót — dấu hiệu mòn đang ở giai đoạn nặng.
+
+[[ghi-nho]] Mỗi chỉ tiêu phải được so với dầu mới cùng loại và với các lần trước của chính thiết bị đó.`,
       quiz: [
         {
           question: "Độ nhớt dầu thủy lực tăng 25% so với dầu mới. Nguyên nhân nào hợp lý?",
@@ -215,33 +224,21 @@ Nước trong dầu tồn tại ở ba dạng: hòa tan (không nhìn thấy), n
 
 Lưu ý: phương pháp này chủ yếu "thấy" các hạt rất nhỏ, cỡ vài micromet. Khi máy mòn nặng tạo mạt lớn, hàm lượng sắt có thể không tăng tương xứng — cần kết hợp chỉ số PQ hoặc soi mạt.
 
-## Kim loại mài mòn
-- Sắt (Fe): bánh răng, ổ lăn, trục, xi-lanh, vỏ bơm — kim loại mài mòn phổ biến nhất.
-- Crom (Cr): xéc-măng, trục và cần piston mạ crom, một số thép ổ lăn.
-- Đồng (Cu): bạc lót đồng, bánh vít, vòng cách ổ lăn bằng đồng, ống két làm mát. Đồng có thể tăng do dầu hòa tan đồng từ ống làm mát mà không phải do mài mòn, nhất là ngay sau khi thay dầu mới — cần xem xu hướng.
-- Chì (Pb), thiếc (Sn): lớp hợp kim babbitt của ổ trượt, bạc lót.
-- Nhôm (Al): piston, vỏ bơm, bạc nhôm, cánh quạt.
+## Ba nhóm nguyên tố
+[[hinh:nhom-nguyen-to]]
 
-Nguồn của từng kim loại khác nhau theo thiết bị. Nên lập danh sách vật liệu chính của từng máy để biết nguyên tố nào gắn với chi tiết nào.
-
-## Chất nhiễm bẩn
-- Silic (Si): dấu hiệu bụi đất cát lọt vào. Silic đi kèm nhôm tăng cùng lúc càng củng cố nghi ngờ bụi. Lưu ý: phụ gia chống tạo bọt gốc silicone và keo silicone cũng làm silic tăng nhẹ — so với dầu mới.
-- Natri (Na), kali (K), bo (B): dấu hiệu lẫn nước làm mát có glycol, nhất là khi tăng cùng nhau và có nước trong dầu. Natri cao kèm nước cũng có thể do nước biển. Một số dầu có sẵn natri hoặc bo trong phụ gia — luôn so với dầu mới.
-
-## Nguyên tố phụ gia
-- Kẽm (Zn), phốt pho (P): phụ gia chống mài mòn.
-- Canxi (Ca), magie (Mg): phụ gia tẩy rửa trong dầu động cơ.
-- Molypden (Mo): phụ gia giảm ma sát.
-
-Nguyên tố phụ gia khác hẳn dầu mới thường có nghĩa là đã châm nhầm hoặc lẫn sang dầu khác — ví dụ thấy nhiều canxi trong dầu thủy lực không chứa canxi.
+- Đồng có thể tăng do dầu hòa tan đồng từ ống làm mát mà không phải do mài mòn, nhất là ngay sau khi thay dầu mới — cần xem xu hướng.
+- Silic đi kèm nhôm tăng cùng lúc càng củng cố nghi ngờ bụi. Phụ gia chống tạo bọt gốc silicone và keo silicone cũng làm silic tăng nhẹ.
+- Natri cao kèm nước cũng có thể do nước biển. Một số dầu có sẵn natri hoặc bo trong phụ gia.
+- Nguyên tố phụ gia khác hẳn dầu mới thường có nghĩa là đã châm nhầm hoặc lẫn sang dầu khác.
+- Nguồn của từng kim loại khác nhau theo thiết bị — nên lập danh sách vật liệu chính của từng máy.
 
 ## Đọc theo tổ hợp, không đọc từng con số
-- Silic + nhôm + sắt cùng tăng: bụi lọt vào và đang gây mòn.
-- Sắt + crom tăng ở động cơ: mòn xi-lanh, xéc-măng.
-- Natri + kali + bo + nước: rò nước làm mát.
-- Chì + thiếc tăng ở máy có ổ trượt: lớp babbitt đang mòn.
+[[hinh:to-hop-nguyen-to]]
 
-Tốc độ tăng quan trọng hơn giá trị tuyệt đối: sắt 40 ppm ổn định qua nhiều lần có thể bình thường với một hộp số lớn, nhưng sắt tăng từ 15 lên 40 ppm giữa hai lần lấy mẫu là tín hiệu cần kiểm tra.`,
+Tốc độ tăng quan trọng hơn giá trị tuyệt đối: sắt 40 ppm ổn định qua nhiều lần có thể bình thường với một hộp số lớn, nhưng sắt tăng từ 15 lên 40 ppm giữa hai lần lấy mẫu là tín hiệu cần kiểm tra.
+
+[[ghi-nho]] Đọc kim loại theo tổ hợp và theo tốc độ tăng, không đọc từng con số riêng lẻ.`,
       quiz: [
         {
           question: "Silic và nhôm cùng tăng mạnh trong dầu hộp số thường là dấu hiệu?",
@@ -297,9 +294,7 @@ Tốc độ tăng quan trọng hơn giá trị tuyệt đối: sắt 40 ppm ổn
 
 ## Đọc mã sạch ISO 4406
 Máy đếm hạt đếm số hạt có kích thước từ 4, từ 6 và từ 14 micromet trở lên trong mỗi mililit dầu. Mỗi số được quy đổi thành một mã theo bảng ISO 4406 và viết thành ba số, ví dụ 18/16/13:
-- 18: số hạt từ 4 µm trở lên trong mỗi mL nằm trong khoảng hơn 1.300 đến 2.500.
-- 16: số hạt từ 6 µm trở lên trong khoảng hơn 320 đến 640.
-- 13: số hạt từ 14 µm trở lên trong khoảng hơn 40 đến 80.
+[[hinh:iso-4406]]
 
 Mỗi mã tăng thêm 1 thì số hạt tăng khoảng gấp đôi. Vì vậy 20/18/15 bẩn hơn 18/16/13 khoảng bốn lần chứ không chỉ "hơn một chút".
 
@@ -312,9 +307,7 @@ Mức sạch mục tiêu do nhà sản xuất thiết bị khuyến cáo và ph�
 Dầu mới trong phuy chưa chắc đã đạt độ sạch mà hệ thủy lực chính xác yêu cầu — nên lọc khi châm vào máy.
 
 ## Hạt bẩn vào từ đâu?
-- Từ bên ngoài: lỗ thông hơi bể dầu (mỗi lần mức dầu hạ xuống, không khí mang bụi và hơi ẩm bị hút vào), phớt cần piston, phớt trục, nắp châm dầu mở, khi sửa chữa, tháo lắp.
-- Dầu mới và dụng cụ châm dầu bẩn: can, phễu để hở, dùng chung cho nhiều loại dầu.
-- Sinh ra bên trong: mạt mài mòn, cặn oxy hóa, mảnh vụn của gioăng, ống mềm. Hạt bẩn sinh ra mài mòn, mài mòn lại sinh thêm hạt — một vòng lặp tự tăng nếu không lọc.
+[[hinh:nguon-hat-ban]]
 
 ## Biện pháp kiểm soát
 - Lọc dầu mới khi châm bằng xe lọc hoặc bộ lọc chuyển dầu.
@@ -330,7 +323,9 @@ Dầu mới trong phuy chưa chắc đã đạt độ sạch mà hệ thủy l�
 - Kiểm tra két làm mát, phớt khi thấy nước tăng.
 - Với dầu tuabin và hệ thủy lực lớn bị nhiễm nước, dùng máy lọc tách nước (lọc chân không, ly tâm hoặc lọc kết tụ tùy loại dầu) thay vì thay dầu ngay.
 
-Giữ dầu sạch và khô là cách rẻ nhất để kéo dài tuổi thọ cả dầu lẫn thiết bị.`,
+Giữ dầu sạch và khô là cách rẻ nhất để kéo dài tuổi thọ cả dầu lẫn thiết bị.
+
+[[ghi-nho]] Mỗi mã ISO 4406 tăng 1 thì số hạt tăng khoảng gấp đôi. Giữ dầu sạch và khô là cách rẻ nhất để kéo dài tuổi thọ thiết bị.`,
       quiz: [
         {
           question: "Mã sạch 18/16/13 — con số 16 nói về?",
@@ -391,9 +386,7 @@ Giữ dầu sạch và khô là cách rẻ nhất để kéo dài tuổi thọ c
 - Đọc nhận xét và khuyến nghị của phòng thí nghiệm, đối chiếu với tình trạng thực tế của máy (nhiệt độ, tiếng ồn, rung, rò rỉ).
 
 ## Từ kết quả đến hành động
-- Bình thường: tiếp tục vận hành, giữ chu kỳ lấy mẫu.
-- Cần theo dõi: rút ngắn chu kỳ lấy mẫu, tìm và xử lý nguồn nhiễm bẩn (thông hơi, phớt, cách châm dầu), lọc dầu nếu cần.
-- Nghiêm trọng: lấy mẫu xác nhận ngay nếu nghi ngờ mẫu sai, rồi xử lý — thay hoặc lọc dầu, kiểm tra thiết bị bằng các phương pháp khác như đo rung, đo nhiệt, nội soi, lên kế hoạch dừng máy.
+[[hinh:muc-canh-bao]]
 
 Sau mỗi lần xử lý, lấy mẫu lại để kiểm chứng biện pháp có hiệu quả hay không.
 
@@ -408,7 +401,9 @@ Nước khoảng 1.500 ppm, dầu đục, trị số axit bắt đầu tăng. H�
 Độ nhớt giảm khoảng 25%, điểm chớp cháy giảm. Dấu hiệu lẫn nhiên liệu. Hành động: kiểm tra kim phun, hệ thống nhiên liệu, thói quen chạy không tải; thay dầu sau khi khắc phục.
 
 ## Lưu hồ sơ
-Lưu tất cả báo cáo theo từng thiết bị, kèm ghi chép bảo trì (thay lọc, châm dầu, sửa chữa). Hồ sơ này giúp nhận ra xu hướng, đánh giá hiệu quả của từng loại dầu và chứng minh lợi ích khi đề xuất kéo dài chu kỳ thay dầu.`,
+Lưu tất cả báo cáo theo từng thiết bị, kèm ghi chép bảo trì (thay lọc, châm dầu, sửa chữa). Hồ sơ này giúp nhận ra xu hướng, đánh giá hiệu quả của từng loại dầu và chứng minh lợi ích khi đề xuất kéo dài chu kỳ thay dầu.
+
+[[ghi-nho]] Báo cáo chỉ có giá trị khi dẫn tới hành động — và sau mỗi lần xử lý, lấy mẫu lại để kiểm chứng.`,
       quiz: [
         {
           question: "Báo cáo cho thấy một chỉ tiêu bất thường đột ngột trong khi mọi chỉ tiêu khác bình thường. Nên làm gì trước?",

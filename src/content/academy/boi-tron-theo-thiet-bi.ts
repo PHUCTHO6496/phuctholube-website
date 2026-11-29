@@ -19,6 +19,9 @@ export const boiTronTheoThietBi: Course = {
 
 ## Chọn dầu
 - Độ nhớt: nhà sản xuất bơm quy định một "cửa sổ" độ nhớt ở nhiệt độ làm việc. Ví dụ thường gặp trong tài liệu của các hãng bơm piston: tối ưu khoảng 16 – 36 mm²/s, không dưới khoảng 10 mm²/s, và khi khởi động lạnh không quá khoảng 1.000 mm²/s. Từ đó chọn cấp ISO VG phù hợp với nhiệt độ dầu thực tế — trong nhà xưởng ở Việt Nam thường là VG 46 hoặc 68.
+
+[[hinh:cua-so-do-nhot]]
+
 - Loại dầu: HM (DIN HLP) cho máy trong nhà, nhiệt độ ổn định; HV (DIN HVLP) cho máy di động, ngoài trời, dải nhiệt độ rộng.
 - Có kẽm hay không kẽm: theo yêu cầu của hãng bơm và hệ thống.
 - Phê duyệt: nhiều hãng bơm, van có danh sách hoặc phân loại riêng; thiết bị còn bảo hành nên dùng dầu đạt phê duyệt.
@@ -27,27 +30,19 @@ export const boiTronTheoThietBi: Course = {
 ## Theo dõi hằng ngày
 - Mức dầu trong bể.
 - Nhiệt độ dầu: thường nên giữ trong khoảng 40 – 60°C. Nguyên tắc kinh nghiệm: trên khoảng 60°C, mỗi khi nhiệt độ dầu tăng thêm 10°C thì tuổi thọ dầu do oxy hóa giảm khoảng một nửa.
+
+[[hinh:nhiet-do-tuoi-tho]]
+
 - Chỉ báo chênh áp của bộ lọc.
 - Tiếng bơm: tiếng lạo xạo như có sỏi là dấu hiệu xâm thực hoặc lọt khí.
 - Mặt dầu trong bể: có bọt, dầu đục.
 
 ## Lỗi thường gặp
-### Dầu quá nóng
-Két làm mát bẩn, quạt hỏng; van an toàn đặt sai hoặc bị kẹt mở; rò rỉ nội bộ ở bơm, xi-lanh đã mòn; dầu sai cấp độ nhớt. Nhiệt độ cao làm dầu nhanh oxy hóa, tạo cặn và làm gioăng chóng hỏng.
+[[hinh:loi-thuy-luc]]
 
-### Bọt và lọt khí
-Mức dầu thấp; đường hồi xả trên mặt dầu; hở đường hút; dầu bị lẫn nước hoặc lẫn dầu khác. Khí trong dầu làm hệ thống chạy giật, ồn và tăng tốc độ oxy hóa.
+Phần lớn các lỗi trên phòng được bằng ba việc: giữ dầu sạch (lọc thông hơi, lọc khi châm, thay lọc đúng lúc), giữ dầu mát và phân tích dầu định kỳ — xem khóa Kiểm soát nhiễm bẩn và phân tích dầu.
 
-### Van kẹt, điều khiển không chính xác
-Hạt bẩn và cặn vecni (lớp màng dính màu nâu do dầu bị oxy hóa) bám trên con trượt van. Hệ có van servo, van tỉ lệ đặc biệt nhạy cảm.
-
-### Bơm mòn nhanh
-Dầu bẩn, xâm thực ở đường hút, dầu quá loãng ở nhiệt độ làm việc.
-
-### Nước trong dầu
-Ngưng tụ qua lỗ thông hơi, rò két làm mát, rửa máy bằng nước. Dầu đục là dấu hiệu dễ thấy nhất.
-
-Phần lớn các lỗi trên phòng được bằng ba việc: giữ dầu sạch (lọc thông hơi, lọc khi châm, thay lọc đúng lúc), giữ dầu mát và phân tích dầu định kỳ — xem khóa Kiểm soát nhiễm bẩn và phân tích dầu.`,
+[[ghi-nho]] Giữ dầu thủy lực sạch, mát và đúng độ nhớt — ba việc này phòng được phần lớn hư hỏng của hệ thủy lực.`,
       quiz: [
         {
           question: "Vì sao hệ thủy lực nhạy với dầu bẩn hơn nhiều thiết bị khác?",
@@ -112,6 +107,9 @@ Phần lớn các lỗi trên phòng được bằng ba việc: giữ dầu sạ
 
 ## Theo dõi
 - Mức dầu: đúng vạch. Quá đầy làm dầu bị khuấy, nóng và tạo bọt; quá thấp làm bánh răng và ổ thiếu dầu.
+
+[[hinh:muc-dau-hop-so]]
+
 - Nhiệt độ vỏ hộp số, tiếng ồn, độ rung.
 - Rò rỉ ở phớt; nắp thông hơi có sạch không.
 - Mở nắp thăm (khi dừng máy) để xem bề mặt răng: vết tiếp xúc, rỗ, xước.
@@ -119,11 +117,7 @@ Phần lớn các lỗi trên phòng được bằng ba việc: giữ dầu sạ
 - Phân tích dầu: độ nhớt, nước, sắt, đồng (hộp số trục vít), chỉ số PQ, độ sạch.
 
 ## Lỗi thường gặp
-### Cào xước (scuffing)
-Vết xước theo chiều cao răng do màng dầu bị phá vỡ: quá tải, dầu loãng hơn yêu cầu, thiếu phụ gia cực áp, chạy rà không đúng.
-
-### Rỗ và vi rỗ
-Do mỏi bề mặt: tải lặp lại, độ nhớt không đủ, dầu không có khả năng chống vi rỗ, nước trong dầu.
+[[hinh:hu-hong-rang]]
 
 ### Quá nhiệt
 Quá đầy dầu, sai cấp độ nhớt, môi trường nóng, hộp số trục vít quá tải, quạt làm mát bẩn.
@@ -132,7 +126,9 @@ Quá đầy dầu, sai cấp độ nhớt, môi trường nóng, hộp số tr�
 Hộp số ngoài trời, nơi rửa máy: nước lọt qua phớt và nắp thông hơi, nhất là khi hộp số nguội đi sau ca làm việc. Dùng lọc thông hơi hút ẩm, kiểm tra phớt.
 
 ### Mòn bánh vít
-Đồng trong dầu tăng dần qua các lần phân tích; thường do tải nặng, dầu không phù hợp hoặc nhiệt độ cao.`,
+Đồng trong dầu tăng dần qua các lần phân tích; thường do tải nặng, dầu không phù hợp hoặc nhiệt độ cao.
+
+[[ghi-nho]] Đúng mức dầu, đúng cấp độ nhớt và đúng loại phụ gia — đặc biệt với hộp số trục vít có bánh vít bằng đồng.`,
       quiz: [
         {
           question: "Hộp số trục vít có bánh vít bằng đồng thanh cần lưu ý gì khi chọn dầu?",
@@ -177,6 +173,9 @@ Hộp số ngoài trời, nơi rửa máy: nước lọt qua phớt và nắp th
 
 ## Các loại máy nén và vai trò của dầu
 - Máy nén trục vít ngâm dầu (phổ biến nhất trong nhà máy): dầu được phun vào buồng nén để bôi trơn ổ và rô-to, làm kín khe hở giữa các rô-to và hấp thụ nhiệt nén, sau đó được tách khỏi khí nén ở bình tách dầu và đi qua két làm mát.
+
+[[hinh:may-nen-truc-vit]]
+
 - Máy nén piston: dầu bôi trơn xi-lanh, van và cơ cấu tay quay. Cặn dầu bám ở van xả và đường ống xả nóng là nguyên nhân của nhiều vụ cháy, nổ máy nén.
 - Máy nén ly tâm: dầu chỉ bôi trơn ổ và hộp số tăng tốc, không tiếp xúc khí nén — thường dùng dầu loại tuabin.
 
@@ -188,6 +187,9 @@ Hộp số ngoài trời, nơi rửa máy: nước lọt qua phớt và nắp th
 
 ## Theo dõi
 - Nhiệt độ khí và dầu sau cấp nén theo khuyến cáo của hãng. Quá nóng làm dầu oxy hóa nhanh, tạo vecni. Quá mát cũng có hại: hơi nước trong khí nén ngưng tụ trong dầu, gây nhũ hóa và gỉ — dễ xảy ra ở Việt Nam vì độ ẩm cao, nhất là máy chạy non tải.
+
+[[hinh:nhiet-do-may-nen]]
+
 - Mức dầu; lượng dầu hao hụt theo khí nén (bình tách dầu bị hỏng hoặc quá đầy dầu).
 - Chênh áp lọc dầu, lọc tách dầu.
 - Phân tích dầu: độ nhớt, trị số axit (TAN), nước, cặn oxy hóa — để quyết định thay dầu đúng lúc.
@@ -203,7 +205,9 @@ Máy chạy quá mát, chạy non tải nhiều, phòng máy ẩm nóng. Kiểm 
 Lọc tách dầu hỏng, đường hồi dầu tắc, mức dầu quá cao hoặc dầu tạo bọt.
 
 ### Cặn carbon ở máy nén piston
-Nhiệt độ xả cao, dầu sai loại hoặc quá nhiều dầu ở xi-lanh. Vệ sinh van, đường ống xả định kỳ — đây là vấn đề an toàn.`,
+Nhiệt độ xả cao, dầu sai loại hoặc quá nhiều dầu ở xi-lanh. Vệ sinh van, đường ống xả định kỳ — đây là vấn đề an toàn.
+
+[[ghi-nho]] Chỉ dùng dầu máy nén khí chuyên dùng. Máy chạy quá nóng hay quá mát đều làm dầu nhanh hỏng.`,
       quiz: [
         {
           question: "Vì sao không nên dùng dầu động cơ cho máy nén khí?",
@@ -254,9 +258,8 @@ Nhiệt độ xả cao, dầu sai loại hoặc quá nhiều dầu ở xi-lanh. 
 
 ## Máy phát điện dự phòng
 Máy phát ít chạy vẫn cần được chăm sóc:
-- Dầu vẫn lão hóa theo thời gian và hơi ẩm ngưng tụ dù máy ít chạy. Nhiều nhà sản xuất khuyến cáo thay dầu ít nhất mỗi năm một lần, kể cả khi chưa đủ số giờ chạy.
-- Chạy thử định kỳ đủ lâu và có tải để động cơ đạt nhiệt độ làm việc; chạy không tải ngắn hạn làm nhiên liệu và hơi nước tích tụ trong dầu.
-- Kiểm tra mức dầu, nước làm mát và ắc quy trước mỗi lần chạy thử.
+
+[[hinh:may-phat-du-phong]]
 
 ## Theo dõi
 - Mức dầu hằng ngày; lượng dầu châm thêm (hao dầu tăng là dấu hiệu mòn xéc-măng, xi-lanh hoặc rò rỉ).
@@ -265,20 +268,12 @@ Máy phát ít chạy vẫn cần được chăm sóc:
 - Phân tích dầu: độ nhớt, nhiên liệu lẫn vào, muội than, TBN, nước làm mát (glycol, natri, kali), kim loại mài mòn (sắt, crom, nhôm, chì, đồng), silic (bụi).
 
 ## Lỗi thường gặp
-### Lẫn nhiên liệu
-Độ nhớt và điểm chớp cháy giảm. Do kim phun hỏng, chạy không tải lâu, khởi động nhiều lần không nổ.
-
-### Lẫn nước làm mát
-Dầu như sữa, natri – kali – bo tăng. Do gioăng nắp máy, két làm mát dầu, ống lót xi-lanh bị thủng. Phải dừng máy và sửa ngay.
-
-### Bụi lọt vào ("hít bụi")
-Silic, sắt, crom, nhôm cùng tăng. Kiểm tra lọc gió, đường ống nạp, kẹp ống.
-
-### Dầu đặc lên vì muội than
-Đốt cháy không tốt, hệ thống tuần hoàn khí thải (EGR), kim phun, chạy quá chu kỳ thay dầu.
+[[hinh:dau-hieu-diesel]]
 
 ### Dùng sai dầu
-Dầu xe con cho động cơ diesel tải nặng, hoặc dầu tro cao cho động cơ có DPF.`,
+Dầu xe con cho động cơ diesel tải nặng, hoặc dầu tro cao cho động cơ có DPF.
+
+[[ghi-nho]] Máy phát ít chạy vẫn cần thay dầu định kỳ; lọc gió sạch là lá chắn đầu tiên chống mòn động cơ.`,
       quiz: [
         {
           question: "Máy phát điện dự phòng một năm chỉ chạy 30 giờ. Về thay dầu, khuyến cáo phổ biến là?",
@@ -346,7 +341,9 @@ Nhiều bơm và quạt lớn có ổ lăn ngâm trong bể dầu nhỏ ở gố
 - Khớp nối răng cần mỡ chuyên dùng cho khớp nối; khớp nối đàn hồi không cần bôi trơn.
 
 ## Theo dõi
-Với số lượng thiết bị lớn, nên đi tuyến kiểm tra định kỳ: nhìn mức dầu và màu dầu qua kính thăm, đo nhiệt độ gối đỡ, nghe tiếng ổ, đo rung với thiết bị quan trọng — ghi lại để thấy xu hướng.`,
+Với số lượng thiết bị lớn, nên đi tuyến kiểm tra định kỳ: nhìn mức dầu và màu dầu qua kính thăm, đo nhiệt độ gối đỡ, nghe tiếng ổ, đo rung với thiết bị quan trọng — ghi lại để thấy xu hướng.
+
+[[ghi-nho]] Nhóm thiết bị nhiều nhất cũng là nơi lỗi bôi trơn nhiều nhất — đi tuyến kiểm tra đều đặn và ghi lại.`,
       quiz: [
         {
           question: "Mức dầu đúng trong gối đỡ ổ lăn bôi trơn bằng bể dầu (khi máy dừng) thường là?",
@@ -389,38 +386,12 @@ Với số lượng thiết bị lớn, nên đi tuyến kiểm tra định kỳ
       minutes: 10,
       body: `Bôi trơn tốt không đến từ một loại dầu tốt mà từ một hệ thống: ai làm, làm gì, ở đâu, khi nào, bằng gì, và kiểm tra lại ra sao. Bài này tổng hợp các khóa trong Học viện thành một chương trình áp dụng được.
 
-## Bước 1: Khảo sát thiết bị
-Lập danh sách toàn bộ máy và điểm bôi trơn. Với mỗi điểm ghi: loại dầu hoặc mỡ đang dùng, yêu cầu của nhà sản xuất, lượng, chu kỳ, phương pháp (châm tay, súng mỡ, bể dầu, hệ thống tập trung) và tình trạng (rò rỉ, thông hơi, có lọc hay không).
+## Chín bước xây dựng chương trình
+[[hinh:chuong-trinh-9-buoc]]
 
-## Bước 2: Phân loại mức độ quan trọng
-Xếp hạng thiết bị theo hậu quả khi hỏng: dừng cả dây chuyền, ảnh hưởng an toàn, chi phí sửa chữa lớn. Thiết bị quan trọng được ưu tiên về kiểm soát nhiễm bẩn và phân tích dầu.
+Bắt đầu nhỏ: chọn một khu vực hoặc vài thiết bị quan trọng, làm đủ các bước, đo kết quả rồi mở rộng.
 
-## Bước 3: Chuẩn hóa sản phẩm
-Rà soát và giảm số loại dầu mỡ đang dùng — nhiều nhà máy dùng nhiều sản phẩm khác nhau cho cùng một ứng dụng. Mỗi sản phẩm còn lại phải đáp ứng yêu cầu của mọi thiết bị dùng nó.
-
-## Bước 4: Lịch và tuyến bôi trơn
-Gom các điểm bôi trơn thành tuyến đi theo khu vực và chu kỳ (hằng ngày, hằng tuần, hằng tháng…). Mỗi tuyến có danh sách điểm, sản phẩm, lượng và người phụ trách.
-
-## Bước 5: Nhận biết và dụng cụ
-Một mã nhận biết cho mỗi sản phẩm, dán từ kho đến điểm bôi trơn; dụng cụ châm dầu và súng mỡ riêng cho từng loại — xem khóa Bảo quản và quản lý dầu nhớt.
-
-## Bước 6: Kiểm soát nhiễm bẩn
-Lọc thông hơi, lọc khi châm, châm kín qua khớp nối nhanh, giữ phớt tốt — ưu tiên thiết bị quan trọng.
-
-## Bước 7: Theo dõi tình trạng
-Phân tích dầu định kỳ cho thiết bị quan trọng; kết hợp đo nhiệt độ, rung, siêu âm. Chuyển dần từ thay dầu theo lịch cố định sang thay theo tình trạng.
-
-## Bước 8: Ghi chép và chỉ số
-Ghi lại mọi việc bôi trơn đã làm. Một vài chỉ số đơn giản để theo dõi chương trình:
-- Tỷ lệ hoàn thành lịch bôi trơn đúng hạn.
-- Số lần dừng máy có nguyên nhân liên quan đến bôi trơn.
-- Lượng dầu châm thêm theo từng máy (phát hiện rò rỉ).
-- Kết quả phân tích dầu nằm trong mức bình thường.
-
-## Bước 9: Đào tạo và cải tiến
-Người làm bôi trơn cần hiểu vì sao phải làm như vậy — các khóa trong Học viện này là điểm khởi đầu. Mỗi lần hỏng hóc liên quan đến bôi trơn, tìm nguyên nhân gốc và sửa quy trình, không chỉ thay chi tiết.
-
-Bắt đầu nhỏ: chọn một khu vực hoặc vài thiết bị quan trọng, làm đủ các bước, đo kết quả rồi mở rộng.`,
+[[ghi-nho]] Bắt đầu nhỏ với vài thiết bị quan trọng, làm đủ các bước, đo kết quả rồi mới mở rộng.`,
       quiz: [
         {
           question: "Bước đầu tiên khi xây dựng chương trình bôi trơn là?",
