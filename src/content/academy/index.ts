@@ -4,27 +4,20 @@ import { nhiemBanVaPhanTichDau } from "./nhiem-ban-va-phan-tich-dau";
 import { moBoiTron } from "./mo-boi-tron";
 import { baoQuanDauNhot } from "./bao-quan-dau-nhot";
 import { kinhDoanhDauNhon } from "./kinh-doanh-dau-nhon";
+import { boiTronTheoThietBi } from "./boi-tron-theo-thiet-bi";
 
 export type { Course, Lesson, QuizQuestion } from "./types";
 
-// Planned courses: announced on the academy page, lessons to be written and
-// reviewed one course at a time.
-const planned: Course[] = [
-  {
-    slug: "boi-tron-theo-thiet-bi",
-    title: "Bôi trơn theo thiết bị",
-    summary: "Hệ thủy lực, hộp số công nghiệp, máy nén khí và động cơ diesel: chọn dầu, theo dõi và các lỗi thường gặp.",
-    audience: "Kỹ sư bảo trì, kỹ thuật viên",
-    status: "planned",
-    lessons: [],
-  },
-];
+// Planned courses are announced on the academy page before their lessons
+// exist: { slug, title, summary, audience, status: "planned", lessons: [] }.
+const planned: Course[] = [];
 
 export const COURSES: Course[] = [
   nenTangBoiTron,
   moBoiTron,
   baoQuanDauNhot,
   nhiemBanVaPhanTichDau,
+  boiTronTheoThietBi,
   kinhDoanhDauNhon,
   ...planned,
 ];

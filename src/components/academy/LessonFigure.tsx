@@ -146,6 +146,44 @@ export function LessonFigure({ name }: { name: string }) {
           </figcaption>
         </figure>
       );
+    case "muc-dau-o-lan": {
+      // End view of a ball bearing in an oil-bath housing; the static oil level
+      // sits at the centre of the lowest ball.
+      const cx = 190;
+      const cy = 118;
+      const level = cy + 57;
+      return (
+        <figure className="my-4 rounded-lg border border-slate-200 bg-white p-4">
+          <div className="overflow-x-auto">
+            <svg viewBox="0 0 580 260" className="h-auto w-full min-w-[480px]" role="img" aria-label="Mức dầu đúng trong gối đỡ ổ lăn bôi trơn bằng bể dầu">
+              <rect x="80" y="18" width="220" height="214" rx="10" fill="#f1f5f9" stroke="#475569" strokeWidth="2" />
+              <rect x="82" y={level} width="216" height={230 - level} fill="#f59e0b" fillOpacity="0.45" />
+              <circle cx={cx} cy={cy} r="80" fill="#94a3b8" fillOpacity="0.55" stroke="#475569" strokeWidth="2" />
+              <circle cx={cx} cy={cy} r="69" fill="#f8fafc" fillOpacity="0.6" stroke="#475569" />
+              {Array.from({ length: 10 }, (_, i) => {
+                const a = Math.PI / 2 + (i * 2 * Math.PI) / 10;
+                return <circle key={i} cx={cx + 57 * Math.cos(a)} cy={cy + 57 * Math.sin(a)} r="11" fill="#475569" />;
+              })}
+              <circle cx={cx} cy={cy} r="45" fill="#94a3b8" stroke="#475569" />
+              <circle cx={cx} cy={cy} r="32" fill="#e2e8f0" stroke="#475569" />
+              <text x={cx} y={cy + 5} fontSize="12" textAnchor="middle" fill="#334155">trục</text>
+              <line x1="82" y1={level} x2="380" y2={level} stroke="#b45309" strokeWidth="2" strokeDasharray="6 4" />
+              <rect x="318" y="130" width="22" height="90" rx="6" fill="#f8fafc" stroke="#475569" strokeWidth="2" />
+              <rect x="320" y={level} width="18" height={218 - level} fill="#f59e0b" fillOpacity="0.6" />
+              <line x1="300" y1="210" x2="318" y2="210" stroke="#475569" strokeWidth="2" />
+              <text x="336" y="250" fontSize="12" textAnchor="middle" fill="#334155">kính thăm dầu</text>
+              <text x="388" y={level - 6} fontSize="13" fill="#92400e" fontWeight="bold">Mức đúng khi máy dừng:</text>
+              <text x="388" y={level + 12} fontSize="13" fill="#92400e">ngang tâm viên bi thấp nhất</text>
+              <text x="388" y="60" fontSize="12" fill="#b91c1c">Cao hơn: dầu bị khuấy, nóng</text>
+              <text x="388" y="232" fontSize="12" fill="#b91c1c">Thấp hơn: thiếu dầu</text>
+            </svg>
+          </div>
+          <figcaption className="mt-2 text-xs text-slate-500">
+            Gối đỡ ổ lăn bôi trơn bằng bể dầu, nhìn dọc trục. Mức dầu đo khi máy dừng; luôn ưu tiên mức do nhà sản xuất thiết bị quy định (sơ đồ minh họa).
+          </figcaption>
+        </figure>
+      );
+    }
     default:
       return null;
   }
