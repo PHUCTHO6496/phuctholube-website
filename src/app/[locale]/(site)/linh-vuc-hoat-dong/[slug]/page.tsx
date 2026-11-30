@@ -9,6 +9,9 @@ import { ProductCard } from "@/components/site/ProductCard";
 import { localized } from "@/lib/localized";
 import { localeAlternates } from "@/lib/seo";
 import { productCardSelect, localizeProductCard } from "@/lib/product-card-data";
+import { industryImage } from "@/lib/site-images";
+import { CoverBanner } from "@/components/site/CoverBanner";
+import { industryIcon } from "@/components/site/IndustryCard";
 
 const getIndustry = unstable_cache(
   async (slug: string) =>
@@ -21,6 +24,7 @@ const getIndustry = unstable_cache(
         description: true,
         descriptionEn: true,
         descriptionZh: true,
+        image: true,
       },
     }),
   ["industry-detail"],
@@ -97,12 +101,12 @@ export default async function IndustryDetailPage({
         <span className="text-slate-700">{name}</span>
       </nav>
 
-      <h1 className="mt-4 text-3xl font-extrabold text-slate-900">{name}</h1>
-      {description && (
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
-          {description}
-        </p>
-      )}
+      <CoverBanner
+        title={name}
+        description={description}
+        image={industryImage(slug, industry.image)}
+        icon={industryIcon(slug)}
+      />
 
       <p className="mt-6 text-sm text-slate-500">
         {products.length > 0

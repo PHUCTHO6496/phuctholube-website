@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { localeAlternates } from "@/lib/seo";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
@@ -7,6 +8,7 @@ import { getSiteSettings } from "@/lib/settings";
 import { formatPhoneDisplay } from "@/lib/format";
 import { localizedHours } from "@/lib/localized";
 import { ContactForm } from "@/components/site/ContactForm";
+import { PHOTOS } from "@/lib/site-images";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [t, locale] = await Promise.all([getTranslations("contact"), getLocale()]);
@@ -18,10 +20,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ContactPage() {
-  const [settings, t, tFooter, locale] = await Promise.all([
+  const [settings, t, tFooter, tPhoto, locale] = await Promise.all([
     getSiteSettings(),
     getTranslations("contact"),
     getTranslations("footer"),
+    getTranslations("photos"),
     getLocale(),
   ]);
   const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(
@@ -52,6 +55,16 @@ export default async function ContactPage() {
         </div>
 
         <div>
+          <div className="relative mb-6 aspect-[16/9] overflow-hidden rounded-xl">
+            <Image
+              src={PHOTOS.team}
+              alt={tPhoto("team")}
+              fill
+              priority
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              className="object-cover"
+            />
+          </div>
           <h2 className="text-lg font-bold text-slate-900">{t("contactInfo")}</h2>
           <ul className="mt-4 space-y-4 text-sm">
             <li className="flex gap-3">

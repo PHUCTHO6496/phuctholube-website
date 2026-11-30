@@ -9,12 +9,13 @@ import { ProductCard } from "@/components/site/ProductCard";
 import { ProductFilterBar } from "@/components/site/ProductFilterBar";
 import { productCardSelect, localizeProductCard } from "@/lib/product-card-data";
 import { localized } from "@/lib/localized";
+import { CategoryTiles } from "@/components/site/CategoryTiles";
 
 const getCategoriesList = unstable_cache(
   async () =>
     prisma.productCategory.findMany({
       orderBy: { sortOrder: "asc" },
-      select: { name: true, nameEn: true, nameZh: true, slug: true },
+      select: { name: true, nameEn: true, nameZh: true, slug: true, image: true },
     }),
   ["products-page-categories"],
   { tags: ["categories"], revalidate: 300 }
@@ -109,17 +110,14 @@ export default async function ProductsPage({
         ))}
       </div>
 
-      <div className="mt-4 flex flex-wrap gap-2">
-        {categories.map((c) => (
-          <Link
-            key={c.slug}
-            href={`/san-pham/danh-muc/${c.slug}`}
-            className="rounded-full border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-blue-900 hover:text-blue-900"
-          >
-            {localized(locale, c.name, c.nameEn, c.nameZh)}
-          </Link>
-        ))}
-      </div>
+      <CategoryTiles
+        title={t("browseCategories")}
+        categories={categories.map((c) => ({
+          slug: c.slug,
+          label: localized(locale, c.name, c.nameEn, c.nameZh),
+          image: c.image,
+        }))}
+      />
 
       <div className="mt-6">
         <ProductFilterBar

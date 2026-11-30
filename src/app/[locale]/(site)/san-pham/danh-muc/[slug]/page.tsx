@@ -3,12 +3,14 @@ import { unstable_cache } from "next/cache";
 import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Droplets } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { ProductCard } from "@/components/site/ProductCard";
 import { localized } from "@/lib/localized";
 import { localeAlternates } from "@/lib/seo";
 import { productCardSelect, localizeProductCard } from "@/lib/product-card-data";
+import { categoryImage } from "@/lib/site-images";
+import { CoverBanner } from "@/components/site/CoverBanner";
 
 const getCategory = unstable_cache(
   async (slug: string) =>
@@ -22,6 +24,7 @@ const getCategory = unstable_cache(
         description: true,
         descriptionEn: true,
         descriptionZh: true,
+        image: true,
       },
     }),
   ["category-detail"],
@@ -101,12 +104,12 @@ export default async function ProductCategoryPage({
         <span className="text-slate-700">{name}</span>
       </nav>
 
-      <h1 className="mt-4 text-3xl font-extrabold text-slate-900">{name}</h1>
-      {description && (
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
-          {description}
-        </p>
-      )}
+      <CoverBanner
+        title={name}
+        description={description}
+        image={categoryImage(slug, category.image)}
+        icon={Droplets}
+      />
 
       <p className="mt-6 text-sm text-slate-500">
         {t("showingCount", { count: products.length })}

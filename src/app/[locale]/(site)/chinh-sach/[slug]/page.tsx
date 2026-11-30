@@ -8,6 +8,7 @@ import { getSiteSettings } from "@/lib/settings";
 import { POLICIES, getPolicy, policyTitle, type Policy, type PolicyTranslation } from "@/lib/policies";
 import { POLICIES_EN } from "@/lib/policies-en";
 import { POLICIES_ZH } from "@/lib/policies-zh";
+import { DeliveryHighlights } from "@/components/site/DeliveryHighlights";
 
 const TRANSLATIONS: Record<string, Record<string, PolicyTranslation>> = {
   en: POLICIES_EN,
@@ -146,6 +147,7 @@ export default async function PolicyPage({
           <Text>{content.intro}</Text>
         </p>
       )}
+      {policy.slug === "giao-hang" && <DeliveryHighlights />}
 
       <div className="mt-8 space-y-8">
         {content.sections.map((section) => (

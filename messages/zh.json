@@ -57,7 +57,8 @@
     "metaDescription": "福寿工业润滑油完整产品目录：Shell、Mobil、Total 和 Castrol 的液压油、发动机油、齿轮油和润滑脂。",
     "description": "适用于各行各业的优质工业润滑油。100% 正品 Shell、Mobil、Total 和 Castrol 产品，经严格检验并规范储存。",
     "showingCount": "共 {count} 个产品",
-    "noResults": "未找到匹配的产品，请尝试其他关键词或筛选条件。"
+    "noResults": "未找到匹配的产品，请尝试其他关键词或筛选条件。",
+    "browseCategories": "按产品类型浏览"
   },
   "categoryPage": {
     "breadcrumbProducts": "产品",
@@ -243,7 +244,6 @@
     "genuineBrands": "正品品牌",
     "shellPartnerTitle": "Shell 润滑油分销合作伙伴",
     "shellPartnerBody": "{name}是 C.L 市场开发服务股份公司（C.L Market Development Services JSC）分销网络中的区域分销合作伙伴；C.L 是 Shell 越南为 B2B 工业领域指定的总分销商。根据 C.L 的确认函，自 2026 年 6 月 23 日起，{name}获委任为企业客户提供 Shell 润滑油的开发、咨询、报价、供货和支持服务。",
-    "shellPartnerArea": "服务区域：Vung Tau、Tam Thang、Rach Dua、Phuoc Thang、Ba Ria、Long Huong 和 Tam Long 坊；Long Son、Long Dien、Long Hai、Dat Do、Phuoc Hai、Xuyen Moc、Ho Tram、Binh Chau、Hoa Hiep、Hoa Hoi 和 Bau Lam 社；以及 Con Dao 特区（胡志明市）。对于 Mobil、Total 和 Castrol，{name}供应正品。",
     "companyInfoTitle": "公司信息",
     "legalNameLabel": "法定名称",
     "taxCodeLabel": "税号",
@@ -259,7 +259,63 @@
       { "title": "快速配送", "description": "头顿–巴地地区送货上门，可发货至其他省份" }
     ],
     "industriesTitle": "服务行业",
-    "industriesSubtitle": "与众多行业的企业合作"
+    "industriesSubtitle": "与众多行业的企业合作",
+    "shellChain": [
+      {
+        "title": "Shell 越南",
+        "note": "为 B2B 工业领域指定总分销商"
+      },
+      {
+        "title": "C.L",
+        "note": "总分销商（Master Distributor）"
+      },
+      {
+        "title": "{name}",
+        "note": "自 2026 年 6 月 23 日起担任区域分销合作伙伴"
+      },
+      {
+        "title": "企业客户",
+        "note": "咨询、报价、供货与支持"
+      }
+    ],
+    "shellAreaTitle": "服务区域（胡志明市）",
+    "shellAreaGroups": [
+      {
+        "label": "坊",
+        "places": [
+          "Vung Tau",
+          "Tam Thang",
+          "Rach Dua",
+          "Phuoc Thang",
+          "Ba Ria",
+          "Long Huong",
+          "Tam Long"
+        ]
+      },
+      {
+        "label": "社",
+        "places": [
+          "Long Son",
+          "Long Dien",
+          "Long Hai",
+          "Dat Do",
+          "Phuoc Hai",
+          "Xuyen Moc",
+          "Ho Tram",
+          "Binh Chau",
+          "Hoa Hiep",
+          "Hoa Hoi",
+          "Bau Lam"
+        ]
+      },
+      {
+        "label": "特区",
+        "places": [
+          "Con Dao"
+        ]
+      }
+    ],
+    "shellOtherBrands": "对于 Mobil、Total 和 Castrol，{name}供应正品。"
   },
   "services": {
     "metaTitle": "服务",
@@ -321,7 +377,30 @@
       "快速配送——头顿–巴地送货上门，可发货至其他省份",
       "营业时间内技术支持——解答产品和应用问题"
     ],
-    "contactCta": "联系我们"
+    "contactCta": "联系我们",
+    "maintenanceVisual": [
+      "油样采集与分析",
+      "换油与加脂计划",
+      "设备状态跟踪"
+    ],
+    "documentsVisual": [
+      {
+        "code": "TDS",
+        "label": "技术数据"
+      },
+      {
+        "code": "MSDS",
+        "label": "化学品安全"
+      },
+      {
+        "code": "CO",
+        "label": "原产地证明"
+      },
+      {
+        "code": "COA",
+        "label": "批次分析"
+      }
+    ]
   },
   "contact": {
     "metaTitle": "联系我们",
@@ -638,5 +717,36 @@
       "error": "保存失败，请重试。",
       "adminNote": "管理员无法保存结果——请使用客户账户登录试用。"
     }
+  },
+  "photos": {
+    "warehouse": "福寿在头顿的润滑油桶仓库",
+    "bucketStore": "福寿仓库内码放的润滑油小桶",
+    "truckLoading": "将润滑油桶装车，准备送往客户",
+    "technician": "技术人员在客户油库检查油桶",
+    "constructionSite": "送达客户工地的润滑油桶",
+    "team": "福寿团队在头顿办公室前",
+    "deliveryVan": "小型货车为客户运送油桶和小桶",
+    "portSite": "客户作业现场的润滑油桶"
+  },
+  "deliveryHighlights": {
+    "title": "要点速览",
+    "items": [
+      {
+        "title": "1 桶起免费送货",
+        "text": "头顿–巴地地区，订购 1 桶（209 升）及以上"
+      },
+      {
+        "title": "6 桶起免费送往外省",
+        "text": "其他省市，订购 6 桶及以上"
+      },
+      {
+        "title": "1–2 个工作日送达",
+        "text": "现货商品，在直接配送范围内，自订单确认起计算"
+      },
+      {
+        "title": "请准备卸货",
+        "text": "一桶 209 升的润滑油重约 180–200 公斤"
+      }
+    ]
   }
 }

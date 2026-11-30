@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { unstable_cache } from "next/cache";
-import { Link } from "@/i18n/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { localeAlternates } from "@/lib/seo";
-import { ArrowRight } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { localized } from "@/lib/localized";
+import { IndustryCard } from "@/components/site/IndustryCard";
 
 const getIndustriesWithCounts = unstable_cache(
   async () =>
@@ -19,6 +18,7 @@ const getIndustriesWithCounts = unstable_cache(
         description: true,
         descriptionEn: true,
         descriptionZh: true,
+        image: true,
         _count: { select: { products: true } },
       },
     }),
@@ -62,24 +62,14 @@ export default async function IndustriesPage() {
 
       <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {industries.map((ind) => (
-          <Link
+          <IndustryCard
             key={ind.slug}
-            href={`/linh-vuc-hoat-dong/${ind.slug}`}
-            className="group rounded-xl border border-slate-200 p-6 transition-shadow hover:shadow-lg"
-          >
-            <h3 className="text-lg font-bold text-slate-900 group-hover:text-blue-900">
-              {localized(locale, ind.name, ind.nameEn, ind.nameZh)}
-            </h3>
-            {ind.description && (
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                {localized(locale, ind.description, ind.descriptionEn, ind.descriptionZh)}
-              </p>
-            )}
-            <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-blue-900">
-              {t("viewDetail")}
-              <ArrowRight className="h-4 w-4" />
-            </span>
-          </Link>
+            slug={ind.slug}
+            image={ind.image}
+            name={localized(locale, ind.name, ind.nameEn, ind.nameZh)}
+            description={localized(locale, ind.description, ind.descriptionEn, ind.descriptionZh)}
+            cta={t("viewDetail")}
+          />
         ))}
       </div>
 

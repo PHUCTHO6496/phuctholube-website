@@ -57,7 +57,8 @@
     "metaDescription": "The full Phuc Tho catalog of industrial lubricants: hydraulic oils, engine oils, gear oils, and greases from Shell, Mobil, Total, and Castrol.",
     "description": "High-quality industrial lubricants for every industry. 100% genuine Shell, Mobil, Total, and Castrol products, inspected and stored to strict standards.",
     "showingCount": "Showing {count} products",
-    "noResults": "No matching products found. Please try a different keyword or filter."
+    "noResults": "No matching products found. Please try a different keyword or filter.",
+    "browseCategories": "Browse by product type"
   },
   "categoryPage": {
     "breadcrumbProducts": "Products",
@@ -243,7 +244,6 @@
     "genuineBrands": "Genuine brands",
     "shellPartnerTitle": "Shell lubricants distribution partner",
     "shellPartnerBody": "{name} is a regional distribution partner within the network of C.L Market Development Services JSC, the master distributor appointed by Shell Vietnam for the B2B industrial segment. Under C.L's letter of confirmation, {name} has been appointed to reach, advise, quote, supply and support business customers for Shell lubricants since 23 June 2026.",
-    "shellPartnerArea": "Service area: Vung Tau, Tam Thang, Rach Dua, Phuoc Thang, Ba Ria, Long Huong and Tam Long wards; Long Son, Long Dien, Long Hai, Dat Do, Phuoc Hai, Xuyen Moc, Ho Tram, Binh Chau, Hoa Hiep, Hoa Hoi and Bau Lam communes; and Con Dao special zone (Ho Chi Minh City). For Mobil, Total and Castrol, {name} supplies genuine products.",
     "companyInfoTitle": "Company information",
     "legalNameLabel": "Legal name",
     "taxCodeLabel": "Tax ID",
@@ -259,7 +259,63 @@
       { "title": "Fast Delivery", "description": "Door-to-door in Vung Tau – Ba Ria, shipping to other provinces" }
     ],
     "industriesTitle": "Industries We Serve",
-    "industriesSubtitle": "Partnering with businesses across many industries"
+    "industriesSubtitle": "Partnering with businesses across many industries",
+    "shellChain": [
+      {
+        "title": "Shell Vietnam",
+        "note": "Appoints the master distributor for the B2B industrial segment"
+      },
+      {
+        "title": "C.L",
+        "note": "Master distributor"
+      },
+      {
+        "title": "{name}",
+        "note": "Regional distribution partner since 23 June 2026"
+      },
+      {
+        "title": "Business customers",
+        "note": "Advice, quotations, supply and support"
+      }
+    ],
+    "shellAreaTitle": "Service area (Ho Chi Minh City)",
+    "shellAreaGroups": [
+      {
+        "label": "Wards",
+        "places": [
+          "Vung Tau",
+          "Tam Thang",
+          "Rach Dua",
+          "Phuoc Thang",
+          "Ba Ria",
+          "Long Huong",
+          "Tam Long"
+        ]
+      },
+      {
+        "label": "Communes",
+        "places": [
+          "Long Son",
+          "Long Dien",
+          "Long Hai",
+          "Dat Do",
+          "Phuoc Hai",
+          "Xuyen Moc",
+          "Ho Tram",
+          "Binh Chau",
+          "Hoa Hiep",
+          "Hoa Hoi",
+          "Bau Lam"
+        ]
+      },
+      {
+        "label": "Special zone",
+        "places": [
+          "Con Dao"
+        ]
+      }
+    ],
+    "shellOtherBrands": "For Mobil, Total and Castrol, {name} supplies genuine products."
   },
   "services": {
     "metaTitle": "Services",
@@ -321,7 +377,30 @@
       "Fast delivery — door-to-door in Vung Tau – Ba Ria, shipping to other provinces",
       "Technical support during business hours — answers on products and applications"
     ],
-    "contactCta": "Contact us"
+    "contactCta": "Contact us",
+    "maintenanceVisual": [
+      "Oil sampling and analysis",
+      "Oil-change and greasing schedule",
+      "Machine condition tracking"
+    ],
+    "documentsVisual": [
+      {
+        "code": "TDS",
+        "label": "Technical data"
+      },
+      {
+        "code": "MSDS",
+        "label": "Chemical safety"
+      },
+      {
+        "code": "CO",
+        "label": "Certificate of origin"
+      },
+      {
+        "code": "COA",
+        "label": "Batch analysis"
+      }
+    ]
   },
   "contact": {
     "metaTitle": "Contact",
@@ -638,5 +717,36 @@
       "error": "Could not save, please try again.",
       "adminNote": "Admins can't save results — sign in with a customer account to try it."
     }
+  },
+  "photos": {
+    "warehouse": "Phúc Thọ's oil drum warehouse in Vung Tau",
+    "bucketStore": "Pails of lubricants stacked in Phúc Thọ's store",
+    "truckLoading": "Loading oil drums onto a truck for a customer delivery",
+    "technician": "A technician checking oil drums in a customer's lube store",
+    "constructionSite": "Oil drums delivered to a customer's construction site",
+    "team": "The Phúc Thọ team outside the office in Vung Tau",
+    "deliveryVan": "A small truck delivering drums and pails to a customer",
+    "portSite": "Oil drums at a customer's worksite"
+  },
+  "deliveryHighlights": {
+    "title": "At a glance",
+    "items": [
+      {
+        "title": "Free delivery from 1 drum",
+        "text": "Vung Tau – Ba Ria area, orders of 1 drum (209 litres) or more"
+      },
+      {
+        "title": "Free to other provinces from 6 drums",
+        "text": "Other provinces and cities, orders of 6 drums or more"
+      },
+      {
+        "title": "Delivered in 1–2 working days",
+        "text": "Goods in stock, within our direct delivery area, after the order is confirmed"
+      },
+      {
+        "title": "Prepare for unloading",
+        "text": "A 209-litre drum weighs about 180–200 kg"
+      }
+    ]
   }
 }

@@ -1,20 +1,39 @@
 import type { Metadata } from "next";
 import { unstable_cache } from "next/cache";
-import { Link } from "@/i18n/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { localeAlternates } from "@/lib/seo";
-import { Target, Eye, Gem, HeartHandshake, Warehouse } from "lucide-react";
+import Image from "next/image";
+import {
+  ArrowDown,
+  ArrowRight,
+  Eye,
+  Gem,
+  HeartHandshake,
+  MapPin,
+  Settings2,
+  ShieldCheck,
+  Target,
+  Truck,
+  Users,
+  Warehouse,
+  Zap,
+} from "lucide-react";
 import { prisma } from "@/lib/db";
 import { BRANDS, SITE, localizedAddress, siteNames } from "@/lib/constants";
 import { localized } from "@/lib/localized";
+import { PHOTOS } from "@/lib/site-images";
+import { PageHero } from "@/components/site/PageHero";
+import { IndustryCard } from "@/components/site/IndustryCard";
 
 const MISSION_ICONS = [Target, Eye, Gem, HeartHandshake, Warehouse];
+// Same order as about.commitments in messages.
+const COMMITMENT_ICONS = [ShieldCheck, Settings2, Zap, Users, Warehouse, Truck];
 
 const getIndustriesList = unstable_cache(
   async () =>
     prisma.industry.findMany({
       orderBy: { sortOrder: "asc" },
-      select: { slug: true, name: true, nameEn: true, nameZh: true },
+      select: { slug: true, name: true, nameEn: true, nameZh: true, image: true },
     }),
   ["about-industries"],
   { tags: ["industries"], revalidate: 300 }
@@ -30,8 +49,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function AboutPage() {
-  const [t, locale] = await Promise.all([
+  const [t, tPhoto, locale] = await Promise.all([
     getTranslations("about"),
+    getTranslations("photos"),
     getLocale(),
   ]);
   const brand = siteNames(locale);
@@ -40,20 +60,18 @@ export default async function AboutPage() {
 
   const missionCards = t.raw("missionCards") as { title: string; description: string }[];
   const commitments = t.raw("commitments") as { title: string; description: string }[];
+  const shellChain = t.raw("shellChain") as { title: string; note: string }[];
+  const areaGroups = t.raw("shellAreaGroups") as { label: string; places: string[] }[];
 
   return (
     <div>
-      <section className="bg-gradient-to-br from-blue-950 via-blue-900 to-slate-900 text-white">
-        <div className="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 lg:px-8">
-          <p className="text-sm font-semibold uppercase tracking-widest text-amber-400">
-            {t("since", { foundedYear: SITE.foundedYear })}
-          </p>
-          <h1 className="mt-3 text-3xl font-extrabold sm:text-4xl">
-            {t("title", { fullName: brand.fullName })}
-          </h1>
-          <p className="mt-4 text-base leading-relaxed text-slate-300">{t("intro")}</p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow={t("since", { foundedYear: SITE.foundedYear })}
+        title={t("title", { fullName: brand.fullName })}
+        intro={t("intro")}
+        image={PHOTOS.team}
+        imageAlt={tPhoto("team")}
+      />
 
       <section className="bg-white">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
@@ -80,21 +98,34 @@ export default async function AboutPage() {
       </section>
 
       <section className="bg-slate-50">
-        <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-bold text-slate-900">{t("journeyTitle")}</h2>
-          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600">
-            {t("journeyDescription", { foundedYear: SITE.foundedYear, name: brand.name })}
-          </p>
-          <div className="mt-8 grid grid-cols-2 gap-6 sm:grid-cols-2 sm:max-w-md">
-            <div>
-              <div className="text-4xl font-extrabold text-blue-900">
-                {SITE.foundedYear}
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:px-8">
+          <div>
+            <h2 className="text-2xl font-bold text-slate-900">{t("journeyTitle")}</h2>
+            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600">
+              {t("journeyDescription", { foundedYear: SITE.foundedYear, name: brand.name })}
+            </p>
+            <div className="mt-8 grid max-w-md grid-cols-2 gap-6">
+              <div>
+                <div className="text-4xl font-extrabold text-blue-900">
+                  {SITE.foundedYear}
+                </div>
+                <p className="mt-1 text-sm text-slate-600">{t("yearFounded")}</p>
               </div>
-              <p className="mt-1 text-sm text-slate-600">{t("yearFounded")}</p>
+              <div>
+                <div className="text-4xl font-extrabold text-blue-900">{BRANDS.length}</div>
+                <p className="mt-1 text-sm text-slate-600">{t("genuineBrands")}</p>
+              </div>
             </div>
-            <div>
-              <div className="text-4xl font-extrabold text-blue-900">{BRANDS.length}</div>
-              <p className="mt-1 text-sm text-slate-600">{t("genuineBrands")}</p>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div className="relative col-span-2 aspect-[16/9] overflow-hidden rounded-xl">
+              <Image src={PHOTOS.warehouse} alt={tPhoto("warehouse")} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+            </div>
+            <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
+              <Image src={PHOTOS.bucketStore} alt={tPhoto("bucketStore")} fill sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover" />
+            </div>
+            <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
+              <Image src={PHOTOS.deliveryVan} alt={tPhoto("deliveryVan")} fill sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover" />
             </div>
           </div>
         </div>
@@ -108,8 +139,28 @@ export default async function AboutPage() {
             <p className="mt-3 text-sm leading-relaxed text-slate-600">
               {t("shellPartnerBody", { name: brand.name })}
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600">
-              {t("shellPartnerArea", { name: brand.name })}
+            <h3 className="mt-6 flex items-center gap-2 text-sm font-bold text-slate-900">
+              <MapPin className="h-4 w-4 text-amber-500" aria-hidden />
+              {t("shellAreaTitle")}
+            </h3>
+            <div className="mt-3 space-y-3">
+              {areaGroups.map((g) => (
+                <div key={g.label} className="flex flex-col gap-2 sm:flex-row sm:items-start">
+                  <span className="w-20 shrink-0 pt-1 text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    {g.label}
+                  </span>
+                  <ul className="flex flex-wrap gap-1.5">
+                    {g.places.map((place) => (
+                      <li key={place} className="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-900">
+                        {place}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <p className="mt-4 text-sm leading-relaxed text-slate-600">
+              {t("shellOtherBrands", { name: brand.name })}
             </p>
           </div>
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-6 lg:col-span-2">
@@ -129,6 +180,33 @@ export default async function AboutPage() {
               </div>
             </dl>
           </div>
+          <ol className="grid grid-cols-1 gap-2 lg:col-span-5 lg:grid-cols-4 lg:gap-0">
+            {shellChain.map((step, i) => {
+              const own = i === 2;
+              return (
+                <li key={step.title} className="flex flex-col items-center lg:flex-row lg:items-stretch">
+                  <div
+                    className={`w-full flex-1 rounded-xl px-4 py-3 text-center ${
+                      own ? "bg-blue-900 text-white shadow-md" : "border border-slate-200 bg-white"
+                    }`}
+                  >
+                    <p className={`text-sm font-bold ${own ? "text-white" : "text-slate-900"}`}>
+                      {step.title.replace("{name}", brand.name)}
+                    </p>
+                    <p className={`mt-1 text-xs leading-snug ${own ? "text-blue-100" : "text-slate-500"}`}>
+                      {step.note}
+                    </p>
+                  </div>
+                  {i < shellChain.length - 1 && (
+                    <>
+                      <ArrowDown className="my-1 h-4 w-4 text-amber-500 lg:hidden" aria-hidden />
+                      <ArrowRight className="mx-1 hidden h-4 w-4 shrink-0 self-center text-amber-500 lg:block" aria-hidden />
+                    </>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
         </div>
       </section>
 
@@ -139,14 +217,20 @@ export default async function AboutPage() {
           </h2>
           <p className="mt-2 text-sm text-slate-600">{t("commitmentSubtitle")}</p>
           <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {commitments.map((c) => (
-              <div key={c.title} className="rounded-xl bg-slate-50 p-6">
-                <h3 className="text-base font-bold text-slate-900">{c.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  {c.description}
-                </p>
-              </div>
-            ))}
+            {commitments.map((c, i) => {
+              const Icon = COMMITMENT_ICONS[i] ?? ShieldCheck;
+              return (
+                <div key={c.title} className="flex gap-4 rounded-xl bg-slate-50 p-6">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-amber-100">
+                    <Icon className="h-5 w-5 text-amber-600" aria-hidden />
+                  </span>
+                  <div>
+                    <h3 className="text-base font-bold text-slate-900">{c.title}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-slate-600">{c.description}</p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -157,15 +241,15 @@ export default async function AboutPage() {
             <h2 className="text-2xl font-bold text-slate-900">{t("industriesTitle")}</h2>
             <p className="mt-2 text-sm text-slate-600">{t("industriesSubtitle")}</p>
           </div>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
             {industries.map((ind) => (
-              <Link
+              <IndustryCard
                 key={ind.slug}
-                href={`/linh-vuc-hoat-dong/${ind.slug}`}
-                className="rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:border-blue-900 hover:text-blue-900"
-              >
-                {localized(locale, ind.name, ind.nameEn, ind.nameZh)}
-              </Link>
+                compact
+                slug={ind.slug}
+                image={ind.image}
+                name={localized(locale, ind.name, ind.nameEn, ind.nameZh)}
+              />
             ))}
           </div>
         </div>

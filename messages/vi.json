@@ -57,7 +57,8 @@
     "metaDescription": "Danh mục đầy đủ các sản phẩm dầu nhớt công nghiệp Phúc Thọ: dầu thủy lực, dầu động cơ, dầu bánh răng, mỡ bôi trơn chính hãng Shell, Mobil, Total, Castrol.",
     "description": "Dầu nhớt công nghiệp chất lượng cao cho mọi ngành nghề. 100% chính hãng Shell, Mobil, Total, Castrol — được kiểm định và bảo quản nghiêm ngặt.",
     "showingCount": "Hiển thị {count} sản phẩm",
-    "noResults": "Không tìm thấy sản phẩm phù hợp. Vui lòng thử từ khóa hoặc bộ lọc khác."
+    "noResults": "Không tìm thấy sản phẩm phù hợp. Vui lòng thử từ khóa hoặc bộ lọc khác.",
+    "browseCategories": "Chọn theo loại dầu"
   },
   "categoryPage": {
     "breadcrumbProducts": "Sản phẩm",
@@ -243,7 +244,6 @@
     "genuineBrands": "Thương hiệu chính hãng",
     "shellPartnerTitle": "Đối tác phân phối dầu nhờn Shell",
     "shellPartnerBody": "{name} là Đối tác phân phối khu vực thuộc hệ thống phân phối của Công ty CP Dịch vụ Phát triển Thị trường C.L — Nhà phân phối tổng (Master Distributor) được Shell Việt Nam bổ nhiệm cho ngành hàng công nghiệp B2B. Theo văn bản xác nhận của C.L, {name} được chỉ định tiếp cận, tư vấn, chào bán, cung ứng và hỗ trợ khách hàng doanh nghiệp đối với sản phẩm dầu nhờn Shell kể từ ngày 23/06/2026.",
-    "shellPartnerArea": "Khu vực phụ trách: các phường Vũng Tàu, Tam Thắng, Rạch Dừa, Phước Thắng, Bà Rịa, Long Hương, Tam Long; các xã Long Sơn, Long Điền, Long Hải, Đất Đỏ, Phước Hải, Xuyên Mộc, Hồ Tràm, Bình Châu, Hòa Hiệp, Hòa Hội, Bàu Lâm và Đặc khu Côn Đảo (TP. Hồ Chí Minh). Với các thương hiệu Mobil, Total và Castrol, {name} cung cấp sản phẩm chính hãng.",
     "companyInfoTitle": "Thông tin doanh nghiệp",
     "legalNameLabel": "Tên doanh nghiệp",
     "taxCodeLabel": "Mã số thuế",
@@ -259,7 +259,63 @@
       { "title": "Giao hàng nhanh", "description": "Giao tận nơi tại Vũng Tàu – Bà Rịa, gửi hàng đi các tỉnh" }
     ],
     "industriesTitle": "Ngành nghề phục vụ",
-    "industriesSubtitle": "Đồng hành cùng các doanh nghiệp trong nhiều lĩnh vực"
+    "industriesSubtitle": "Đồng hành cùng các doanh nghiệp trong nhiều lĩnh vực",
+    "shellChain": [
+      {
+        "title": "Shell Việt Nam",
+        "note": "Bổ nhiệm nhà phân phối tổng cho ngành hàng công nghiệp B2B"
+      },
+      {
+        "title": "C.L",
+        "note": "Nhà phân phối tổng (Master Distributor)"
+      },
+      {
+        "title": "{name}",
+        "note": "Đối tác phân phối khu vực từ 23/06/2026"
+      },
+      {
+        "title": "Khách hàng doanh nghiệp",
+        "note": "Tư vấn, báo giá, cung ứng và hỗ trợ"
+      }
+    ],
+    "shellAreaTitle": "Khu vực phụ trách (TP. Hồ Chí Minh)",
+    "shellAreaGroups": [
+      {
+        "label": "Phường",
+        "places": [
+          "Vũng Tàu",
+          "Tam Thắng",
+          "Rạch Dừa",
+          "Phước Thắng",
+          "Bà Rịa",
+          "Long Hương",
+          "Tam Long"
+        ]
+      },
+      {
+        "label": "Xã",
+        "places": [
+          "Long Sơn",
+          "Long Điền",
+          "Long Hải",
+          "Đất Đỏ",
+          "Phước Hải",
+          "Xuyên Mộc",
+          "Hồ Tràm",
+          "Bình Châu",
+          "Hòa Hiệp",
+          "Hòa Hội",
+          "Bàu Lâm"
+        ]
+      },
+      {
+        "label": "Đặc khu",
+        "places": [
+          "Côn Đảo"
+        ]
+      }
+    ],
+    "shellOtherBrands": "Với các thương hiệu Mobil, Total và Castrol, {name} cung cấp sản phẩm chính hãng."
   },
   "services": {
     "metaTitle": "Dịch vụ",
@@ -321,7 +377,30 @@
       "Giao hàng nhanh chóng - tận nơi tại Vũng Tàu – Bà Rịa, gửi hàng đi các tỉnh",
       "Hỗ trợ kỹ thuật trong giờ làm việc - giải đáp thắc mắc về sản phẩm và ứng dụng"
     ],
-    "contactCta": "Liên hệ tư vấn"
+    "contactCta": "Liên hệ tư vấn",
+    "maintenanceVisual": [
+      "Lấy mẫu và phân tích dầu",
+      "Lịch thay dầu, tra mỡ",
+      "Theo dõi tình trạng máy"
+    ],
+    "documentsVisual": [
+      {
+        "code": "TDS",
+        "label": "Thông số kỹ thuật"
+      },
+      {
+        "code": "MSDS",
+        "label": "An toàn hóa chất"
+      },
+      {
+        "code": "CO",
+        "label": "Chứng nhận xuất xứ"
+      },
+      {
+        "code": "COA",
+        "label": "Phân tích lô hàng"
+      }
+    ]
   },
   "contact": {
     "metaTitle": "Liên hệ",
@@ -638,5 +717,36 @@
       "error": "Không lưu được, vui lòng thử lại.",
       "adminNote": "Quản trị viên không lưu được kết quả — đăng nhập bằng tài khoản khách để thử."
     }
+  },
+  "photos": {
+    "warehouse": "Kho chứa phuy dầu nhớt của Phúc Thọ tại Vũng Tàu",
+    "bucketStore": "Xô dầu nhớt xếp tại kho Phúc Thọ",
+    "truckLoading": "Xếp phuy dầu lên xe tải để giao cho khách hàng",
+    "technician": "Kỹ thuật viên kiểm tra phuy dầu tại kho của khách hàng",
+    "constructionSite": "Phuy dầu nhớt giao tới công trường của khách hàng",
+    "team": "Đội ngũ Phúc Thọ trước văn phòng tại Vũng Tàu",
+    "deliveryVan": "Xe tải nhỏ giao phuy và xô dầu nhớt cho khách hàng",
+    "portSite": "Phuy dầu nhớt tại hiện trường của khách hàng"
+  },
+  "deliveryHighlights": {
+    "title": "Tóm tắt nhanh",
+    "items": [
+      {
+        "title": "Miễn phí giao từ 01 phuy",
+        "text": "Khu vực Vũng Tàu – Bà Rịa, đơn hàng từ 01 phuy (209 lít)"
+      },
+      {
+        "title": "Miễn phí đi tỉnh từ 06 phuy",
+        "text": "Các tỉnh, thành khác, đơn hàng từ 06 phuy"
+      },
+      {
+        "title": "Giao trong 01–02 ngày làm việc",
+        "text": "Hàng có sẵn, giao trong khu vực trực tiếp, tính từ khi đơn được xác nhận"
+      },
+      {
+        "title": "Chuẩn bị bốc dỡ",
+        "text": "Phuy 209 lít nặng khoảng 180–200 kg"
+      }
+    ]
   }
 }
