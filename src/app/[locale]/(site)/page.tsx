@@ -22,6 +22,8 @@ import { formatPhoneDisplay } from "@/lib/format";
 import { productCardSelect, localizeProductCard } from "@/lib/product-card-data";
 import { localized } from "@/lib/localized";
 import { localeAlternates } from "@/lib/seo";
+import { setLocaleFromParams } from "@/i18n/static-locale";
+import { DATA_REVALIDATE_SECONDS } from "@/lib/cache-config";
 
 const TRUST_ICONS = [ShieldCheck, Wrench, Warehouse, BadgePercent];
 
@@ -34,15 +36,25 @@ const getFeaturedProducts = unstable_cache(
       select: productCardSelect,
     }),
   ["home-featured-products"],
-  { tags: ["products"], revalidate: 300 }
+  { tags: ["products"], revalidate: DATA_REVALIDATE_SECONDS }
 );
 
 // Title/description come from the root layout's defaults.
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  await setLocaleFromParams(params);
   return localeAlternates(await getLocale(), "/");
 }
 
-export default async function Home() {
+export default async function Home({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  await setLocaleFromParams(params);
   const [settings, t, tMeta, tBrands, locale] = await Promise.all([
     getSiteSettings(),
     getTranslations("home"),

@@ -12,6 +12,8 @@ import { productCardSelect, localizeProductCard } from "@/lib/product-card-data"
 import { industryImage } from "@/lib/site-images";
 import { CoverBanner } from "@/components/site/CoverBanner";
 import { industryIcon } from "@/components/site/IndustryCard";
+import { setLocaleFromParams } from "@/i18n/static-locale";
+import { DATA_REVALIDATE_SECONDS } from "@/lib/cache-config";
 
 const getIndustry = unstable_cache(
   async (slug: string) =>
@@ -28,7 +30,7 @@ const getIndustry = unstable_cache(
       },
     }),
   ["industry-detail"],
-  { tags: ["industries"], revalidate: 300 }
+  { tags: ["industries"], revalidate: DATA_REVALIDATE_SECONDS }
 );
 
 const getIndustryProducts = unstable_cache(
@@ -39,14 +41,15 @@ const getIndustryProducts = unstable_cache(
       select: productCardSelect,
     }),
   ["industry-products"],
-  { tags: ["products"], revalidate: 300 }
+  { tags: ["products"], revalidate: DATA_REVALIDATE_SECONDS }
 );
 
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
+  await setLocaleFromParams(params);
   const { slug } = await params;
   const [industry, locale, t] = await Promise.all([
     getIndustry(slug),
@@ -75,8 +78,9 @@ export async function generateStaticParams() {
 export default async function IndustryDetailPage({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }) {
+  await setLocaleFromParams(params);
   const { slug } = await params;
   const [industry, locale, t] = await Promise.all([
     getIndustry(slug),

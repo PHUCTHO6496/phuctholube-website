@@ -24,6 +24,8 @@ import { localized } from "@/lib/localized";
 import { PHOTOS } from "@/lib/site-images";
 import { PageHero } from "@/components/site/PageHero";
 import { IndustryCard } from "@/components/site/IndustryCard";
+import { setLocaleFromParams } from "@/i18n/static-locale";
+import { DATA_REVALIDATE_SECONDS } from "@/lib/cache-config";
 
 const MISSION_ICONS = [Target, Eye, Gem, HeartHandshake, Warehouse];
 // Same order as about.commitments in messages.
@@ -36,10 +38,15 @@ const getIndustriesList = unstable_cache(
       select: { slug: true, name: true, nameEn: true, nameZh: true, image: true },
     }),
   ["about-industries"],
-  { tags: ["industries"], revalidate: 300 }
+  { tags: ["industries"], revalidate: DATA_REVALIDATE_SECONDS }
 );
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  await setLocaleFromParams(params);
   const [t, locale] = await Promise.all([getTranslations("about"), getLocale()]);
   return {
     title: t("metaTitle"),
@@ -48,7 +55,12 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function AboutPage() {
+export default async function AboutPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  await setLocaleFromParams(params);
   const [t, tPhoto, locale] = await Promise.all([
     getTranslations("about"),
     getTranslations("photos"),

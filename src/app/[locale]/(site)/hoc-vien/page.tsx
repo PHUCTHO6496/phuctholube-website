@@ -9,15 +9,26 @@ import { deleteEstimate, logoutCustomer } from "@/lib/actions/academy";
 import { AccessRequestForm } from "@/components/academy/AccessRequestForm";
 import { localeAlternates } from "@/lib/seo";
 import { isEquipmentKind } from "@/lib/cost-calculator";
+import { setLocaleFromParams } from "@/i18n/static-locale";
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  await setLocaleFromParams(params);
   const [t, locale] = await Promise.all([getTranslations("academy"), getLocale()]);
   return { title: t("metaTitle"), description: t("metaDescription"), ...localeAlternates(locale, "/hoc-vien") };
 }
 
 const FEATURE_ICONS = [BookOpenCheck, Calculator, LineChart];
 
-export default async function AcademyPage() {
+export default async function AcademyPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  await setLocaleFromParams(params);
   const [t, tCalc, viewer, format] = await Promise.all([
     getTranslations("academy"),
     getTranslations("costCalculator"),

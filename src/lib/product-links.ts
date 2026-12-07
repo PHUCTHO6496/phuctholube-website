@@ -2,6 +2,7 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 import { prisma } from "@/lib/db";
 import { listingPreference, productBaseName } from "@/lib/product-name";
+import { DATA_REVALIDATE_SECONDS } from "@/lib/cache-config";
 
 // Links the first mention of each product in a blog post to its product
 // page at render time, so the existing posts (written by the content agent
@@ -52,7 +53,7 @@ const getLinkTargets = unstable_cache(
       .sort((a, b) => b.base.length - a.base.length);
   },
   ["blog-product-link-targets"],
-  { tags: ["products"], revalidate: 300 }
+  { tags: ["products"], revalidate: DATA_REVALIDATE_SECONDS }
 );
 
 type Segment = { text: string; linked: boolean };

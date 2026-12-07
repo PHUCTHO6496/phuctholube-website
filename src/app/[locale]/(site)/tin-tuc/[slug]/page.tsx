@@ -11,6 +11,8 @@ import { SITE_URL } from "@/lib/constants";
 import { localeAlternates } from "@/lib/seo";
 import { linkProductMentions } from "@/lib/product-links";
 import { redirectIfMoved } from "@/lib/redirects";
+import { setLocaleFromParams } from "@/i18n/static-locale";
+import { DATA_REVALIDATE_SECONDS } from "@/lib/cache-config";
 
 const getPost = unstable_cache(
   async (slug: string) =>
@@ -30,7 +32,7 @@ const getPost = unstable_cache(
       },
     }),
   ["post-detail"],
-  { tags: ["posts"], revalidate: 300 }
+  { tags: ["posts"], revalidate: DATA_REVALIDATE_SECONDS }
 );
 
 // publishedAt/updatedAt come back as ISO strings (not Dates) once they have
@@ -46,11 +48,22 @@ function absoluteImageUrl(url: string): string {
   return /^https?:\/\//.test(url) ? url : `${SITE_URL}${url}`;
 }
 
+// Prerender every published post at build time; posts published later are
+// rendered on their first visit and cached (dynamicParams defaults to true).
+export async function generateStaticParams() {
+  const posts = await prisma.blogPost.findMany({
+    where: { published: true },
+    select: { slug: true },
+  });
+  return posts.map((p) => ({ slug: p.slug }));
+}
+
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
+  await setLocaleFromParams(params);
   const { slug } = await params;
   const [post, locale] = await Promise.all([getPost(slug), getLocale()]);
   if (!post) return {};
@@ -84,8 +97,9 @@ export async function generateMetadata({
 export default async function BlogDetailPage({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }) {
+  await setLocaleFromParams(params);
   const { slug } = await params;
   const post = await getPost(slug);
   if (!post) {

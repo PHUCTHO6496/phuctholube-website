@@ -6,13 +6,16 @@ import { Link, redirect } from "@/i18n/navigation";
 import { prisma } from "@/lib/db";
 import { canOpenCourse, findCourse } from "@/content/academy";
 import { getAcademyViewer, hasMemberAccess } from "@/lib/academy-access";
+import { setLocaleFromParams } from "@/i18n/static-locale";
 
-export async function generateMetadata({ params }: { params: Promise<{ course: string }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string; course: string }> }): Promise<Metadata> {
+  await setLocaleFromParams(params);
   const course = findCourse((await params).course);
   return { title: course?.title, robots: { index: false, follow: false } };
 }
 
-export default async function CoursePage({ params }: { params: Promise<{ course: string }> }) {
+export default async function CoursePage({ params }: { params: Promise<{ locale: string; course: string }> }) {
+  await setLocaleFromParams(params);
   const { course: slug } = await params;
   const [t, viewer, locale] = await Promise.all([getTranslations("academy"), getAcademyViewer(), getLocale()]);
   const course = findCourse(slug);

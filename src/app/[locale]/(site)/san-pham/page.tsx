@@ -10,6 +10,8 @@ import { ProductFilterBar } from "@/components/site/ProductFilterBar";
 import { productCardSelect, localizeProductCard } from "@/lib/product-card-data";
 import { localized } from "@/lib/localized";
 import { CategoryTiles } from "@/components/site/CategoryTiles";
+import { setLocaleFromParams } from "@/i18n/static-locale";
+import { DATA_REVALIDATE_SECONDS } from "@/lib/cache-config";
 
 const getCategoriesList = unstable_cache(
   async () =>
@@ -18,7 +20,7 @@ const getCategoriesList = unstable_cache(
       select: { name: true, nameEn: true, nameZh: true, slug: true, image: true },
     }),
   ["products-page-categories"],
-  { tags: ["categories"], revalidate: 300 }
+  { tags: ["categories"], revalidate: DATA_REVALIDATE_SECONDS }
 );
 
 const getDistinctBrands = unstable_cache(
@@ -30,7 +32,7 @@ const getDistinctBrands = unstable_cache(
       orderBy: { brand: "asc" },
     }),
   ["products-page-brands"],
-  { tags: ["products"], revalidate: 300 }
+  { tags: ["products"], revalidate: DATA_REVALIDATE_SECONDS }
 );
 
 const getFilteredProducts = unstable_cache(
@@ -45,10 +47,15 @@ const getFilteredProducts = unstable_cache(
       select: productCardSelect,
     }),
   ["products-page-filtered"],
-  { tags: ["products"], revalidate: 300 }
+  { tags: ["products"], revalidate: DATA_REVALIDATE_SECONDS }
 );
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  await setLocaleFromParams(params);
   const [t, locale] = await Promise.all([getTranslations("productsPage"), getLocale()]);
   return {
     title: t("title"),
@@ -59,19 +66,22 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ProductsPage({
+  params,
   searchParams,
 }: {
+  params: Promise<{ locale: string }>;
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
+  await setLocaleFromParams(params);
   const [t, locale] = await Promise.all([
     getTranslations("productsPage"),
     getLocale(),
   ]);
 
-  const params = await searchParams;
-  const categorySlug = typeof params.category === "string" ? params.category : "";
-  const brand = typeof params.brand === "string" ? params.brand : "";
-  const q = typeof params.q === "string" ? params.q.trim().toLocaleLowerCase(locale) : "";
+  const query = await searchParams;
+  const categorySlug = typeof query.category === "string" ? query.category : "";
+  const brand = typeof query.brand === "string" ? query.brand : "";
+  const q = typeof query.q === "string" ? query.q.trim().toLocaleLowerCase(locale) : "";
 
   const [categories, brandRows, products] = await Promise.all([
     getCategoriesList(),

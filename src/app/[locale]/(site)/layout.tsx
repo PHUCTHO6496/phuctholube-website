@@ -4,15 +4,17 @@ import { FloatingZalo } from "@/components/site/FloatingZalo";
 import { LeadGuidePopup } from "@/components/site/LeadGuidePopup";
 import { JsonLd } from "@/components/site/JsonLd";
 import { getSiteSettings } from "@/lib/settings";
-import { getLocale } from "next-intl/server";
+import { setLocaleFromParams } from "@/i18n/static-locale";
 import { SITE, SITE_URL, siteNames } from "@/lib/constants";
 
 export default async function SiteLayout({
   children,
+  params,
 }: Readonly<{
   children: React.ReactNode;
+  params: Promise<{ locale: string }>;
 }>) {
-  const [settings, locale] = await Promise.all([getSiteSettings(), getLocale()]);
+  const [settings, locale] = await Promise.all([getSiteSettings(), setLocaleFromParams(params)]);
 
   return (
     <>

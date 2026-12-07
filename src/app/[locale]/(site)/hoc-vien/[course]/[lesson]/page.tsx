@@ -8,16 +8,19 @@ import { getAcademyViewer, hasMemberAccess } from "@/lib/academy-access";
 import { ProductDescription } from "@/components/site/ProductDescription";
 import { LessonFigure } from "@/components/academy/LessonFigure";
 import { LessonQuiz } from "@/components/academy/LessonQuiz";
+import { setLocaleFromParams } from "@/i18n/static-locale";
 
-type Params = Promise<{ course: string; lesson: string }>;
+type Params = Promise<{ locale: string; course: string; lesson: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  await setLocaleFromParams(params);
   const { course, lesson } = await params;
   const found = findCourse(course)?.lessons.find((l) => l.slug === lesson);
   return { title: found?.title, robots: { index: false, follow: false } };
 }
 
 export default async function LessonPage({ params }: { params: Params }) {
+  await setLocaleFromParams(params);
   const { course: courseSlug, lesson: lessonSlug } = await params;
   const [t, viewer, locale] = await Promise.all([getTranslations("academy"), getAcademyViewer(), getLocale()]);
   const course = findCourse(courseSlug);

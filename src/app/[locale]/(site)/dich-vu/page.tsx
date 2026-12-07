@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { PHOTOS, type PhotoKey } from "@/lib/site-images";
 import { PageHero } from "@/components/site/PageHero";
+import { setLocaleFromParams } from "@/i18n/static-locale";
 
 // Same order as services.coreServices in messages: a real photo, or a small
 // drawn panel where no photo fits (maintenance plan, product documents).
@@ -43,7 +44,12 @@ function benefitList(text: string) {
     .map((b) => b.charAt(0).toLocaleUpperCase() + b.slice(1));
 }
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  await setLocaleFromParams(params);
   const [t, locale] = await Promise.all([getTranslations("services"), getLocale()]);
   return {
     title: t("metaTitle"),
@@ -52,7 +58,12 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function ServicesPage() {
+export default async function ServicesPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  await setLocaleFromParams(params);
   const [t, tCalc, tPhoto] = await Promise.all([
     getTranslations("services"),
     getTranslations("costCalculator"),

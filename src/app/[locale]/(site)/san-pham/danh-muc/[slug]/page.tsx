@@ -11,6 +11,8 @@ import { localeAlternates } from "@/lib/seo";
 import { productCardSelect, localizeProductCard } from "@/lib/product-card-data";
 import { categoryImage } from "@/lib/site-images";
 import { CoverBanner } from "@/components/site/CoverBanner";
+import { setLocaleFromParams } from "@/i18n/static-locale";
+import { DATA_REVALIDATE_SECONDS } from "@/lib/cache-config";
 
 const getCategory = unstable_cache(
   async (slug: string) =>
@@ -28,7 +30,7 @@ const getCategory = unstable_cache(
       },
     }),
   ["category-detail"],
-  { tags: ["categories"], revalidate: 300 }
+  { tags: ["categories"], revalidate: DATA_REVALIDATE_SECONDS }
 );
 
 const getCategoryProducts = unstable_cache(
@@ -39,14 +41,15 @@ const getCategoryProducts = unstable_cache(
       select: productCardSelect,
     }),
   ["category-products"],
-  { tags: ["products"], revalidate: 300 }
+  { tags: ["products"], revalidate: DATA_REVALIDATE_SECONDS }
 );
 
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
+  await setLocaleFromParams(params);
   const { slug } = await params;
   const [category, locale, t] = await Promise.all([
     getCategory(slug),
@@ -77,8 +80,9 @@ export async function generateStaticParams() {
 export default async function ProductCategoryPage({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }) {
+  await setLocaleFromParams(params);
   const { slug } = await params;
   const [category, locale, t] = await Promise.all([
     getCategory(slug),

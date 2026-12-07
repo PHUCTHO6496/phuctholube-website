@@ -5,6 +5,8 @@ import { localeAlternates } from "@/lib/seo";
 import { prisma } from "@/lib/db";
 import { localized } from "@/lib/localized";
 import { IndustryCard } from "@/components/site/IndustryCard";
+import { setLocaleFromParams } from "@/i18n/static-locale";
+import { DATA_REVALIDATE_SECONDS } from "@/lib/cache-config";
 
 const getIndustriesWithCounts = unstable_cache(
   async () =>
@@ -23,16 +25,21 @@ const getIndustriesWithCounts = unstable_cache(
       },
     }),
   ["industries-list"],
-  { tags: ["industries"], revalidate: 300 }
+  { tags: ["industries"], revalidate: DATA_REVALIDATE_SECONDS }
 );
 
 const getPublishedProductCount = unstable_cache(
   async () => prisma.product.count({ where: { published: true } }),
   ["published-product-count"],
-  { tags: ["products"], revalidate: 300 }
+  { tags: ["products"], revalidate: DATA_REVALIDATE_SECONDS }
 );
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  await setLocaleFromParams(params);
   const [t, locale] = await Promise.all([getTranslations("industriesPage"), getLocale()]);
   return {
     title: t("title"),
@@ -41,7 +48,12 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function IndustriesPage() {
+export default async function IndustriesPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  await setLocaleFromParams(params);
   const [t, locale] = await Promise.all([
     getTranslations("industriesPage"),
     getLocale(),

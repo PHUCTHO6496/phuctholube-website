@@ -3,13 +3,24 @@ import { Link } from "@/i18n/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { CheckCircle2 } from "lucide-react";
 import { SITE, siteNames } from "@/lib/constants";
+import { setLocaleFromParams } from "@/i18n/static-locale";
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  await setLocaleFromParams(params);
   const t = await getTranslations("quoteSuccess");
   return { title: t("metaTitle") };
 }
 
-export default async function QuoteSuccessPage() {
+export default async function QuoteSuccessPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  await setLocaleFromParams(params);
   const [t, locale] = await Promise.all([getTranslations("quoteSuccess"), getLocale()]);
 
   return (

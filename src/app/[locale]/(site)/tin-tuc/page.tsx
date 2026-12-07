@@ -5,8 +5,15 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { prisma } from "@/lib/db";
 import { localeAlternates } from "@/lib/seo";
+import { setLocaleFromParams } from "@/i18n/static-locale";
+import { DATA_REVALIDATE_SECONDS } from "@/lib/cache-config";
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  await setLocaleFromParams(params);
   const [locale, t] = await Promise.all([getLocale(), getTranslations("blog")]);
   return {
     title: t("title"),
@@ -37,10 +44,15 @@ const getPublishedPosts = unstable_cache(
       },
     }),
   ["published-posts"],
-  { tags: ["posts"], revalidate: 300 }
+  { tags: ["posts"], revalidate: DATA_REVALIDATE_SECONDS }
 );
 
-export default async function BlogListPage() {
+export default async function BlogListPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  await setLocaleFromParams(params);
   const [posts, t] = await Promise.all([getPublishedPosts(), getTranslations("blog")]);
 
   return (

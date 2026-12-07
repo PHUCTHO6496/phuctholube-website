@@ -24,6 +24,8 @@ import {
   productSeries,
   usesBaseOilFamily,
 } from "@/lib/product-name";
+import { setLocaleFromParams } from "@/i18n/static-locale";
+import { DATA_REVALIDATE_SECONDS } from "@/lib/cache-config";
 
 const getProduct = unstable_cache(
   async (slug: string) =>
@@ -59,7 +61,7 @@ const getProduct = unstable_cache(
       },
     }),
   ["product-detail"],
-  { tags: ["products"], revalidate: 300 }
+  { tags: ["products"], revalidate: DATA_REVALIDATE_SECONDS }
 );
 
 /** Every product in the category, for same-line grades, equivalents and fallbacks. */
@@ -75,7 +77,7 @@ const getCategoryPeers = unstable_cache(
       },
     }),
   ["product-category-peers"],
-  { tags: ["products"], revalidate: 300 }
+  { tags: ["products"], revalidate: DATA_REVALIDATE_SECONDS }
 );
 
 const BRAND_NAMES: string[] = BRANDS.map((b) => b.name);
@@ -89,11 +91,22 @@ function gradeValue(name: string) {
 /** Product short descriptions are phrases; drop a trailing full stop before reusing one. */
 const phrase = (s: string) => s.trim().replace(/[.。]$/, "");
 
+// Prerender every published product at build time; products added later are
+// rendered on their first visit and cached (dynamicParams defaults to true).
+export async function generateStaticParams() {
+  const products = await prisma.product.findMany({
+    where: { published: true },
+    select: { slug: true },
+  });
+  return products.map((p) => ({ slug: p.slug }));
+}
+
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
+  await setLocaleFromParams(params);
   const { slug } = await params;
   const [product, locale, t] = await Promise.all([
     getProduct(slug),
@@ -153,8 +166,9 @@ const SPEC_LABELS_ZH: Record<string, string> = {
 export default async function ProductDetailPage({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }) {
+  await setLocaleFromParams(params);
   const { slug } = await params;
   const [product, locale, t, tProductCard, tCalc] = await Promise.all([
     getProduct(slug),

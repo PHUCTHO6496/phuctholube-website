@@ -15,6 +15,7 @@ const TRANSLATIONS: Record<string, Record<string, PolicyTranslation>> = {
   zh: POLICIES_ZH,
 };
 import { localeAlternates } from "@/lib/seo";
+import { setLocaleFromParams } from "@/i18n/static-locale";
 
 export function generateStaticParams() {
   return POLICIES.map((p) => ({ slug: p.slug }));
@@ -84,8 +85,9 @@ function formatUpdated(date: string, locale: string) {
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
+  await setLocaleFromParams(params);
   const { slug } = await params;
   const policy = getPolicy(slug);
   if (!policy) return {};
@@ -122,8 +124,9 @@ function Text({ children }: { children: string }) {
 export default async function PolicyPage({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }) {
+  await setLocaleFromParams(params);
   const { slug } = await params;
   const policy = getPolicy(slug);
   if (!policy) notFound();

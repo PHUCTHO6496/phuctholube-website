@@ -9,8 +9,14 @@ import { formatPhoneDisplay } from "@/lib/format";
 import { localizedHours } from "@/lib/localized";
 import { ContactForm } from "@/components/site/ContactForm";
 import { PHOTOS } from "@/lib/site-images";
+import { setLocaleFromParams } from "@/i18n/static-locale";
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  await setLocaleFromParams(params);
   const [t, locale] = await Promise.all([getTranslations("contact"), getLocale()]);
   return {
     title: t("metaTitle"),
@@ -19,7 +25,12 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function ContactPage() {
+export default async function ContactPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  await setLocaleFromParams(params);
   const [settings, t, tFooter, tPhoto, locale] = await Promise.all([
     getSiteSettings(),
     getTranslations("contact"),

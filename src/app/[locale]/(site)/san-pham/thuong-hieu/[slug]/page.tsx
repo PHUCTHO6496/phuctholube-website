@@ -9,6 +9,8 @@ import { BRANDS, getBrandBySlug } from "@/lib/constants";
 import { ProductCard } from "@/components/site/ProductCard";
 import { productCardSelect, localizeProductCard } from "@/lib/product-card-data";
 import { localeAlternates } from "@/lib/seo";
+import { setLocaleFromParams } from "@/i18n/static-locale";
+import { DATA_REVALIDATE_SECONDS } from "@/lib/cache-config";
 
 const getBrandProducts = unstable_cache(
   async (brandName: string) =>
@@ -18,14 +20,15 @@ const getBrandProducts = unstable_cache(
       select: productCardSelect,
     }),
   ["brand-products"],
-  { tags: ["products"], revalidate: 300 }
+  { tags: ["products"], revalidate: DATA_REVALIDATE_SECONDS }
 );
 
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
+  await setLocaleFromParams(params);
   const { slug } = await params;
   const brand = getBrandBySlug(slug);
   if (!brand) return {};
@@ -48,8 +51,9 @@ export function generateStaticParams() {
 export default async function BrandPage({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }) {
+  await setLocaleFromParams(params);
   const { slug } = await params;
   const brand = getBrandBySlug(slug);
   if (!brand) notFound();

@@ -2,6 +2,7 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 import { permanentRedirect } from "next/navigation";
 import { prisma } from "@/lib/db";
+import { DATA_REVALIDATE_SECONDS } from "@/lib/cache-config";
 
 const getRedirectTarget = unstable_cache(
   async (fromPath: string) => {
@@ -12,7 +13,7 @@ const getRedirectTarget = unstable_cache(
     return found?.toPath ?? null;
   },
   ["redirect-target"],
-  { tags: ["redirects"], revalidate: 300 }
+  { tags: ["redirects"], revalidate: DATA_REVALIDATE_SECONDS }
 );
 
 /**

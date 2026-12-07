@@ -1,6 +1,7 @@
 import { unstable_cache } from "next/cache";
 import { prisma } from "@/lib/db";
 import { SITE } from "@/lib/constants";
+import { DATA_REVALIDATE_SECONDS } from "@/lib/cache-config";
 
 const SETTINGS_SELECT = {
   logoUrl: true,
@@ -71,7 +72,7 @@ async function fetchSiteSettings() {
 
 export const getSiteSettings = unstable_cache(fetchSiteSettings, ["site-settings"], {
   tags: ["settings"],
-  revalidate: 300,
+  revalidate: DATA_REVALIDATE_SECONDS,
 });
 
 export type SiteSettingsData = Awaited<ReturnType<typeof getSiteSettings>>;

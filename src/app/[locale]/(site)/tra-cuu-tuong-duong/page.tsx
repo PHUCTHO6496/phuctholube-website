@@ -15,6 +15,8 @@ import {
   type BaseOilFamily,
 } from "@/lib/product-name";
 import { localeAlternates } from "@/lib/seo";
+import { setLocaleFromParams } from "@/i18n/static-locale";
+import { DATA_REVALIDATE_SECONDS } from "@/lib/cache-config";
 
 const getEquivalentFinderProducts = unstable_cache(
   async () =>
@@ -38,10 +40,15 @@ const getEquivalentFinderProducts = unstable_cache(
       },
     }),
   ["equivalent-finder-products"],
-  { tags: ["products"], revalidate: 300 }
+  { tags: ["products"], revalidate: DATA_REVALIDATE_SECONDS }
 );
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  await setLocaleFromParams(params);
   const [t, locale] = await Promise.all([getTranslations("equivalentFinder"), getLocale()]);
   return {
     title: t("metaTitle"),
@@ -128,7 +135,12 @@ function buildEquivalentSections(
   return sections;
 }
 
-export default async function EquivalentLookupPage() {
+export default async function EquivalentLookupPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  await setLocaleFromParams(params);
   const [t, locale] = await Promise.all([
     getTranslations("equivalentFinder"),
     getLocale(),

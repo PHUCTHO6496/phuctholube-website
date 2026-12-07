@@ -13,6 +13,8 @@ import { isEquipmentKind, KIND_CATEGORY, kindForCategory, type EquipmentKind } f
 import { getAcademyViewer, hasMemberAccess } from "@/lib/academy-access";
 import { localeAlternates } from "@/lib/seo";
 import { localizeSpecValue } from "@/lib/spec-text";
+import { setLocaleFromParams } from "@/i18n/static-locale";
+import { DATA_REVALIDATE_SECONDS } from "@/lib/cache-config";
 
 const getCalculatorProducts = unstable_cache(
   async () =>
@@ -28,10 +30,15 @@ const getCalculatorProducts = unstable_cache(
       },
     }),
   ["cost-calculator-products"],
-  { tags: ["products"], revalidate: 300 }
+  { tags: ["products"], revalidate: DATA_REVALIDATE_SECONDS }
 );
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  await setLocaleFromParams(params);
   const [t, locale] = await Promise.all([getTranslations("costCalculator"), getLocale()]);
   return {
     title: t("metaTitle"),
@@ -41,11 +48,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function CostCalculatorPage({
+  params,
   searchParams,
 }: {
+  params: Promise<{ locale: string }>;
   searchParams: Promise<{ loai?: string; sp?: string; "ket-qua"?: string }>;
 }) {
-  const [t, tAcademy, locale, params, viewer] = await Promise.all([
+  await setLocaleFromParams(params);
+  const [t, tAcademy, locale, search, viewer] = await Promise.all([
     getTranslations("costCalculator"),
     getTranslations("academy.gate"),
     getLocale(),
@@ -76,7 +86,7 @@ export default async function CostCalculatorPage({
   // for academy members (signed-in customers, and admins).
   if (!hasMemberAccess(viewer)) {
     const query = new URLSearchParams(
-      Object.entries(params).filter((entry): entry is [string, string] => typeof entry[1] === "string")
+      Object.entries(search).filter((entry): entry is [string, string] => typeof entry[1] === "string")
     ).toString();
     const back = `/tinh-chi-phi-dau-nhot${query ? `?${query}` : ""}`;
     return (
@@ -122,9 +132,9 @@ export default async function CostCalculatorPage({
 
   // Opened from the academy's saved results (only the owner's own).
   const savedRow =
-    viewer.customer && params["ket-qua"]
+    viewer.customer && search["ket-qua"]
       ? await prisma.savedEstimate.findFirst({
-          where: { id: params["ket-qua"], customerId: viewer.customer.id },
+          where: { id: search["ket-qua"], customerId: viewer.customer.id },
           select: { id: true, title: true, kind: true, inputs: true },
         })
       : null;
@@ -135,8 +145,8 @@ export default async function CostCalculatorPage({
 
   // Linked from product pages as ?sp=<slug>: open that tab with the product
   // preselected as the alternative.
-  const linked = products.find((p) => p.slug === params.sp);
-  const initialKind: EquipmentKind = linked?.kind ?? (isEquipmentKind(params.loai) ? params.loai : "compressor");
+  const linked = products.find((p) => p.slug === search.sp);
+  const initialKind: EquipmentKind = linked?.kind ?? (isEquipmentKind(search.loai) ? search.loai : "compressor");
 
   return (
     <div>
