@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { unstable_cache } from "next/cache";
 import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -12,9 +11,10 @@ import { localeAlternates } from "@/lib/seo";
 import { linkProductMentions } from "@/lib/product-links";
 import { redirectIfMoved } from "@/lib/redirects";
 import { setLocaleFromParams } from "@/i18n/static-locale";
-import { DATA_REVALIDATE_SECONDS } from "@/lib/cache-config";
+import { cachedQuery } from "@/lib/cache-config";
+import { getPublishedPostSlugs } from "@/lib/catalog-index";
 
-const getPost = unstable_cache(
+const getPost = cachedQuery(
   async (slug: string) =>
     prisma.blogPost.findUnique({
       where: { slug, published: true },
@@ -32,8 +32,14 @@ const getPost = unstable_cache(
       },
     }),
   ["post-detail"],
-  { tags: ["posts"], revalidate: DATA_REVALIDATE_SECONDS }
+  { tags: ["posts"] }
 );
+
+/** The published post, or null for a slug that isn't a published post (checked without a database read). */
+async function findPost(slug: string) {
+  const slugs = await getPublishedPostSlugs();
+  return slugs.includes(slug) ? getPost(slug) : null;
+}
 
 // publishedAt/updatedAt come back as ISO strings (not Dates) once they have
 // round-tripped through unstable_cache's JSON serialization, so accept both.
@@ -65,7 +71,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   await setLocaleFromParams(params);
   const { slug } = await params;
-  const [post, locale] = await Promise.all([getPost(slug), getLocale()]);
+  const [post, locale] = await Promise.all([findPost(slug), getLocale()]);
   if (!post) return {};
 
   const title = post.seoTitle ?? post.title;
@@ -101,7 +107,7 @@ export default async function BlogDetailPage({
 }) {
   await setLocaleFromParams(params);
   const { slug } = await params;
-  const post = await getPost(slug);
+  const post = await findPost(slug);
   if (!post) {
     await redirectIfMoved(await getLocale(), `/tin-tuc/${slug}`);
     notFound();

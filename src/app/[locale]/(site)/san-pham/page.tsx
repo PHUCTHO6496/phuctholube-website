@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { unstable_cache } from "next/cache";
 import { Link } from "@/i18n/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { localeAlternates } from "@/lib/seo";
@@ -11,19 +10,19 @@ import { productCardSelect, localizeProductCard } from "@/lib/product-card-data"
 import { localized } from "@/lib/localized";
 import { CategoryTiles } from "@/components/site/CategoryTiles";
 import { setLocaleFromParams } from "@/i18n/static-locale";
-import { DATA_REVALIDATE_SECONDS } from "@/lib/cache-config";
+import { cachedQuery } from "@/lib/cache-config";
 
-const getCategoriesList = unstable_cache(
+const getCategoriesList = cachedQuery(
   async () =>
     prisma.productCategory.findMany({
       orderBy: { sortOrder: "asc" },
       select: { name: true, nameEn: true, nameZh: true, slug: true, image: true },
     }),
   ["products-page-categories"],
-  { tags: ["categories"], revalidate: DATA_REVALIDATE_SECONDS }
+  { tags: ["categories"] }
 );
 
-const getDistinctBrands = unstable_cache(
+const getDistinctBrands = cachedQuery(
   async () =>
     prisma.product.findMany({
       distinct: ["brand"],
@@ -32,22 +31,24 @@ const getDistinctBrands = unstable_cache(
       orderBy: { brand: "asc" },
     }),
   ["products-page-brands"],
-  { tags: ["products"], revalidate: DATA_REVALIDATE_SECONDS }
+  { tags: ["products"] }
 );
 
-const getFilteredProducts = unstable_cache(
-  async (categorySlug: string, brand: string) =>
+// Every published product in one cached read; the ?category= and ?brand=
+// filters run on it in memory. Caching per filter combination missed on each
+// new combination crawlers tried, and every miss woke the database.
+const getAllProducts = cachedQuery(
+  async () =>
     prisma.product.findMany({
-      where: {
-        published: true,
-        ...(categorySlug ? { category: { slug: categorySlug } } : {}),
-        ...(brand ? { brand } : {}),
-      },
+      where: { published: true },
       orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
-      select: productCardSelect,
+      select: {
+        ...productCardSelect,
+        category: { select: { ...productCardSelect.category.select, slug: true } },
+      },
     }),
-  ["products-page-filtered"],
-  { tags: ["products"], revalidate: DATA_REVALIDATE_SECONDS }
+  ["products-page-all"],
+  { tags: ["products"] }
 );
 
 export async function generateMetadata({
@@ -83,11 +84,15 @@ export default async function ProductsPage({
   const brand = typeof query.brand === "string" ? query.brand : "";
   const q = typeof query.q === "string" ? query.q.trim().toLocaleLowerCase(locale) : "";
 
-  const [categories, brandRows, products] = await Promise.all([
+  const [categories, brandRows, allProducts] = await Promise.all([
     getCategoriesList(),
     getDistinctBrands(),
-    getFilteredProducts(categorySlug, brand),
+    getAllProducts(),
   ]);
+  const products = allProducts.filter(
+    (p) =>
+      (!categorySlug || p.category?.slug === categorySlug) && (!brand || p.brand === brand)
+  );
 
   const filtered = (
     q

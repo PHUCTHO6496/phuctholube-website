@@ -1,4 +1,4 @@
-import { prisma } from "@/lib/db";
+import { getProductDocuments } from "@/lib/catalog-index";
 import { DOCUMENT_KINDS, isProxiableDocument, type DocumentKind } from "@/lib/documents";
 
 /**
@@ -14,11 +14,10 @@ export async function GET(
   const slug = file.toLowerCase().endsWith(".pdf") ? file.slice(0, -4) : null;
   if (!slug || !DOCUMENT_KINDS.includes(kind as DocumentKind)) return notFound();
 
-  const product = await prisma.product.findUnique({
-    where: { slug },
-    select: { published: true, tdsUrl: true, msdsUrl: true },
-  });
-  const source = product?.published ? (kind === "tds" ? product.tdsUrl : product.msdsUrl) : null;
+  // Published products only, from a cached index: no database read per PDF.
+  const documents = await getProductDocuments();
+  const entry = Object.hasOwn(documents, slug) ? documents[slug] : null;
+  const source = entry ? (kind === "tds" ? entry.tds : entry.msds) : null;
   if (!isProxiableDocument(source)) return notFound();
 
   const upstream = await fetch(source);

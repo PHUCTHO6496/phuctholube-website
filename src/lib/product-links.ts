@@ -1,8 +1,7 @@
 import "server-only";
-import { unstable_cache } from "next/cache";
 import { prisma } from "@/lib/db";
 import { listingPreference, productBaseName } from "@/lib/product-name";
-import { DATA_REVALIDATE_SECONDS } from "@/lib/cache-config";
+import { cachedQuery } from "@/lib/cache-config";
 
 // Links the first mention of each product in a blog post to its product
 // page at render time, so the existing posts (written by the content agent
@@ -28,7 +27,7 @@ function namePattern(base: string) {
   return new RegExp(`(?<![\\p{L}\\p{N}])(?:Shell\\s+)?${body}(?![\\p{L}\\p{N}]|[.,]\\d)`, "iu");
 }
 
-const getLinkTargets = unstable_cache(
+const getLinkTargets = cachedQuery(
   async () => {
     const products = await prisma.product.findMany({
       where: { published: true },
@@ -53,7 +52,7 @@ const getLinkTargets = unstable_cache(
       .sort((a, b) => b.base.length - a.base.length);
   },
   ["blog-product-link-targets"],
-  { tags: ["products"], revalidate: DATA_REVALIDATE_SECONDS }
+  { tags: ["products"] }
 );
 
 type Segment = { text: string; linked: boolean };

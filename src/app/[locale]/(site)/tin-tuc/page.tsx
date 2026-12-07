@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { unstable_cache } from "next/cache";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { prisma } from "@/lib/db";
 import { localeAlternates } from "@/lib/seo";
 import { setLocaleFromParams } from "@/i18n/static-locale";
-import { DATA_REVALIDATE_SECONDS } from "@/lib/cache-config";
+import { cachedQuery } from "@/lib/cache-config";
 
 export async function generateMetadata({
   params,
@@ -29,7 +28,7 @@ function formatDate(date: Date | string) {
   return new Intl.DateTimeFormat("vi-VN").format(new Date(date));
 }
 
-const getPublishedPosts = unstable_cache(
+const getPublishedPosts = cachedQuery(
   async () =>
     prisma.blogPost.findMany({
       where: { published: true },
@@ -44,7 +43,7 @@ const getPublishedPosts = unstable_cache(
       },
     }),
   ["published-posts"],
-  { tags: ["posts"], revalidate: DATA_REVALIDATE_SECONDS }
+  { tags: ["posts"] }
 );
 
 export default async function BlogListPage({

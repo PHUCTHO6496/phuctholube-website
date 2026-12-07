@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { unstable_cache } from "next/cache";
 import { getLocale, getTranslations } from "next-intl/server";
 import { localeAlternates } from "@/lib/seo";
 import Image from "next/image";
@@ -25,20 +24,20 @@ import { PHOTOS } from "@/lib/site-images";
 import { PageHero } from "@/components/site/PageHero";
 import { IndustryCard } from "@/components/site/IndustryCard";
 import { setLocaleFromParams } from "@/i18n/static-locale";
-import { DATA_REVALIDATE_SECONDS } from "@/lib/cache-config";
+import { cachedQuery } from "@/lib/cache-config";
 
 const MISSION_ICONS = [Target, Eye, Gem, HeartHandshake, Warehouse];
 // Same order as about.commitments in messages.
 const COMMITMENT_ICONS = [ShieldCheck, Settings2, Zap, Users, Warehouse, Truck];
 
-const getIndustriesList = unstable_cache(
+const getIndustriesList = cachedQuery(
   async () =>
     prisma.industry.findMany({
       orderBy: { sortOrder: "asc" },
       select: { slug: true, name: true, nameEn: true, nameZh: true, image: true },
     }),
   ["about-industries"],
-  { tags: ["industries"], revalidate: DATA_REVALIDATE_SECONDS }
+  { tags: ["industries"] }
 );
 
 export async function generateMetadata({

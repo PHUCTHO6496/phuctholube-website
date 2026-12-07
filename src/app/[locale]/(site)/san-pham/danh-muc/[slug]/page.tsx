@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { unstable_cache } from "next/cache";
 import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -12,9 +11,10 @@ import { productCardSelect, localizeProductCard } from "@/lib/product-card-data"
 import { categoryImage } from "@/lib/site-images";
 import { CoverBanner } from "@/components/site/CoverBanner";
 import { setLocaleFromParams } from "@/i18n/static-locale";
-import { DATA_REVALIDATE_SECONDS } from "@/lib/cache-config";
+import { cachedQuery } from "@/lib/cache-config";
+import { getCategorySlugs } from "@/lib/catalog-index";
 
-const getCategory = unstable_cache(
+const getCategory = cachedQuery(
   async (slug: string) =>
     prisma.productCategory.findUnique({
       where: { slug },
@@ -30,10 +30,16 @@ const getCategory = unstable_cache(
       },
     }),
   ["category-detail"],
-  { tags: ["categories"], revalidate: DATA_REVALIDATE_SECONDS }
+  { tags: ["categories"] }
 );
 
-const getCategoryProducts = unstable_cache(
+/** The product category, or null for a slug that isn't a product category (checked without a database read). */
+async function findCategory(slug: string) {
+  const slugs = await getCategorySlugs();
+  return slugs.includes(slug) ? getCategory(slug) : null;
+}
+
+const getCategoryProducts = cachedQuery(
   async (categoryId: string) =>
     prisma.product.findMany({
       where: { published: true, categoryId },
@@ -41,7 +47,7 @@ const getCategoryProducts = unstable_cache(
       select: productCardSelect,
     }),
   ["category-products"],
-  { tags: ["products"], revalidate: DATA_REVALIDATE_SECONDS }
+  { tags: ["products"] }
 );
 
 export async function generateMetadata({
@@ -52,7 +58,7 @@ export async function generateMetadata({
   await setLocaleFromParams(params);
   const { slug } = await params;
   const [category, locale, t] = await Promise.all([
-    getCategory(slug),
+    findCategory(slug),
     getLocale(),
     getTranslations("categoryPage"),
   ]);
@@ -85,7 +91,7 @@ export default async function ProductCategoryPage({
   await setLocaleFromParams(params);
   const { slug } = await params;
   const [category, locale, t] = await Promise.all([
-    getCategory(slug),
+    findCategory(slug),
     getLocale(),
     getTranslations("categoryPage"),
   ]);

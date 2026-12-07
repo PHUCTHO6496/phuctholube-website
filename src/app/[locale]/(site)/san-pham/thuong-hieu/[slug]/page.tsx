@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { unstable_cache } from "next/cache";
 import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -10,9 +9,9 @@ import { ProductCard } from "@/components/site/ProductCard";
 import { productCardSelect, localizeProductCard } from "@/lib/product-card-data";
 import { localeAlternates } from "@/lib/seo";
 import { setLocaleFromParams } from "@/i18n/static-locale";
-import { DATA_REVALIDATE_SECONDS } from "@/lib/cache-config";
+import { cachedQuery } from "@/lib/cache-config";
 
-const getBrandProducts = unstable_cache(
+const getBrandProducts = cachedQuery(
   async (brandName: string) =>
     prisma.product.findMany({
       where: { published: true, brand: brandName },
@@ -20,7 +19,7 @@ const getBrandProducts = unstable_cache(
       select: productCardSelect,
     }),
   ["brand-products"],
-  { tags: ["products"], revalidate: DATA_REVALIDATE_SECONDS }
+  { tags: ["products"] }
 );
 
 export async function generateMetadata({

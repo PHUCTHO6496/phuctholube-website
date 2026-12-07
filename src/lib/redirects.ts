@@ -1,19 +1,17 @@
 import "server-only";
-import { unstable_cache } from "next/cache";
 import { permanentRedirect } from "next/navigation";
 import { prisma } from "@/lib/db";
-import { DATA_REVALIDATE_SECONDS } from "@/lib/cache-config";
+import { cachedQuery } from "@/lib/cache-config";
 
-const getRedirectTarget = unstable_cache(
-  async (fromPath: string) => {
-    const found = await prisma.redirect.findUnique({
-      where: { fromPath },
-      select: { toPath: true },
-    });
-    return found?.toPath ?? null;
+// The whole table (a few hundred short rows) in one cached read, so a 404 for
+// a path that was never redirected doesn't cost a database query of its own.
+const getRedirectMap = cachedQuery(
+  async () => {
+    const rows = await prisma.redirect.findMany({ select: { fromPath: true, toPath: true } });
+    return Object.fromEntries(rows.map((r) => [r.fromPath, r.toPath])) as Record<string, string>;
   },
-  ["redirect-target"],
-  { tags: ["redirects"], revalidate: DATA_REVALIDATE_SECONDS }
+  ["redirect-map"],
+  { tags: ["redirects"] }
 );
 
 /**
@@ -23,7 +21,8 @@ const getRedirectTarget = unstable_cache(
  * is nothing to redirect; the caller then shows its 404.
  */
 export async function redirectIfMoved(locale: string, path: string) {
-  const target = await getRedirectTarget(path);
+  const redirects = await getRedirectMap();
+  const target = Object.hasOwn(redirects, path) ? redirects[path] : null;
   if (target) permanentRedirect(locale === "vi" ? target : `/${locale}${target}`);
 }
 

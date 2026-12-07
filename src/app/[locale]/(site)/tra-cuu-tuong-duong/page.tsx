@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { unstable_cache } from "next/cache";
 import { getLocale, getTranslations } from "next-intl/server";
 import { prisma } from "@/lib/db";
 import { EquivalentFinder, type EquivalentProduct } from "@/components/site/EquivalentFinder";
@@ -16,9 +15,9 @@ import {
 } from "@/lib/product-name";
 import { localeAlternates } from "@/lib/seo";
 import { setLocaleFromParams } from "@/i18n/static-locale";
-import { DATA_REVALIDATE_SECONDS } from "@/lib/cache-config";
+import { cachedQuery } from "@/lib/cache-config";
 
-const getEquivalentFinderProducts = unstable_cache(
+const getEquivalentFinderProducts = cachedQuery(
   async () =>
     prisma.product.findMany({
       where: { published: true },
@@ -40,7 +39,7 @@ const getEquivalentFinderProducts = unstable_cache(
       },
     }),
   ["equivalent-finder-products"],
-  { tags: ["products"], revalidate: DATA_REVALIDATE_SECONDS }
+  { tags: ["products"] }
 );
 
 export async function generateMetadata({

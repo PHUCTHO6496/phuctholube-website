@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
-import { unstable_cache } from "next/cache";
 import { getLocale, getTranslations } from "next-intl/server";
 import { localeAlternates } from "@/lib/seo";
 import { prisma } from "@/lib/db";
 import { localized } from "@/lib/localized";
 import { IndustryCard } from "@/components/site/IndustryCard";
 import { setLocaleFromParams } from "@/i18n/static-locale";
-import { DATA_REVALIDATE_SECONDS } from "@/lib/cache-config";
+import { cachedQuery } from "@/lib/cache-config";
 
-const getIndustriesWithCounts = unstable_cache(
+const getIndustriesWithCounts = cachedQuery(
   async () =>
     prisma.industry.findMany({
       orderBy: { sortOrder: "asc" },
@@ -25,13 +24,13 @@ const getIndustriesWithCounts = unstable_cache(
       },
     }),
   ["industries-list"],
-  { tags: ["industries"], revalidate: DATA_REVALIDATE_SECONDS }
+  { tags: ["industries"] }
 );
 
-const getPublishedProductCount = unstable_cache(
+const getPublishedProductCount = cachedQuery(
   async () => prisma.product.count({ where: { published: true } }),
   ["published-product-count"],
-  { tags: ["products"], revalidate: DATA_REVALIDATE_SECONDS }
+  { tags: ["products"] }
 );
 
 export async function generateMetadata({

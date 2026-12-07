@@ -1,25 +1,40 @@
 import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/db";
+import { cachedQuery } from "@/lib/cache-config";
 import { BRANDS, SITE_URL } from "@/lib/constants";
 import { POLICIES } from "@/lib/policies";
 
-// Otherwise the sitemap is frozen at build time and posts/products added
-// through the admin or the agent API stay out of it until the next deploy.
-export const revalidate = 3600;
+// Tagged, so the sitemap is rebuilt when the admin or the agent API adds or
+// edits a product, category, industry or post. It used to be rebuilt every
+// hour instead, waking the database each time a crawler fetched it.
+// Dates come back from the cache as ISO strings.
+const getSitemapData = cachedQuery(
+  async () => {
+    const [products, categories, industries, posts] = await Promise.all([
+      prisma.product.findMany({
+        where: { published: true },
+        select: { slug: true, updatedAt: true },
+      }),
+      prisma.productCategory.findMany({ select: { slug: true } }),
+      prisma.industry.findMany({ select: { slug: true } }),
+      prisma.blogPost.findMany({
+        where: { published: true },
+        select: { slug: true, updatedAt: true },
+      }),
+    ]);
+    return {
+      products: products.map((p) => ({ slug: p.slug, updatedAt: p.updatedAt.toISOString() })),
+      categories,
+      industries,
+      posts: posts.map((p) => ({ slug: p.slug, updatedAt: p.updatedAt.toISOString() })),
+    };
+  },
+  ["sitemap-data"],
+  { tags: ["products", "categories", "industries", "posts"] }
+);
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [products, categories, industries, posts] = await Promise.all([
-    prisma.product.findMany({
-      where: { published: true },
-      select: { slug: true, updatedAt: true },
-    }),
-    prisma.productCategory.findMany({ select: { slug: true } }),
-    prisma.industry.findMany({ select: { slug: true } }),
-    prisma.blogPost.findMany({
-      where: { published: true },
-      select: { slug: true, updatedAt: true },
-    }),
-  ]);
+  const { products, categories, industries, posts } = await getSitemapData();
 
   const now = new Date();
   const staticPages: MetadataRoute.Sitemap = [

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { unstable_cache } from "next/cache";
 import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -25,9 +24,10 @@ import {
   usesBaseOilFamily,
 } from "@/lib/product-name";
 import { setLocaleFromParams } from "@/i18n/static-locale";
-import { DATA_REVALIDATE_SECONDS } from "@/lib/cache-config";
+import { cachedQuery } from "@/lib/cache-config";
+import { getPublishedProductSlugs } from "@/lib/catalog-index";
 
-const getProduct = unstable_cache(
+const getProduct = cachedQuery(
   async (slug: string) =>
     prisma.product.findUnique({
       where: { slug, published: true },
@@ -61,11 +61,17 @@ const getProduct = unstable_cache(
       },
     }),
   ["product-detail"],
-  { tags: ["products"], revalidate: DATA_REVALIDATE_SECONDS }
+  { tags: ["products"] }
 );
 
+/** The product, or null for a slug that isn't a published product (checked without a database read). */
+async function findProduct(slug: string) {
+  const slugs = await getPublishedProductSlugs();
+  return slugs.includes(slug) ? getProduct(slug) : null;
+}
+
 /** Every product in the category, for same-line grades, equivalents and fallbacks. */
-const getCategoryPeers = unstable_cache(
+const getCategoryPeers = cachedQuery(
   async (categoryId: string) =>
     prisma.product.findMany({
       where: { published: true, categoryId },
@@ -77,7 +83,7 @@ const getCategoryPeers = unstable_cache(
       },
     }),
   ["product-category-peers"],
-  { tags: ["products"], revalidate: DATA_REVALIDATE_SECONDS }
+  { tags: ["products"] }
 );
 
 const BRAND_NAMES: string[] = BRANDS.map((b) => b.name);
@@ -109,7 +115,7 @@ export async function generateMetadata({
   await setLocaleFromParams(params);
   const { slug } = await params;
   const [product, locale, t] = await Promise.all([
-    getProduct(slug),
+    findProduct(slug),
     getLocale(),
     getTranslations("productDetail"),
   ]);
@@ -171,7 +177,7 @@ export default async function ProductDetailPage({
   await setLocaleFromParams(params);
   const { slug } = await params;
   const [product, locale, t, tProductCard, tCalc] = await Promise.all([
-    getProduct(slug),
+    findProduct(slug),
     getLocale(),
     getTranslations("productDetail"),
     getTranslations("productCard"),

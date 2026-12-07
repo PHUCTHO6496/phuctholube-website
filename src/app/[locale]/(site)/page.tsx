@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { unstable_cache } from "next/cache";
 import { Link } from "@/i18n/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import {
@@ -23,11 +22,11 @@ import { productCardSelect, localizeProductCard } from "@/lib/product-card-data"
 import { localized } from "@/lib/localized";
 import { localeAlternates } from "@/lib/seo";
 import { setLocaleFromParams } from "@/i18n/static-locale";
-import { DATA_REVALIDATE_SECONDS } from "@/lib/cache-config";
+import { cachedQuery } from "@/lib/cache-config";
 
 const TRUST_ICONS = [ShieldCheck, Wrench, Warehouse, BadgePercent];
 
-const getFeaturedProducts = unstable_cache(
+const getFeaturedProducts = cachedQuery(
   async () =>
     prisma.product.findMany({
       where: { published: true, featured: true },
@@ -36,7 +35,7 @@ const getFeaturedProducts = unstable_cache(
       select: productCardSelect,
     }),
   ["home-featured-products"],
-  { tags: ["products"], revalidate: DATA_REVALIDATE_SECONDS }
+  { tags: ["products"] }
 );
 
 // Title/description come from the root layout's defaults.

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { unstable_cache } from "next/cache";
 import { getLocale, getTranslations } from "next-intl/server";
 import { CheckCircle2 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
@@ -14,9 +13,9 @@ import { getAcademyViewer, hasMemberAccess } from "@/lib/academy-access";
 import { localeAlternates } from "@/lib/seo";
 import { localizeSpecValue } from "@/lib/spec-text";
 import { setLocaleFromParams } from "@/i18n/static-locale";
-import { DATA_REVALIDATE_SECONDS } from "@/lib/cache-config";
+import { cachedQuery } from "@/lib/cache-config";
 
-const getCalculatorProducts = unstable_cache(
+const getCalculatorProducts = cachedQuery(
   async () =>
     prisma.product.findMany({
       where: { published: true, category: { slug: { in: Object.values(KIND_CATEGORY) } } },
@@ -30,7 +29,7 @@ const getCalculatorProducts = unstable_cache(
       },
     }),
   ["cost-calculator-products"],
-  { tags: ["products"], revalidate: DATA_REVALIDATE_SECONDS }
+  { tags: ["products"] }
 );
 
 export async function generateMetadata({

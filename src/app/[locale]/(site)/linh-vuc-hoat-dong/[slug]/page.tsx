@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { unstable_cache } from "next/cache";
 import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -13,9 +12,10 @@ import { industryImage } from "@/lib/site-images";
 import { CoverBanner } from "@/components/site/CoverBanner";
 import { industryIcon } from "@/components/site/IndustryCard";
 import { setLocaleFromParams } from "@/i18n/static-locale";
-import { DATA_REVALIDATE_SECONDS } from "@/lib/cache-config";
+import { cachedQuery } from "@/lib/cache-config";
+import { getIndustrySlugs } from "@/lib/catalog-index";
 
-const getIndustry = unstable_cache(
+const getIndustry = cachedQuery(
   async (slug: string) =>
     prisma.industry.findUnique({
       where: { slug },
@@ -30,10 +30,16 @@ const getIndustry = unstable_cache(
       },
     }),
   ["industry-detail"],
-  { tags: ["industries"], revalidate: DATA_REVALIDATE_SECONDS }
+  { tags: ["industries"] }
 );
 
-const getIndustryProducts = unstable_cache(
+/** The industry, or null for a slug that isn't an industry (checked without a database read). */
+async function findIndustry(slug: string) {
+  const slugs = await getIndustrySlugs();
+  return slugs.includes(slug) ? getIndustry(slug) : null;
+}
+
+const getIndustryProducts = cachedQuery(
   async (slug: string) =>
     prisma.product.findMany({
       where: { published: true, industries: { some: { slug } } },
@@ -41,7 +47,7 @@ const getIndustryProducts = unstable_cache(
       select: productCardSelect,
     }),
   ["industry-products"],
-  { tags: ["products"], revalidate: DATA_REVALIDATE_SECONDS }
+  { tags: ["products"] }
 );
 
 export async function generateMetadata({
@@ -52,7 +58,7 @@ export async function generateMetadata({
   await setLocaleFromParams(params);
   const { slug } = await params;
   const [industry, locale, t] = await Promise.all([
-    getIndustry(slug),
+    findIndustry(slug),
     getLocale(),
     getTranslations("industryDetail"),
   ]);
@@ -83,7 +89,7 @@ export default async function IndustryDetailPage({
   await setLocaleFromParams(params);
   const { slug } = await params;
   const [industry, locale, t] = await Promise.all([
-    getIndustry(slug),
+    findIndustry(slug),
     getLocale(),
     getTranslations("industryDetail"),
   ]);
